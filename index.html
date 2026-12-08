@@ -51,6 +51,15 @@ nav{line-height:2.5}
 
 <header>
 <div class="logo">INFINITE PROPERTY DUBAI</div>
+<select id="language-selector" aria-label="Choose language"
+style="padding:10px;border-radius:4px;margin-right:15px;">
+<option value="en">English</option>
+<option value="ar">العربية</option>
+<option value="fr">Français</option>
+<option value="es">Español</option>
+<option value="de">Deutsch</option>
+<option value="ru">Русский</option>
+</select>
 <nav>
 <a href="#home">Home</a>
 <a href="#properties">Properties</a>
@@ -183,6 +192,209 @@ Submit Property Enquiry
 <p>© 2026 Infinite Property Dubai. All rights reserved.</p>
 <p>Proposed real estate brand. Brokerage licensing and authorization pending.</p>
 </footer>
+
+
+<script>
+const translations = {
+en: {
+nav:["Home","Properties","About","Contact"],
+hero:["Discover Your <span class='gold'>Infinite</span> Possibilities in Dubai","Explore residential, commercial and luxury real estate opportunities in one of the world's most exciting property markets.","Explore Opportunities"],
+properties:["Explore Property Categories","Discover the different property opportunities available in Dubai."],
+cards:[
+["Luxury Apartments","Explore premium apartments in Dubai's most desirable communities."],
+["Luxury Villas","Discover elegant homes and exceptional residential spaces."],
+["Commercial Properties","Explore offices and commercial real estate opportunities."],
+["Off-Plan Properties","Learn about new developments and upcoming communities."]
+],
+about:["About Infinite Property Dubai","Our vision is to connect international property buyers with real estate opportunities in Dubai. We aim to provide clear information, professional guidance and a welcoming experience for clients around the world."],
+contact:["Let's Explore Dubai Real Estate Together","Looking to buy an apartment, villa or commercial property in Dubai? Contact our team for information.","Contact Us on WhatsApp"],
+email:"Email:",
+buyer:["Find Your Property in Dubai","Tell us what you are looking for. Our team will be happy to assist."],
+placeholders:["Your full name","Your email address","Your country","Your WhatsApp number","Tell us more about the property you want..."],
+types:["Select property type","Apartment","Villa","Penthouse","Commercial property","Off-plan property","Other"],
+budgets:["Select your budget","Under AED 500,000","AED 500,000–1 million","AED 1–3 million","AED 3–5 million","AED 5–10 million","Above AED 10 million"],
+consent:"I agree to be contacted about my property enquiry.",
+submit:"Submit Property Enquiry",
+disclaimer:"Proposed real estate brand. Brokerage licensing and authorization pending."
+},
+fr: {
+nav:["Accueil","Propriétés","À propos","Contact"],
+hero:["Découvrez vos possibilités <span class='gold'>infinies</span> à Dubaï","Explorez les opportunités immobilières résidentielles, commerciales et de luxe à Dubaï.","Découvrir les opportunités"],
+properties:["Explorer les catégories de propriétés","Découvrez les différentes opportunités immobilières à Dubaï."],
+cards:[["Appartements de luxe","Explorez des appartements haut de gamme dans les quartiers les plus recherchés de Dubaï."],["Villas de luxe","Découvrez des maisons élégantes et des espaces résidentiels exceptionnels."],["Immobilier commercial","Explorez les bureaux et les opportunités immobilières commerciales."],["Propriétés sur plan","Découvrez les nouveaux projets et les quartiers en développement."]],
+about:["À propos d'Infinite Property Dubai","Notre vision est de mettre les acheteurs internationaux en relation avec les opportunités immobilières à Dubaï. Nous souhaitons offrir des informations claires et un accompagnement professionnel."],
+contact:["Explorons ensemble l'immobilier à Dubaï","Vous souhaitez acheter un appartement, une villa ou un bien commercial à Dubaï ? Contactez notre équipe.","Contactez-nous sur WhatsApp"],
+email:"E-mail :",
+buyer:["Trouvez votre propriété à Dubaï","Dites-nous ce que vous recherchez. Notre équipe sera heureuse de vous aider."],
+placeholders:["Votre nom complet","Votre adresse e-mail","Votre pays","Votre numéro WhatsApp","Décrivez le bien immobilier que vous recherchez..."],
+types:["Choisir le type de bien","Appartement","Villa","Penthouse","Bien commercial","Bien sur plan","Autre"],
+budgets:["Choisir votre budget","Moins de 500 000 AED","500 000 à 1 million AED","1 à 3 millions AED","3 à 5 millions AED","5 à 10 millions AED","Plus de 10 millions AED"],
+consent:"J'accepte d'être contacté au sujet de ma demande immobilière.",
+submit:"Envoyer ma demande",
+disclaimer:"Marque immobilière proposée. Licence et autorisation de courtage en attente."
+},
+es: {
+nav:["Inicio","Propiedades","Acerca de","Contacto"],
+hero:["Descubre tus posibilidades <span class='gold'>infinitas</span> en Dubái","Explora oportunidades inmobiliarias residenciales, comerciales y de lujo en Dubái.","Explorar oportunidades"],
+properties:["Explorar categorías de propiedades","Descubre las diferentes oportunidades inmobiliarias disponibles en Dubái."],
+cards:[["Apartamentos de lujo","Explora apartamentos exclusivos en las zonas más solicitadas de Dubái."],["Villas de lujo","Descubre viviendas elegantes y espacios residenciales excepcionales."],["Propiedades comerciales","Explora oficinas y oportunidades inmobiliarias comerciales."],["Propiedades sobre plano","Conoce nuevos proyectos y comunidades en desarrollo."]],
+about:["Acerca de Infinite Property Dubai","Nuestra visión es conectar a compradores internacionales con oportunidades inmobiliarias en Dubái, ofreciendo información clara y orientación profesional."],
+contact:["Exploremos juntos el mercado inmobiliario de Dubái","¿Buscas comprar un apartamento, una villa o una propiedad comercial en Dubái? Contacta con nuestro equipo.","Contáctanos por WhatsApp"],
+email:"Correo electrónico:",
+buyer:["Encuentra tu propiedad en Dubái","Cuéntanos qué estás buscando. Nuestro equipo estará encantado de ayudarte."],
+placeholders:["Nombre completo","Correo electrónico","País","Número de WhatsApp","Cuéntanos más sobre la propiedad que buscas..."],
+types:["Selecciona el tipo de propiedad","Apartamento","Villa","Ático","Propiedad comercial","Propiedad sobre plano","Otro"],
+budgets:["Selecciona tu presupuesto","Menos de 500.000 AED","500.000–1 millón AED","1–3 millones AED","3–5 millones AED","5–10 millones AED","Más de 10 millones AED"],
+consent:"Acepto que me contacten sobre mi consulta inmobiliaria.",
+submit:"Enviar consulta",
+disclaimer:"Marca inmobiliaria propuesta. Licencia y autorización de corretaje pendientes."
+},
+de: {
+nav:["Startseite","Immobilien","Über uns","Kontakt"],
+hero:["Entdecken Sie Ihre <span class='gold'>unendlichen</span> Möglichkeiten in Dubai","Entdecken Sie Wohn-, Gewerbe- und Luxusimmobilien in Dubai.","Möglichkeiten entdecken"],
+properties:["Immobilienkategorien entdecken","Entdecken Sie verschiedene Immobilienmöglichkeiten in Dubai."],
+cards:[["Luxuswohnungen","Entdecken Sie hochwertige Wohnungen in begehrten Vierteln Dubais."],["Luxusvillen","Entdecken Sie elegante Häuser und außergewöhnliche Wohnräume."],["Gewerbeimmobilien","Entdecken Sie Büros und gewerbliche Immobilienmöglichkeiten."],["Off-Plan-Immobilien","Erfahren Sie mehr über neue Projekte und aufstrebende Wohngebiete."]],
+about:["Über Infinite Property Dubai","Unsere Vision ist es, internationale Immobilienkäufer mit Möglichkeiten in Dubai zu verbinden und klare Informationen sowie professionelle Beratung anzubieten."],
+contact:["Lassen Sie uns gemeinsam Dubais Immobilienmarkt entdecken","Möchten Sie eine Wohnung, Villa oder Gewerbeimmobilie in Dubai kaufen? Kontaktieren Sie unser Team.","Kontakt über WhatsApp"],
+email:"E-Mail:",
+buyer:["Finden Sie Ihre Immobilie in Dubai","Teilen Sie uns Ihre Wünsche mit. Unser Team hilft Ihnen gerne."],
+placeholders:["Vollständiger Name","E-Mail-Adresse","Land","WhatsApp-Nummer","Erzählen Sie uns mehr über Ihre Wunschimmobilie..."],
+types:["Immobilientyp auswählen","Wohnung","Villa","Penthouse","Gewerbeimmobilie","Off-Plan-Immobilie","Sonstiges"],
+budgets:["Budget auswählen","Unter 500.000 AED","500.000–1 Million AED","1–3 Millionen AED","3–5 Millionen AED","5–10 Millionen AED","Über 10 Millionen AED"],
+consent:"Ich bin damit einverstanden, zu meiner Immobilienanfrage kontaktiert zu werden.",
+submit:"Anfrage senden",
+disclaimer:"Vorgeschlagene Immobilienmarke. Maklerlizenz und Genehmigung stehen noch aus."
+},
+ru: {
+nav:["Главная","Недвижимость","О нас","Контакты"],
+hero:["Откройте <span class='gold'>безграничные</span> возможности в Дубае","Откройте для себя жилую, коммерческую недвижимость и элитные объекты в Дубае.","Посмотреть возможности"],
+properties:["Категории недвижимости","Откройте для себя различные возможности покупки недвижимости в Дубае."],
+cards:[["Элитные апартаменты","Элитные апартаменты в престижных районах Дубая."],["Роскошные виллы","Элегантные дома и исключительные жилые пространства."],["Коммерческая недвижимость","Офисы и возможности коммерческой недвижимости."],["Строящаяся недвижимость","Новые проекты и развивающиеся районы." ]],
+about:["Об Infinite Property Dubai","Наша цель — соединять международных покупателей с возможностями приобретения недвижимости в Дубае, предоставляя понятную информацию и профессиональную поддержку."],
+contact:["Давайте вместе изучим рынок недвижимости Дубая","Хотите купить квартиру, виллу или коммерческую недвижимость в Дубае? Свяжитесь с нашей командой.","Связаться через WhatsApp"],
+email:"Электронная почта:",
+buyer:["Найдите недвижимость в Дубае","Расскажите нам, что вы ищете. Наша команда будет рада помочь."],
+placeholders:["Ваше полное имя","Ваш адрес электронной почты","Ваша страна","Ваш номер WhatsApp","Расскажите подробнее о желаемой недвижимости..."],
+types:["Выберите тип недвижимости","Квартира","Вилла","Пентхаус","Коммерческая недвижимость","Строящаяся недвижимость","Другое"],
+budgets:["Выберите бюджет","Менее 500 000 AED","500 000–1 млн AED","1–3 млн AED","3–5 млн AED","5–10 млн AED","Более 10 млн AED"],
+consent:"Я согласен получать сообщения по поводу моего запроса о недвижимости.",
+submit:"Отправить запрос",
+disclaimer:"Предлагаемый бренд недвижимости. Лицензия и разрешение на брокерскую деятельность пока не получены."
+},
+ar: {
+nav:["الرئيسية","العقارات","من نحن","اتصل بنا"],
+hero:["اكتشف <span class='gold'>إمكانيات لا محدودة</span> في دبي","اكتشف فرص العقارات السكنية والتجارية والفاخرة في دبي.","استكشف الفرص"],
+properties:["استكشف فئات العقارات","اكتشف فرص العقارات المختلفة المتاحة في دبي."],
+cards:[["شقق فاخرة","اكتشف الشقق المميزة في أفضل مناطق دبي."],["فلل فاخرة","اكتشف المنازل الأنيقة والمساحات السكنية الاستثنائية."],["عقارات تجارية","استكشف المكاتب والفرص العقارية التجارية."],["عقارات على المخطط","تعرف على المشاريع الجديدة والمناطق السكنية القادمة."]],
+about:["عن إنفينيتي بروبرتي دبي","رؤيتنا هي ربط المشترين الدوليين بفرص العقارات في دبي، مع تقديم معلومات واضحة وإرشادات مهنية."],
+contact:["لنستكشف عقارات دبي معاً","هل ترغب في شراء شقة أو فيلا أو عقار تجاري في دبي؟ تواصل مع فريقنا.","تواصل معنا عبر واتساب"],
+email:"البريد الإلكتروني:",
+buyer:["اعثر على عقارك في دبي","أخبرنا عما تبحث عنه. يسعد فريقنا بمساعدتك."],
+placeholders:["الاسم الكامل","عنوان البريد الإلكتروني","الدولة","رقم واتساب","أخبرنا المزيد عن العقار الذي تبحث عنه..."],
+types:["اختر نوع العقار","شقة","فيلا","بنتهاوس","عقار تجاري","عقار على المخطط","أخرى"],
+budgets:["اختر ميزانيتك","أقل من 500,000 درهم","500,000 إلى مليون درهم","1 إلى 3 ملايين درهم","3 إلى 5 ملايين درهم","5 إلى 10 ملايين درهم","أكثر من 10 ملايين درهم"],
+consent:"أوافق على التواصل معي بخصوص استفساري العقاري.",
+submit:"إرسال الاستفسار",
+disclaimer:"علامة تجارية عقارية مقترحة. ترخيص وتصريح الوساطة العقارية قيد الانتظار."
+}
+};
+
+function setText(selector, value) {
+  const element = document.querySelector(selector);
+  if (element) element.textContent = value;
+}
+
+function changeLanguage(language) {
+  const t = translations[language] || translations.en;
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("nav a").forEach((el, i) => {
+    if (t.nav[i]) el.textContent = t.nav[i];
+  });
+
+  setText(".hero h1", "");
+  const heroTitle = document.querySelector(".hero h1");
+  if (heroTitle) heroTitle.innerHTML = t.hero[0];
+  setText(".hero p", t.hero[1]);
+  setText(".hero .btn", t.hero[2]);
+
+  setText("#properties .heading h2", t.properties[0]);
+  setText("#properties .heading p", t.properties[1]);
+
+  document.querySelectorAll("#properties .card").forEach((card, i) => {
+    if (t.cards[i]) {
+      setTextFromCard(card, t.cards[i]);
+    }
+  });
+
+  setText("#about h2", t.about[0]);
+  setText("#about p", t.about[1]);
+  setText("#contact h2", t.contact[0]);
+  setText("#contact p", t.contact[1]);
+  setText("#contact .btn", t.contact[2]);
+
+  const email = document.querySelector("#contact a[href^='mailto']");
+  if (email) email.textContent = t.email + " frantz.privilege@gmail.com";
+
+  setText("#buyer-enquiry h2", t.buyer[0]);
+  setText("#buyer-enquiry .heading p", t.buyer[1]);
+
+  const fields = document.querySelectorAll("#buyer-enquiry input:not([type='hidden']), #buyer-enquiry textarea");
+  fields.forEach((field, i) => {
+    if (t.placeholders[i]) field.placeholder = t.placeholders[i];
+  });
+
+  const selects = document.querySelectorAll("#buyer-enquiry select");
+  [t.types, t.budgets].forEach((options, i) => {
+    if (selects[i]) {
+      selects[i].querySelectorAll("option").forEach((option, j) => {
+        if (options[j]) option.textContent = options[j];
+      });
+    }
+  });
+
+  const consent = document.querySelector("#buyer-enquiry label");
+  if (consent) {
+    const checkbox = consent.querySelector("input");
+    consent.textContent = "";
+    if (checkbox) consent.appendChild(checkbox);
+    consent.append(" " + t.consent);
+  }
+
+  setText("#buyer-enquiry button", t.submit);
+
+  const footerDisclaimer = document.querySelector("footer p:nth-child(2)");
+  if (footerDisclaimer) footerDisclaimer.textContent = t.disclaimer;
+
+  let notice = document.getElementById("licensing-notice");
+  if (!notice) {
+    notice = document.createElement("div");
+    notice.id = "licensing-notice";
+    notice.style.cssText = "background:#fff3d6;color:#604a20;text-align:center;padding:12px 18px;font-size:14px;font-weight:bold;";
+    const header = document.querySelector("header");
+    if (header) header.insertAdjacentElement("afterend", notice);
+  }
+  notice.textContent = t.disclaimer;
+}
+
+function setTextFromCard(card, values) {
+  const heading = card.querySelector("h3");
+  const paragraph = card.querySelector("p");
+  if (heading) heading.textContent = values[0];
+  if (paragraph) paragraph.textContent = values[1];
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  const selector = document.getElementById("language-selector");
+  if (selector) {
+    selector.addEventListener("change", function () {
+      changeLanguage(this.value);
+    });
+    changeLanguage(selector.value || "en");
+  }
+});
+</script>
 
 </body>
 </html>
