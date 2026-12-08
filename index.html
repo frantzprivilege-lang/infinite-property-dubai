@@ -396,5 +396,73 @@ document.addEventListener("DOMContentLoaded", function () {
 });
 </script>
 
+<script>
+const SUPABASE_URL = "https://isjrxkhafxezohqmagds.supabase.co";
+
+const SUPABASE_KEY = "sb_publishable_Cuv1K7k1hwgY2L2PtbqxLQ_fllHMZqv";
+
+const enquiryForm = document.querySelector("#buyer-enquiry form");
+
+if (enquiryForm) {
+  const message = document.createElement("p");
+  message.style.cssText = "text-align:center;margin:20px auto;font-weight:bold;";
+  enquiryForm.insertAdjacentElement("afterend", message);
+
+  enquiryForm.addEventListener("submit", async function(event) {
+    event.preventDefault();
+
+    const button = enquiryForm.querySelector("button[type='submit']");
+    button.disabled = true;
+    message.style.color = "#18263c";
+    message.textContent = "Sending your enquiry...";
+
+    const data = new FormData(enquiryForm);
+
+    const enquiry = {
+      name: data.get("name"),
+      email: data.get("email"),
+      country: data.get("country") || "",
+      whatsapp: data.get("whatsapp") || "",
+      property_type: data.get("property_type"),
+      budget: data.get("budget"),
+      requirements: data.get("requirements"),
+      consent: data.get("consent") === "Yes"
+    };
+
+    try {
+      const response = await fetch(
+        SUPABASE_URL + "/rest/v1/buyer_enquiries",
+        {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY,
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify(enquiry)
+        }
+      );
+
+      if (!response.ok) {
+        const error = await response.text();
+        throw new Error(error);
+      }
+
+      message.style.color = "green";
+      message.textContent = "Thank you! Your property enquiry has been received.";
+      enquiryForm.reset();
+
+    } catch (error) {
+      console.error("Enquiry submission error:", error);
+      message.style.color = "red";
+      message.textContent = "Sorry, your enquiry could not be sent. Please try again later.";
+    } finally {
+      button.disabled = false;
+    }
+  });
+}
+</script>
+
 </body>
 </html>
