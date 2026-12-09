@@ -153,6 +153,22 @@
       display: block;
       margin: 0;
     }
+
+    .property-card {
+      padding: 18px;
+      margin: 15px 0;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .property-card input[type="file"] {
+      margin: 12px 0;
+    }
+
+    .property-message {
+      margin-top: 10px;
+      font-size: 14px;
+    }
   </style>
 </head>
 
@@ -167,7 +183,7 @@
 
   <section id="loginPanel" class="panel">
     <h2>Administrator Login</h2>
-    <p>Sign in to manage your buyer enquiries.</p>
+    <p>Sign in to manage your buyer enquiries and properties.</p>
 
     <form id="loginForm">
       <input id="email" type="email" placeholder="Administrator email" required>
@@ -186,6 +202,75 @@
       <button id="refreshButton">Refresh Enquiries</button>
       <p id="dashboardMessage"></p>
     </div>
+
+    <!-- PROPERTY MANAGEMENT -->
+
+    <div class="panel" id="property-management">
+      <h2>Property Management</h2>
+      <p>Add and manage properties displayed on your client website.</p>
+
+      <h3>Add New Property</h3>
+
+      <form id="propertyForm">
+        <input id="propertyTitle" type="text"
+          placeholder="Property title" required>
+
+        <input id="propertyLocation" type="text"
+          placeholder="Location (e.g. Dubai Marina)" required>
+
+        <select id="propertyType" required>
+          <option value="">Select property type</option>
+          <option>Apartment</option>
+          <option>Villa</option>
+          <option>Penthouse</option>
+          <option>Townhouse</option>
+          <option>Commercial</option>
+          <option>Off-plan</option>
+        </select>
+
+        <input id="propertyPrice" type="number"
+          placeholder="Price in AED" min="0" step="0.01" required>
+
+        <input id="propertyBedrooms" type="number"
+          placeholder="Number of bedrooms" min="0">
+
+        <input id="propertyBathrooms" type="number"
+          placeholder="Number of bathrooms" min="0">
+
+        <input id="propertyArea" type="number"
+          placeholder="Area in square feet" min="0" step="0.01">
+
+        <textarea id="propertyDescription"
+          placeholder="Property description"
+          rows="5" style="width:100%;margin:12px 0;padding:11px;"></textarea>
+
+        <label for="propertyPhotos">Property photos and videos</label>
+        <input id="propertyPhotos" type="file"
+          accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime"
+          multiple>
+
+        <label>
+          <input id="propertyPublish" type="checkbox"
+            style="display:inline;width:auto;">
+          Publish this property on the client website
+        </label>
+
+        <button id="propertySaveButton" type="submit">
+          Save Property
+        </button>
+
+        <p id="propertyMessage"></p>
+      </form>
+
+      <hr style="margin:25px 0;">
+
+      <h3>Existing Properties</h3>
+      <div id="propertyList">
+        Properties will load after administrator login.
+      </div>
+    </div>
+
+    <!-- END PROPERTY MANAGEMENT -->
 
     <div class="stats">
       <div class="stat">Total Enquiries<strong id="totalCount">0</strong></div>
@@ -253,6 +338,10 @@
     dashboard.classList.toggle("hidden", !signedIn);
     logoutButton.classList.toggle("hidden", !signedIn);
   }
+
+  // ==================================
+  // BUYER ENQUIRIES
+  // ==================================
 
   function displayEnquiries(data) {
     enquiryRows.replaceChildren();
@@ -556,6 +645,249 @@
 
   searchInput.addEventListener("input", filterEnquiries);
 
+  // ==================================
+  // PROPERTY MANAGEMENT
+  // ==================================
+
+  const propertyForm = document.getElementById("propertyForm");
+  const propertyMessage = document.getElementById("propertyMessage");
+  const propertyList = document.getElementById("propertyList");
+
+  async function loadProperties() {
+    if (!propertyList) return;
+
+    propertyList.textContent = "Loading properties...";
+
+    const { data, error } = await client
+      .from("properties")
+      .select("*")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      propertyList.textContent =
+        "Could not load properties: " + error.message;
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      propertyList.textContent = "No properties added yet.";
+      return;
+    }
+
+    propertyList.innerHTML = "";
+
+    for (const property of data) {
+      const item = document.createElement("div");
+      item.className = "property-card";
+
+      const title = document.createElement("h3");
+      title.textContent = property.title;
+
+      const details = document.createElement("p");
+      details.textContent =
+        property.location + " | AED " +
+        Number(property.price).toLocaleString() +
+        " | " + property.status;
+
+      const fileLabel = document.createElement("label");
+      fileLabel.textContent = "Select property photos or videos";
+      fileLabel.style.display = "block";
+
+      const fileInput = document.createElement("input");
+      fileInput.type = "file";
+      fileInput.multiple = true;
+      fileInput.accept =
+        "image/jpeg,image/png,image/webp,video/mp4,video/quicktime";
+
+      const uploadButton = document.createElement("button");
+      uploadButton.type = "button";
+      uploadButton.textContent = "Upload Photos / Videos";
+
+      const message = document.createElement("p");
+      message.className = "property-message";
+
+      uploadButton.addEventListener("click", async () => {
+        const files = Array.from(fileInput.files);
+
+        if (!files.length) {
+          message.textContent = "Please select files first.";
+          return;
+        }
+
+        if (files.some(file => file.size > 50 * 1024 * 1024)) {
+          message.textContent = "Each file must be 50 MB or smaller.";
+          return;
+        }
+
+        uploadButton.disabled = true;
+        message.textContent = "Uploading files...";
+
+        try {
+          for (let i = 0; i < files.length; i++) {
+            const file = files[i];
+
+            const safeName = file.name.replace(
+              /[^a-zA-Z0-9._-]/g, "_"
+            );
+
+            const path =
+              "properties/" + property.id + "/" +
+              Date.now() + "-" + i + "-" + safeName;
+
+            const { error: uploadError } = await client.storage
+              .from("property-media")
+              .upload(path, file);
+
+            if (uploadError) throw uploadError;
+
+            const { error: mediaError } = await client
+              .from("property_media")
+              .insert({
+                property_id: property.id,
+                file_name: file.name,
+                file_path: path,
+                media_type: file.type.startsWith("image/")
+                  ? "image" : "video",
+                is_cover: i === 0,
+                display_order: i
+              });
+
+            if (mediaError) throw mediaError;
+          }
+
+          message.textContent = "All files uploaded successfully!";
+          fileInput.value = "";
+
+        } catch (error) {
+          message.textContent = "Upload error: " + error.message;
+
+        } finally {
+          uploadButton.disabled = false;
+        }
+      });
+
+      item.append(
+        title,
+        details,
+        fileLabel,
+        fileInput,
+        uploadButton,
+        message
+      );
+
+      propertyList.appendChild(item);
+    }
+  }
+
+  // Create a new property
+  if (propertyForm) {
+    propertyForm.addEventListener("submit", async function(event) {
+      event.preventDefault();
+
+      const button = document.getElementById("propertySaveButton");
+      button.disabled = true;
+      propertyMessage.textContent = "Saving property...";
+
+      let savedProperty = null;
+
+      try {
+        const title = document.getElementById("propertyTitle").value.trim();
+
+        const files = Array.from(
+          document.getElementById("propertyPhotos").files
+        );
+
+        if (files.some(file => file.size > 50 * 1024 * 1024)) {
+          throw new Error("Each file must be 50 MB or smaller.");
+        }
+
+        const property = {
+          title,
+          slug: title.toLowerCase()
+            .replace(/[^a-z0-9]+/g, "-")
+            .replace(/^-|-$/g, "") + "-" + Date.now(),
+          location: document.getElementById("propertyLocation").value.trim(),
+          property_type: document.getElementById("propertyType").value,
+          price: Number(document.getElementById("propertyPrice").value),
+          currency: "AED",
+          bedrooms: document.getElementById("propertyBedrooms").value
+            ? Number(document.getElementById("propertyBedrooms").value) : null,
+          bathrooms: document.getElementById("propertyBathrooms").value
+            ? Number(document.getElementById("propertyBathrooms").value) : null,
+          area_sqft: document.getElementById("propertyArea").value
+            ? Number(document.getElementById("propertyArea").value) : null,
+          description: document.getElementById("propertyDescription").value.trim(),
+          status: document.getElementById("propertyPublish").checked
+            ? "published" : "draft"
+        };
+
+        const { data, error: saveError } = await client
+          .from("properties")
+          .insert(property)
+          .select()
+          .single();
+
+        if (saveError) throw saveError;
+
+        savedProperty = data;
+
+        for (let i = 0; i < files.length; i++) {
+          const file = files[i];
+
+          const safeName = file.name.replace(
+            /[^a-zA-Z0-9._-]/g, "_"
+          );
+
+          const path =
+            "properties/" + savedProperty.id + "/" +
+            Date.now() + "-" + i + "-" + safeName;
+
+          const { error: uploadError } = await client.storage
+            .from("property-media")
+            .upload(path, file);
+
+          if (uploadError) throw uploadError;
+
+          const { error: mediaError } = await client
+            .from("property_media")
+            .insert({
+              property_id: savedProperty.id,
+              file_name: file.name,
+              file_path: path,
+              media_type: file.type.startsWith("image/")
+                ? "image" : "video",
+              is_cover: i === 0,
+              display_order: i
+            });
+
+          if (mediaError) throw mediaError;
+        }
+
+        propertyMessage.textContent =
+          "Property saved successfully! " +
+          files.length + " media file(s) uploaded.";
+
+        propertyForm.reset();
+        await loadProperties();
+
+      } catch (error) {
+        propertyMessage.textContent = "Error: " + error.message;
+
+        if (savedProperty) {
+          propertyMessage.textContent +=
+            " The property record was saved, but some media may not have uploaded.";
+        }
+
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+
+  // ==================================
+  // LOGIN AND SESSION
+  // ==================================
+
   document.getElementById("loginForm").addEventListener("submit", async (event) => {
     event.preventDefault();
 
@@ -581,6 +913,7 @@
       loginMessage.textContent = "";
       showDashboard(true);
       await loadEnquiries();
+      await loadProperties();
 
     } catch (error) {
       loginMessage.textContent = "Login failed: " + error.message;
@@ -609,6 +942,7 @@
     if (data.session) {
       showDashboard(true);
       await loadEnquiries();
+      await loadProperties();
     } else {
       showDashboard(false);
     }
@@ -621,6 +955,7 @@
   });
 
   start();
+
 </script>
 
 </body>
