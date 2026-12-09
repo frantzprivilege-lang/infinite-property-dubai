@@ -169,6 +169,18 @@
       margin-top: 10px;
       font-size: 14px;
     }
+
+    .property-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .property-actions button { margin: 0; }
+    .property-actions .danger { background: #a52a2a; color: white; }
+    .property-actions .secondary { background: #263b59; color: white; }
+    .property-status { font-weight: bold; text-transform: capitalize; }
   </style>
 </head>
 
@@ -207,7 +219,7 @@
 
     <div class="panel" id="property-management">
       <h2>Property Management</h2>
-      <p>Add and manage properties displayed on your client website.</p>
+      <p>Add, edit, publish, hide, mark unavailable, or permanently delete properties displayed on your client website. Permanent deletion also removes that property's uploaded photos and videos.</p>
 
       <h3>Add New Property</h3>
 
@@ -664,8 +676,7 @@
       .order("created_at", { ascending: false });
 
     if (error) {
-      propertyList.textContent =
-        "Could not load properties: " + error.message;
+      propertyList.textContent = "Could not load properties: " + error.message;
       return;
     }
 
@@ -681,100 +692,167 @@
       item.className = "property-card";
 
       const title = document.createElement("h3");
-      title.textContent = property.title;
+      title.textContent = property.title || "Untitled property";
 
       const details = document.createElement("p");
       details.textContent =
-        property.location + " | AED " +
-        Number(property.price).toLocaleString() +
-        " | " + property.status;
+        (property.location || "Location not set") + " | AED " +
+        Number(property.price || 0).toLocaleString() + " | Status: " +
+        (property.status || "draft");
 
       const fileLabel = document.createElement("label");
-      fileLabel.textContent = "Select property photos or videos";
+      fileLabel.textContent = "Select additional property photos or videos";
       fileLabel.style.display = "block";
 
       const fileInput = document.createElement("input");
       fileInput.type = "file";
       fileInput.multiple = true;
-      fileInput.accept =
-        "image/jpeg,image/png,image/webp,video/mp4,video/quicktime";
+      fileInput.accept = "image/jpeg,image/png,image/webp,video/mp4,video/quicktime";
 
       const uploadButton = document.createElement("button");
       uploadButton.type = "button";
       uploadButton.textContent = "Upload Photos / Videos";
 
+      const actions = document.createElement("div");
+      actions.className = "property-actions";
+
+      const editButton = document.createElement("button");
+      editButton.type = "button";
+      editButton.textContent = "Edit Details";
+      editButton.className = "secondary";
+
+      const visibilityButton = document.createElement("button");
+      visibilityButton.type = "button";
+      visibilityButton.textContent = property.status === "published" ? "Hide from Website" : "Publish on Website";
+      visibilityButton.className = "secondary";
+
+      const soldButton = document.createElement("button");
+      soldButton.type = "button";
+      soldButton.textContent = "Mark Sold / Rented";
+      soldButton.className = "secondary";
+
+      const deleteButton = document.createElement("button");
+      deleteButton.type = "button";
+      deleteButton.textContent = "Delete Permanently";
+      deleteButton.className = "danger";
+
       const message = document.createElement("p");
       message.className = "property-message";
 
+      editButton.addEventListener("click", async () => {
+        const nextTitle = prompt("Property title:", property.title || "");
+        if (nextTitle === null) return;
+        if (!nextTitle.trim()) { message.textContent = "Title cannot be empty."; return; }
+        const nextLocation = prompt("Location:", property.location || "");
+        if (nextLocation === null) return;
+        const nextPrice = prompt("Price in AED:", String(property.price ?? ""));
+        if (nextPrice === null) return;
+        const parsedPrice = Number(nextPrice);
+        if (!Number.isFinite(parsedPrice) || parsedPrice < 0) { message.textContent = "Enter a valid price."; return; }
+        const nextDescription = prompt("Description:", property.description || "");
+        if (nextDescription === null) return;
+
+        editButton.disabled = true;
+        message.textContent = "Saving changes...";
+        const { error: updateError } = await client.from("properties").update({
+          title: nextTitle.trim(),
+          location: nextLocation.trim(),
+          price: parsedPrice,
+          description: nextDescription
+        }).eq("id", property.id);
+        editButton.disabled = false;
+        if (updateError) { message.textContent = "Could not update property: " + updateError.message; return; }
+        await loadProperties();
+      });
+
+      visibilityButton.addEventListener("click", async () => {
+        const nextStatus = property.status === "published" ? "draft" : "published";
+        const actionText = nextStatus === "published" ? "publish this property on the public website" : "hide this property from the public website";
+        if (!confirm("Are you sure you want to " + actionText + "?")) return;
+        visibilityButton.disabled = true;
+        const { error: statusError } = await client.from("properties").update({ status: nextStatus }).eq("id", property.id);
+        if (statusError) { message.textContent = "Could not change status: " + statusError.message; visibilityButton.disabled = false; return; }
+        await loadProperties();
+      });
+
+      soldButton.addEventListener("click", async () => {
+        if (!confirm("Mark this property as sold / no longer available? It will be hidden from the public website, but its record and media will be kept.")) return;
+        soldButton.disabled = true;
+        const { error: soldError } = await client.from("properties").update({ status: "sold" }).eq("id", property.id);
+        if (soldError) { message.textContent = "Could not update status: " + soldError.message; soldButton.disabled = false; return; }
+        await loadProperties();
+      });
+
+      deleteButton.addEventListener("click", async () => {
+        const firstConfirm = confirm("PERMANENT DELETE: This will remove this property and all photos/videos uploaded for it. This cannot be undone. Continue?");
+        if (!firstConfirm) return;
+        const secondConfirm = confirm("Final confirmation: permanently delete ‘" + (property.title || "this property") + "’ and its uploaded media?");
+        if (!secondConfirm) return;
+
+        deleteButton.disabled = true;
+        message.textContent = "Checking uploaded media...";
+        try {
+          const { data: mediaRows, error: mediaQueryError } = await client
+            .from("property_media").select("file_path").eq("property_id", property.id);
+          if (mediaQueryError) throw new Error("Could not retrieve media records: " + mediaQueryError.message);
+
+          const paths = (mediaRows || []).map(row => row.file_path).filter(Boolean);
+          if (paths.length) {
+            message.textContent = "Removing uploaded photos/videos...";
+            const { error: storageError } = await client.storage.from("property-media").remove(paths);
+            if (storageError) throw new Error("Could not remove uploaded files: " + storageError.message);
+          }
+
+          const { error: mediaDeleteError } = await client
+            .from("property_media").delete().eq("property_id", property.id);
+          if (mediaDeleteError) throw new Error("Files were removed, but media records could not be deleted: " + mediaDeleteError.message);
+
+          const { error: propertyDeleteError } = await client
+            .from("properties").delete().eq("id", property.id);
+          if (propertyDeleteError) throw new Error("Media records were removed, but the property could not be deleted: " + propertyDeleteError.message);
+
+          await loadProperties();
+        } catch (deleteError) {
+          message.textContent = "Deletion stopped: " + deleteError.message;
+          deleteButton.disabled = false;
+        }
+      });
+
       uploadButton.addEventListener("click", async () => {
         const files = Array.from(fileInput.files);
-
-        if (!files.length) {
-          message.textContent = "Please select files first.";
-          return;
-        }
-
-        if (files.some(file => file.size > 50 * 1024 * 1024)) {
-          message.textContent = "Each file must be 50 MB or smaller.";
-          return;
-        }
+        if (!files.length) { message.textContent = "Please select files first."; return; }
+        if (files.some(file => file.size > 50 * 1024 * 1024)) { message.textContent = "Each file must be 50 MB or smaller."; return; }
 
         uploadButton.disabled = true;
         message.textContent = "Uploading files...";
-
         try {
           for (let i = 0; i < files.length; i++) {
             const file = files[i];
-
-            const safeName = file.name.replace(
-              /[^a-zA-Z0-9._-]/g, "_"
-            );
-
-            const path =
-              "properties/" + property.id + "/" +
-              Date.now() + "-" + i + "-" + safeName;
-
-            const { error: uploadError } = await client.storage
-              .from("property-media")
-              .upload(path, file);
-
+            const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+            const path = "properties/" + property.id + "/" + Date.now() + "-" + i + "-" + safeName;
+            const { error: uploadError } = await client.storage.from("property-media").upload(path, file);
             if (uploadError) throw uploadError;
-
-            const { error: mediaError } = await client
-              .from("property_media")
-              .insert({
-                property_id: property.id,
-                file_name: file.name,
-                file_path: path,
-                media_type: file.type.startsWith("image/")
-                  ? "image" : "video",
-                is_cover: i === 0,
-                display_order: i
-              });
-
+            const { error: mediaError } = await client.from("property_media").insert({
+              property_id: property.id,
+              file_name: file.name,
+              file_path: path,
+              media_type: file.type.startsWith("image/") ? "image" : "video",
+              is_cover: i === 0,
+              display_order: i
+            });
             if (mediaError) throw mediaError;
           }
-
           message.textContent = "All files uploaded successfully!";
           fileInput.value = "";
-
-        } catch (error) {
-          message.textContent = "Upload error: " + error.message;
-
+        } catch (uploadError) {
+          message.textContent = "Upload error: " + uploadError.message;
         } finally {
           uploadButton.disabled = false;
         }
       });
 
-      item.append(
-        title,
-        details,
-        fileLabel,
-        fileInput,
-        uploadButton,
-        message
-      );
-
+      actions.append(editButton, visibilityButton, soldButton, deleteButton);
+      item.append(title, details, actions, fileLabel, fileInput, uploadButton, message);
       propertyList.appendChild(item);
     }
   }
