@@ -32,7 +32,7 @@
 
     main {
       padding: 25px;
-      max-width: 1200px;
+      max-width: 1400px;
       margin: auto;
     }
 
@@ -44,11 +44,12 @@
       box-shadow: 0 2px 10px #0000000c;
     }
 
-    input, button, select {
+    input, button, select, textarea {
       padding: 11px;
       border-radius: 5px;
       border: 1px solid #ccc;
       font-size: 14px;
+      font-family: Arial, sans-serif;
     }
 
     input {
@@ -80,6 +81,13 @@
       white-space: nowrap;
     }
 
+    .save-note-button {
+      background: #101c32;
+      color: white;
+      margin-top: 7px;
+      white-space: nowrap;
+    }
+
     .stats {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
@@ -105,7 +113,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 950px;
+      min-width: 1150px;
     }
 
     th, td {
@@ -124,6 +132,20 @@
     .details {
       max-width: 250px;
       white-space: pre-wrap;
+    }
+
+    .notes-area {
+      width: 190px;
+      min-height: 85px;
+      resize: vertical;
+      display: block;
+    }
+
+    .note-message {
+      display: block;
+      margin-top: 6px;
+      font-size: 12px;
+      color: #267342;
     }
   </style>
 </head>
@@ -188,6 +210,7 @@
               <th>Budget</th>
               <th>Requirements</th>
               <th>Status</th>
+              <th>Private Notes</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -230,7 +253,7 @@
     if (data.length === 0) {
       const tr = document.createElement("tr");
       const td = document.createElement("td");
-      td.colSpan = 9;
+      td.colSpan = 10;
       td.textContent = "No matching enquiries found.";
       tr.appendChild(td);
       enquiryRows.appendChild(tr);
@@ -279,24 +302,81 @@
         const newStatus = select.value;
         select.disabled = true;
 
-        const { error } = await client
-          .from("buyer_enquiries")
-          .update({ status: newStatus })
-          .eq("id", item.id);
+        try {
+          const { error } = await client
+            .from("buyer_enquiries")
+            .update({ status: newStatus })
+            .eq("id", item.id);
 
-        if (error) {
-          alert("Could not update status: " + error.message);
-          select.value = originalStatus;
+          if (error) {
+            alert("Could not update status: " + error.message);
+            select.value = originalStatus;
+            select.disabled = false;
+            return;
+          }
+
+          item.status = newStatus;
+          await loadEnquiries();
+
+        } catch (error) {
+          alert("Unexpected error: " + error.message);
           select.disabled = false;
-          return;
         }
-
-        item.status = newStatus;
-        await loadEnquiries();
       });
 
       statusCell.appendChild(select);
       tr.appendChild(statusCell);
+
+      // Private notes
+      const notesCell = document.createElement("td");
+
+      const notesArea = document.createElement("textarea");
+      notesArea.className = "notes-area";
+      notesArea.placeholder = "Write private client notes...";
+      notesArea.value = item.admin_notes || "";
+
+      const saveNoteButton = document.createElement("button");
+      saveNoteButton.className = "save-note-button";
+      saveNoteButton.textContent = "Save Note";
+
+      const noteMessage = document.createElement("span");
+      noteMessage.className = "note-message";
+
+      saveNoteButton.addEventListener("click", async () => {
+        saveNoteButton.disabled = true;
+        saveNoteButton.textContent = "Saving...";
+        noteMessage.textContent = "";
+
+        try {
+          const newNote = notesArea.value;
+
+          const { error } = await client
+            .from("buyer_enquiries")
+            .update({ admin_notes: newNote })
+            .eq("id", item.id);
+
+          if (error) {
+            noteMessage.textContent = "Could not save note.";
+            alert("Could not save note: " + error.message);
+          } else {
+            item.admin_notes = newNote;
+            noteMessage.textContent = "Note saved successfully.";
+          }
+
+        } catch (error) {
+          noteMessage.textContent = "Save failed.";
+          alert("Unexpected error: " + error.message);
+
+        } finally {
+          saveNoteButton.disabled = false;
+          saveNoteButton.textContent = "Save Note";
+        }
+      });
+
+      notesCell.appendChild(notesArea);
+      notesCell.appendChild(saveNoteButton);
+      notesCell.appendChild(noteMessage);
+      tr.appendChild(notesCell);
 
       // Delete button
       const actionCell = document.createElement("td");
@@ -331,7 +411,7 @@
           }
 
           if (!deletedRows || deletedRows.length === 0) {
-            alert("The enquiry was not deleted. Please check your administrator permissions.");
+            alert("The enquiry was not deleted. Please check administrator permissions.");
             deleteButton.disabled = false;
             deleteButton.textContent = "Delete";
             return;
@@ -341,7 +421,7 @@
           await loadEnquiries();
 
         } catch (error) {
-          alert("An unexpected error occurred: " + error.message);
+          alert("Unexpected error: " + error.message);
           deleteButton.disabled = false;
           deleteButton.textContent = "Delete";
         }
@@ -377,7 +457,7 @@
 
     const { data, error } = await client
       .from("buyer_enquiries")
-      .select("id,name,email,country,whatsapp,property_type,budget,requirements,status,created_at")
+      .select("id,name,email,country,whatsapp,property_type,budget,requirements,status,admin_notes,created_at")
       .order("created_at", { ascending: false });
 
     if (error) {
@@ -426,21 +506,27 @@
     const email = document.getElementById("email").value;
     const password = document.getElementById("password").value;
 
-    const { error } = await client.auth.signInWithPassword({
-      email,
-      password
-    });
+    try {
+      const { error } = await client.auth.signInWithPassword({
+        email,
+        password
+      });
 
-    loginButton.disabled = false;
+      if (error) {
+        loginMessage.textContent = error.message;
+        return;
+      }
 
-    if (error) {
-      loginMessage.textContent = error.message;
-      return;
+      loginMessage.textContent = "";
+      showDashboard(true);
+      await loadEnquiries();
+
+    } catch (error) {
+      loginMessage.textContent = "Login failed: " + error.message;
+
+    } finally {
+      loginButton.disabled = false;
     }
-
-    loginMessage.textContent = "";
-    showDashboard(true);
-    await loadEnquiries();
   });
 
   logoutButton.addEventListener("click", async () => {
