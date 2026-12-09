@@ -1,0 +1,292 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Infinite Property Dubai</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #f4f5f7;
+      color: #222;
+    }
+    header {
+      background: #101c32;
+      color: white;
+      padding: 22px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+    header h2 { margin: 0; color: #d5b46a; }
+    main { padding: 25px; max-width: 1200px; margin: auto; }
+    .panel {
+      background: white;
+      padding: 24px;
+      border-radius: 10px;
+      margin-bottom: 22px;
+      box-shadow: 0 2px 10px #0000000c;
+    }
+    input, button, select {
+      padding: 11px;
+      border-radius: 5px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+    }
+    input { display: block; width: 100%; margin: 12px 0; }
+    button {
+      background: #c4a45c;
+      color: #101c32;
+      border: 0;
+      cursor: pointer;
+      font-weight: bold;
+    }
+    button:hover { opacity: .9; }
+    .logout { background: white; color: #101c32; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 15px;
+    }
+    .stat {
+      background: #101c32;
+      color: white;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .stat strong {
+      display: block;
+      font-size: 28px;
+      color: #d5b46a;
+      margin-top: 8px;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 850px; }
+    th, td {
+      text-align: left;
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      vertical-align: top;
+    }
+    th { background: #101c32; color: white; }
+    .message { margin-top: 12px; color: #9b2828; }
+    .hidden { display: none; }
+    .details { max-width: 250px; white-space: pre-wrap; }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h2>INFINITE PROPERTY DUBAI</h2>
+  <button id="logoutButton" class="logout hidden">Log out</button>
+</header>
+
+<main>
+  <section id="loginPanel" class="panel">
+    <h2>Administrator Login</h2>
+    <p>Sign in to manage your buyer enquiries.</p>
+    <form id="loginForm">
+      <input id="email" type="email" placeholder="Administrator email" required>
+      <input id="password" type="password" placeholder="Password" required>
+      <button type="submit">Sign In</button>
+    </form>
+    <p id="loginMessage" class="message"></p>
+  </section>
+
+  <section id="dashboard" class="hidden">
+    <div class="panel">
+      <h2>Buyer Enquiries Dashboard</h2>
+      <p>Manage and follow up with your property leads.</p>
+      <button id="refreshButton">Refresh Enquiries</button>
+      <p id="dashboardMessage"></p>
+    </div>
+
+    <div class="stats">
+      <div class="stat">Total Enquiries<strong id="totalCount">0</strong></div>
+      <div class="stat">New<strong id="newCount">0</strong></div>
+      <div class="stat">Contacted<strong id="contactedCount">0</strong></div>
+      <div class="stat">Qualified<strong id="qualifiedCount">0</strong></div>
+      <div class="stat">Closed<strong id="closedCount">0</strong></div>
+    </div>
+
+    <div class="panel" style="margin-top:22px;">
+      <h2>All Buyer Enquiries</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Buyer</th>
+              <th>Contact</th>
+              <th>Country</th>
+              <th>Property</th>
+              <th>Budget</th>
+              <th>Requirements</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="enquiryRows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const SUPABASE_URL = "https://isjrxkhafxezohqmagds.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_Cuv1K7k1hwgY2L2PtbqxLQ_fllHMZqv";
+
+  const client = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
+
+  const loginPanel = document.getElementById("loginPanel");
+  const dashboard = document.getElementById("dashboard");
+  const loginMessage = document.getElementById("loginMessage");
+  const dashboardMessage = document.getElementById("dashboardMessage");
+  const logoutButton = document.getElementById("logoutButton");
+  const enquiryRows = document.getElementById("enquiryRows");
+
+  function showDashboard(signedIn) {
+    loginPanel.classList.toggle("hidden", signedIn);
+    dashboard.classList.toggle("hidden", !signedIn);
+    logoutButton.classList.toggle("hidden", !signedIn);
+  }
+
+  async function loadEnquiries() {
+    dashboardMessage.textContent = "Loading enquiries...";
+    enquiryRows.replaceChildren();
+
+    const { data, error } = await client
+      .from("buyer_enquiries")
+      .select("id,name,email,country,whatsapp,property_type,budget,requirements,status,created_at")
+      .order("created_at", { ascending: false });
+
+    if (error) {
+      dashboardMessage.textContent = "Could not load enquiries: " + error.message;
+      return;
+    }
+
+    const counts = { New: 0, Contacted: 0, Qualified: 0, Closed: 0 };
+
+    document.getElementById("totalCount").textContent = data.length;
+
+    data.forEach((item) => {
+      if (counts[item.status] !== undefined) counts[item.status]++;
+      const tr = document.createElement("tr");
+
+      const values = [
+        new Date(item.created_at).toLocaleString(),
+        item.name,
+        item.email + (item.whatsapp ? "\n" + item.whatsapp : ""),
+        item.country || "",
+        item.property_type,
+        item.budget,
+        item.requirements || ""
+      ];
+
+      values.forEach((value, index) => {
+        const td = document.createElement("td");
+        td.textContent = value || "";
+        if (index === 6) td.className = "details";
+        tr.appendChild(td);
+      });
+
+      const statusCell = document.createElement("td");
+      const select = document.createElement("select");
+
+      ["New", "Contacted", "Qualified", "Closed"].forEach((status) => {
+        const option = document.createElement("option");
+        option.value = status;
+        option.textContent = status;
+        select.appendChild(option);
+      });
+
+      select.value = item.status || "New";
+
+      select.addEventListener("change", async () => {
+        select.disabled = true;
+        const { error } = await client
+          .from("buyer_enquiries")
+          .update({ status: select.value })
+          .eq("id", item.id);
+
+        if (error) {
+          alert("Could not update status: " + error.message);
+          select.value = item.status || "New";
+        } else {
+          item.status = select.value;
+          await loadEnquiries();
+        }
+        select.disabled = false;
+      });
+
+      statusCell.appendChild(select);
+      tr.appendChild(statusCell);
+      enquiryRows.appendChild(tr);
+    });
+
+    Object.entries(counts).forEach(([status, count]) => {
+      const id = status.toLowerCase() + "Count";
+      document.getElementById(id).textContent = count;
+    });
+
+    dashboardMessage.textContent = data.length + " enquiries loaded.";
+  }
+
+  document.getElementById("loginForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    loginMessage.textContent = "Signing in...";
+
+    const email = document.getElementById("email").value;
+    const password = document.getElementById("password").value;
+
+    const { error } = await client.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      loginMessage.textContent = error.message;
+      return;
+    }
+
+    loginMessage.textContent = "";
+    showDashboard(true);
+    await loadEnquiries();
+  });
+
+  logoutButton.addEventListener("click", async () => {
+    await client.auth.signOut();
+    showDashboard(false);
+  });
+
+  document.getElementById("refreshButton").addEventListener("click", loadEnquiries);
+
+  async function start() {
+    const { data } = await client.auth.getSession();
+    if (data.session) {
+      showDashboard(true);
+      await loadEnquiries();
+    } else {
+      showDashboard(false);
+    }
+  }
+
+  client.auth.onAuthStateChange((event, session) => {
+    if (event === "SIGNED_OUT") showDashboard(false);
+  });
+
+  start();
+</script>
+
+</body>
+</html>
