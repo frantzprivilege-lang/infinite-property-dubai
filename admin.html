@@ -81,7 +81,7 @@
       white-space: nowrap;
     }
 
-    .save-note-button {
+    .save-note-button, .save-date-button {
       background: #101c32;
       color: white;
       margin-top: 7px;
@@ -113,7 +113,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1150px;
+      min-width: 1300px;
     }
 
     th, td {
@@ -141,11 +141,17 @@
       display: block;
     }
 
-    .note-message {
+    .note-message, .date-message {
       display: block;
       margin-top: 6px;
       font-size: 12px;
       color: #267342;
+    }
+
+    .follow-up-input {
+      width: 155px;
+      display: block;
+      margin: 0;
     }
   </style>
 </head>
@@ -211,6 +217,7 @@
               <th>Requirements</th>
               <th>Status</th>
               <th>Private Notes</th>
+              <th>Follow-up Date</th>
               <th>Action</th>
             </tr>
           </thead>
@@ -253,7 +260,7 @@
     if (data.length === 0) {
       const tr = document.createElement("tr");
       const td = document.createElement("td");
-      td.colSpan = 10;
+      td.colSpan = 11;
       td.textContent = "No matching enquiries found.";
       tr.appendChild(td);
       enquiryRows.appendChild(tr);
@@ -295,11 +302,11 @@
         select.appendChild(option);
       });
 
-      const originalStatus = item.status || "New";
-      select.value = originalStatus;
+      select.value = item.status || "New";
 
       select.addEventListener("change", async () => {
         const newStatus = select.value;
+        const previousStatus = item.status || "New";
         select.disabled = true;
 
         try {
@@ -310,8 +317,7 @@
 
           if (error) {
             alert("Could not update status: " + error.message);
-            select.value = originalStatus;
-            select.disabled = false;
+            select.value = previousStatus;
             return;
           }
 
@@ -320,6 +326,8 @@
 
         } catch (error) {
           alert("Unexpected error: " + error.message);
+
+        } finally {
           select.disabled = false;
         }
       });
@@ -377,6 +385,59 @@
       notesCell.appendChild(saveNoteButton);
       notesCell.appendChild(noteMessage);
       tr.appendChild(notesCell);
+
+      // Follow-up date
+      const dateCell = document.createElement("td");
+
+      const dateInput = document.createElement("input");
+      dateInput.type = "date";
+      dateInput.className = "follow-up-input";
+      dateInput.value = item.follow_up_date || "";
+
+      const saveDateButton = document.createElement("button");
+      saveDateButton.className = "save-date-button";
+      saveDateButton.textContent = "Save Date";
+
+      const dateMessage = document.createElement("span");
+      dateMessage.className = "date-message";
+
+      saveDateButton.addEventListener("click", async () => {
+        saveDateButton.disabled = true;
+        saveDateButton.textContent = "Saving...";
+        dateMessage.textContent = "";
+
+        try {
+          const newDate = dateInput.value || null;
+
+          const { error } = await client
+            .from("buyer_enquiries")
+            .update({ follow_up_date: newDate })
+            .eq("id", item.id);
+
+          if (error) {
+            dateMessage.textContent = "Could not save date.";
+            alert("Could not save follow-up date: " + error.message);
+          } else {
+            item.follow_up_date = newDate;
+            dateMessage.textContent = newDate
+              ? "Follow-up date saved."
+              : "Follow-up date cleared.";
+          }
+
+        } catch (error) {
+          dateMessage.textContent = "Save failed.";
+          alert("Unexpected error: " + error.message);
+
+        } finally {
+          saveDateButton.disabled = false;
+          saveDateButton.textContent = "Save Date";
+        }
+      });
+
+      dateCell.appendChild(dateInput);
+      dateCell.appendChild(saveDateButton);
+      dateCell.appendChild(dateMessage);
+      tr.appendChild(dateCell);
 
       // Delete button
       const actionCell = document.createElement("td");
@@ -457,7 +518,7 @@
 
     const { data, error } = await client
       .from("buyer_enquiries")
-      .select("id,name,email,country,whatsapp,property_type,budget,requirements,status,admin_notes,created_at")
+      .select("id,name,email,country,whatsapp,property_type,budget,requirements,status,admin_notes,follow_up_date,created_at")
       .order("created_at", { ascending: false });
 
     if (error) {
