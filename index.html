@@ -18,7 +18,7 @@ nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
 .hero h1{font-size:52px;line-height:1.15;margin-bottom:22px}
 .hero p{font-size:18px;line-height:1.7;margin-bottom:28px}
 .gold{color:#dfbd73}
-.btn{display:inline-block;background:#d8b66b;color:#101d32;padding:15px 27px;text-decoration:none;font-weight:bold;border-radius:3px}
+.btn{display:inline-block;background:#d8b66b;color:#101d32;padding:15px 27px;text-decoration:none;font-weight:bold;border-radius:3px;border:0;cursor:pointer}
 section{padding:70px 8%}
 .heading{text-align:center;margin-bottom:40px}
 .heading h2{font-size:32px;margin-bottom:12px}
@@ -38,6 +38,24 @@ section{padding:70px 8%}
 #buyer-enquiry form textarea{width:100%;border:1px solid #ddd;border-radius:4px;font-size:15px}
 #buyer-enquiry form label{color:#18263c}
 footer{background:#091321;color:#bfc6d1;padding:25px;text-align:center;font-size:13px;line-height:1.8}
+
+/* Public property gallery */
+#available-properties{background:#fff}
+.property-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:25px}
+.property-card{border:1px solid #e5e7eb;border-radius:8px;overflow:hidden;background:#fff;box-shadow:0 4px 15px rgba(0,0,0,.06)}
+.property-gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;background:#eee}
+.property-gallery img,.property-gallery video{width:100%;height:180px;object-fit:cover;display:block}
+.property-gallery.single{grid-template-columns:1fr}
+.property-gallery.single img,.property-gallery.single video{height:240px}
+.property-info{padding:20px}
+.property-info h3{font-size:21px;margin-bottom:10px}
+.property-location{color:#687386;margin-bottom:12px}
+.property-price{font-size:20px;font-weight:bold;color:#a17a32;margin-bottom:14px}
+.property-details{display:flex;flex-wrap:wrap;gap:12px;color:#596579;font-size:14px;margin-bottom:14px}
+.property-description{color:#687386;line-height:1.6;margin-bottom:18px}
+.property-contact{display:inline-block;background:#101d32;color:#fff;padding:12px 18px;text-decoration:none;border-radius:4px;font-weight:bold}
+.gallery-message{text-align:center;color:#687386;line-height:1.7;padding:20px;grid-column:1/-1}
+
 @media(max-width:700px){
 header{justify-content:center;text-align:center}
 nav{line-height:2.5}
@@ -108,6 +126,18 @@ style="padding:10px;border-radius:4px;margin-right:15px;">
 <h3>Off-Plan Properties</h3>
 <p>Learn about new developments and upcoming communities.</p>
 </div>
+</div>
+</section>
+
+<!-- LIVE PROPERTY LISTINGS FROM SUPABASE -->
+<section id="available-properties">
+<div class="heading">
+<h2>Available Properties</h2>
+<p>Explore our property opportunities in Dubai.</p>
+</div>
+
+<div id="property-listings" class="property-grid">
+<p class="gallery-message">Loading properties...</p>
 </div>
 </section>
 
@@ -193,7 +223,6 @@ Submit Property Enquiry
 <p>Proposed real estate brand. Brokerage licensing and authorization pending.</p>
 </footer>
 
-
 <script>
 const translations = {
 en: {
@@ -269,7 +298,7 @@ ru: {
 nav:["Главная","Недвижимость","О нас","Контакты"],
 hero:["Откройте <span class='gold'>безграничные</span> возможности в Дубае","Откройте для себя жилую, коммерческую недвижимость и элитные объекты в Дубае.","Посмотреть возможности"],
 properties:["Категории недвижимости","Откройте для себя различные возможности покупки недвижимости в Дубае."],
-cards:[["Элитные апартаменты","Элитные апартаменты в престижных районах Дубая."],["Роскошные виллы","Элегантные дома и исключительные жилые пространства."],["Коммерческая недвижимость","Офисы и возможности коммерческой недвижимости."],["Строящаяся недвижимость","Новые проекты и развивающиеся районы." ]],
+cards:[["Элитные апартаменты","Элитные апартаменты в престижных районах Дубая."],["Роскошные виллы","Элегантные дома и исключительные жилые пространства."],["Коммерческая недвижимость","Офисы и возможности коммерческой недвижимости."],["Строящаяся недвижимость","Новые проекты и развивающиеся районы."]],
 about:["Об Infinite Property Dubai","Наша цель — соединять международных покупателей с возможностями приобретения недвижимости в Дубае, предоставляя понятную информацию и профессиональную поддержку."],
 contact:["Давайте вместе изучим рынок недвижимости Дубая","Хотите купить квартиру, виллу или коммерческую недвижимость в Дубае? Свяжитесь с нашей командой.","Связаться через WhatsApp"],
 email:"Электронная почта:",
@@ -313,7 +342,6 @@ function changeLanguage(language) {
     if (t.nav[i]) el.textContent = t.nav[i];
   });
 
-  setText(".hero h1", "");
   const heroTitle = document.querySelector(".hero h1");
   if (heroTitle) heroTitle.innerHTML = t.hero[0];
   setText(".hero p", t.hero[1]);
@@ -323,9 +351,7 @@ function changeLanguage(language) {
   setText("#properties .heading p", t.properties[1]);
 
   document.querySelectorAll("#properties .card").forEach((card, i) => {
-    if (t.cards[i]) {
-      setTextFromCard(card, t.cards[i]);
-    }
+    if (t.cards[i]) setTextFromCard(card, t.cards[i]);
   });
 
   setText("#about h2", t.about[0]);
@@ -398,7 +424,6 @@ document.addEventListener("DOMContentLoaded", function () {
 
 <script>
 const SUPABASE_URL = "https://isjrxkhafxezohqmagds.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_Cuv1K7k1hwgY2L2PtbqxLQ_fllHMZqv";
 
 const enquiryForm = document.querySelector("#buyer-enquiry form");
@@ -462,6 +487,211 @@ if (enquiryForm) {
     }
   });
 }
+</script>
+
+<!-- PUBLIC PROPERTY GALLERY -->
+<script>
+async function loadPublicProperties() {
+  const container = document.getElementById("property-listings");
+  if (!container) return;
+
+  container.innerHTML = '<p class="gallery-message">Loading properties...</p>';
+
+  try {
+    const response = await fetch(
+      SUPABASE_URL +
+      "/rest/v1/properties?select=id,title,description,location,property_type,price,currency,bedrooms,bathrooms,area_sqft,status&status=eq.published&order=created_at.desc",
+      {
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY
+        }
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("Could not load published properties.");
+    }
+
+    const properties = await response.json();
+    container.replaceChildren();
+
+    if (!properties.length) {
+      const empty = document.createElement("p");
+      empty.className = "gallery-message";
+      empty.textContent = "No published properties are available at the moment. Please check again soon.";
+      container.appendChild(empty);
+      return;
+    }
+
+    for (const property of properties) {
+      const card = document.createElement("article");
+      card.className = "property-card";
+
+      const gallery = document.createElement("div");
+      gallery.className = "property-gallery";
+
+      const mediaResponse = await fetch(
+        SUPABASE_URL +
+        "/rest/v1/property_media?select=file_name,file_path,media_type,is_cover,display_order&property_id=eq." +
+        encodeURIComponent(property.id) +
+        "&order=display_order.asc",
+        {
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY
+          }
+        }
+      );
+
+      if (!mediaResponse.ok) {
+        throw new Error("Could not load property photos.");
+      }
+
+      const mediaItems = await mediaResponse.json();
+      const displayItems = mediaItems.filter(item =>
+        item.media_type === "image" || item.media_type === "video"
+      );
+
+      if (displayItems.length === 1) {
+        gallery.classList.add("single");
+      }
+
+      if (displayItems.length === 0) {
+        const placeholder = document.createElement("p");
+        placeholder.className = "gallery-message";
+        placeholder.textContent = "Photos coming soon";
+        gallery.appendChild(placeholder);
+      }
+
+      displayItems.forEach(item => {
+        const safePath = String(item.file_path)
+          .split("/")
+          .map(part => encodeURIComponent(part))
+          .join("/");
+
+        const mediaUrl =
+          SUPABASE_URL +
+          "/storage/v1/object/public/property-media/" +
+          safePath;
+
+        let mediaElement;
+
+        if (item.media_type === "video") {
+          mediaElement = document.createElement("video");
+          mediaElement.controls = true;
+          mediaElement.preload = "metadata";
+          mediaElement.playsInline = true;
+        } else {
+          mediaElement = document.createElement("img");
+          mediaElement.alt = property.title || "Dubai property";
+          mediaElement.loading = "lazy";
+        }
+
+        mediaElement.src = mediaUrl;
+        gallery.appendChild(mediaElement);
+      });
+
+      const info = document.createElement("div");
+      info.className = "property-info";
+
+      const title = document.createElement("h3");
+      title.textContent = property.title || "Dubai Property";
+      info.appendChild(title);
+
+      if (property.location) {
+        const location = document.createElement("p");
+        location.className = "property-location";
+        location.textContent = property.location;
+        info.appendChild(location);
+      }
+
+      if (property.price !== null && property.price !== undefined) {
+        const price = document.createElement("p");
+        price.className = "property-price";
+        const currency = property.currency || "AED";
+        const numericPrice = Number(property.price);
+
+        price.textContent = Number.isFinite(numericPrice)
+          ? currency + " " + numericPrice.toLocaleString("en-US")
+          : currency + " " + property.price;
+
+        info.appendChild(price);
+      }
+
+      const details = document.createElement("div");
+      details.className = "property-details";
+
+      if (property.property_type) {
+        const type = document.createElement("span");
+        type.textContent = property.property_type;
+        details.appendChild(type);
+      }
+
+      if (property.bedrooms !== null && property.bedrooms !== undefined) {
+        const beds = document.createElement("span");
+        beds.textContent = property.bedrooms + " Bedrooms";
+        details.appendChild(beds);
+      }
+
+      if (property.bathrooms !== null && property.bathrooms !== undefined) {
+        const baths = document.createElement("span");
+        baths.textContent = property.bathrooms + " Bathrooms";
+        details.appendChild(baths);
+      }
+
+      if (property.area_sqft !== null && property.area_sqft !== undefined) {
+        const area = document.createElement("span");
+        area.textContent = Number(property.area_sqft).toLocaleString("en-US") + " sq ft";
+        details.appendChild(area);
+      }
+
+      if (details.children.length) {
+        info.appendChild(details);
+      }
+
+      if (property.description) {
+        const description = document.createElement("p");
+        description.className = "property-description";
+        description.textContent = property.description;
+        info.appendChild(description);
+      }
+
+      const contactLink = document.createElement("a");
+      contactLink.className = "property-contact";
+      contactLink.href = "#buyer-enquiry";
+      contactLink.textContent = "Enquire About This Property";
+      contactLink.addEventListener("click", function() {
+        const requirements = document.querySelector(
+          "#buyer-enquiry textarea[name='requirements']"
+        );
+
+        if (requirements) {
+          requirements.value = "I am interested in: " + (property.title || "this property");
+        }
+      });
+
+      info.appendChild(contactLink);
+      card.appendChild(gallery);
+      card.appendChild(info);
+      container.appendChild(card);
+    }
+
+  } catch (error) {
+    console.error("Property gallery error:", error);
+
+    container.replaceChildren();
+
+    const errorMessage = document.createElement("p");
+    errorMessage.className = "gallery-message";
+    errorMessage.textContent =
+      "We could not load the properties right now. Please try again later.";
+
+    container.appendChild(errorMessage);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", loadPublicProperties);
 </script>
 
 </body>
