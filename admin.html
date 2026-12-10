@@ -154,33 +154,112 @@
       margin: 0;
     }
 
-    .property-card {
+    .property-card, .professional-card {
       padding: 18px;
       margin: 15px 0;
       border: 1px solid #ccc;
       border-radius: 8px;
+      background: #fff;
     }
 
-    .property-card input[type="file"] {
+    .property-card input[type="file"],
+    .professional-card input[type="file"] {
       margin: 12px 0;
     }
 
-    .property-message {
+    .property-message, .professional-message {
       margin-top: 10px;
       font-size: 14px;
     }
 
-    .property-actions {
+    .property-actions, .professional-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin: 12px 0;
     }
 
-    .property-actions button { margin: 0; }
-    .property-actions .danger { background: #a52a2a; color: white; }
-    .property-actions .secondary { background: #263b59; color: white; }
-    .property-status { font-weight: bold; text-transform: capitalize; }
+    .property-actions button,
+    .professional-actions button { margin: 0; }
+
+    .property-actions .danger,
+    .professional-actions .danger {
+      background: #a52a2a;
+      color: white;
+    }
+
+    .property-actions .secondary {
+      background: #263b59;
+      color: white;
+    }
+
+    .property-status {
+      font-weight: bold;
+      text-transform: capitalize;
+    }
+
+    .professional-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+    }
+
+    .professional-form-grid input,
+    .professional-form-grid select {
+      width: 100%;
+      margin: 6px 0 12px;
+    }
+
+    .professional-photo {
+      width: 105px;
+      height: 105px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #d5b46a;
+      display: block;
+      margin: 10px 0;
+      background: #eee;
+    }
+
+    .professional-card label,
+    .property-card label {
+      display: block;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .professional-card input,
+    .professional-card select {
+      max-width: 500px;
+    }
+
+    .assignment-row {
+      margin: 15px 0;
+      padding: 13px;
+      background: #f4f5f7;
+      border-radius: 6px;
+    }
+
+    .assignment-row select {
+      width: 100%;
+      max-width: 450px;
+      margin: 8px 0;
+    }
+
+    .small-help {
+      font-size: 13px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    .success-text { color: #267342; }
+    .warning-text { color: #9b2828; }
+
+    @media (max-width: 600px) {
+      main { padding: 12px; }
+      .panel { padding: 16px; }
+      header { padding: 16px; }
+    }
   </style>
 </head>
 
@@ -195,7 +274,7 @@
 
   <section id="loginPanel" class="panel">
     <h2>Administrator Login</h2>
-    <p>Sign in to manage your buyer enquiries and properties.</p>
+    <p>Sign in to manage your buyer enquiries, properties and professionals.</p>
 
     <form id="loginForm">
       <input id="email" type="email" placeholder="Administrator email" required>
@@ -215,15 +294,109 @@
       <p id="dashboardMessage"></p>
     </div>
 
+    <!-- PROFESSIONAL MANAGEMENT -->
+
+    <div class="panel" id="professional-management">
+      <h2>Professional Profile Management</h2>
+      <p>
+        Create and manage up to three professional profiles.
+        You control these profiles and decide which professional is
+        responsible for each property.
+      </p>
+
+      <p id="professionalCount">Loading professional profiles...</p>
+
+      <h3>Add New Professional</h3>
+
+      <form id="professionalForm">
+        <div class="professional-form-grid">
+
+          <div>
+            <label for="professionalName">Full name</label>
+            <input id="professionalName" type="text"
+              placeholder="Full name" required>
+          </div>
+
+          <div>
+            <label for="professionalPosition">Position</label>
+            <select id="professionalPosition" required>
+              <option value="">Select position</option>
+              <option value="Agent">Agent</option>
+              <option value="CEO">CEO</option>
+              <option value="Property Manager">Property Manager</option>
+              <option value="Sales Manager">Sales Manager</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="professionalRera">RERA card number</label>
+            <input id="professionalRera" type="text"
+              placeholder="RERA card number">
+          </div>
+
+          <div>
+            <label for="professionalPhone">Phone</label>
+            <input id="professionalPhone" type="tel"
+              placeholder="Phone number">
+          </div>
+
+          <div>
+            <label for="professionalWhatsapp">WhatsApp</label>
+            <input id="professionalWhatsapp" type="tel"
+              placeholder="WhatsApp number">
+          </div>
+
+          <div>
+            <label for="professionalEmail">Email</label>
+            <input id="professionalEmail" type="email"
+              placeholder="Email address">
+          </div>
+
+          <div>
+            <label for="professionalPhoto">Profile photo</label>
+            <input id="professionalPhoto" type="file"
+              accept="image/jpeg,image/png,image/webp">
+          </div>
+
+        </div>
+
+        <button id="professionalSaveButton" type="submit">
+          Add Professional
+        </button>
+
+        <p id="professionalFormMessage"></p>
+      </form>
+
+      <hr style="margin:25px 0;">
+
+      <h3>Existing Professional Profiles</h3>
+      <p class="small-help">
+        You can edit a profile at any time. A professional who is assigned
+        to a property must first be reassigned before that profile can be deleted.
+      </p>
+
+      <div id="professionalList">
+        Professional profiles will load after administrator login.
+      </div>
+    </div>
+
+    <!-- END PROFESSIONAL MANAGEMENT -->
+
     <!-- PROPERTY MANAGEMENT -->
 
     <div class="panel" id="property-management">
       <h2>Property Management</h2>
-      <p>Add, edit, publish, hide, mark unavailable, or permanently delete properties displayed on your client website. Permanent deletion also removes that property's uploaded photos and videos.</p>
+      <p>
+        Add, edit, publish, hide, mark unavailable, or permanently delete
+        properties displayed on your client website. Permanent deletion
+        also removes that property's uploaded photos and videos.
+      </p>
 
       <h3>Add New Property</h3>
 
       <form id="propertyForm">
+
         <input id="propertyTitle" type="text"
           placeholder="Property title" required>
 
@@ -255,6 +428,19 @@
         <textarea id="propertyDescription"
           placeholder="Property description"
           rows="5" style="width:100%;margin:12px 0;padding:11px;"></textarea>
+
+        <label for="newPropertyProfessional">
+          Assign responsible professional
+        </label>
+
+        <select id="newPropertyProfessional" style="width:100%;margin:10px 0;">
+          <option value="">Select a professional</option>
+        </select>
+
+        <p class="small-help">
+          A professional must be assigned before a property can be published.
+          Draft properties may be saved without an assignment.
+        </p>
 
         <label for="propertyPhotos">Property photos and videos</label>
         <input id="propertyPhotos" type="file"
@@ -344,11 +530,46 @@
   const searchInput = document.getElementById("searchInput");
 
   let allEnquiries = [];
+  let allProfessionals = [];
 
   function showDashboard(signedIn) {
     loginPanel.classList.toggle("hidden", signedIn);
     dashboard.classList.toggle("hidden", !signedIn);
     logoutButton.classList.toggle("hidden", !signedIn);
+  }
+
+  function createElement(tag, text, className) {
+    const element = document.createElement(tag);
+    if (text !== undefined && text !== null) {
+      element.textContent = text;
+    }
+    if (className) element.className = className;
+    return element;
+  }
+
+  function getProfessionalName(id) {
+    const professional = allProfessionals.find(person => person.id === id);
+    return professional ? professional.full_name : "Not assigned";
+  }
+
+  function populateProfessionalSelect(select, selectedId, includeEmpty = true) {
+    select.replaceChildren();
+
+    if (includeEmpty) {
+      const emptyOption = document.createElement("option");
+      emptyOption.value = "";
+      emptyOption.textContent = "Not assigned";
+      select.appendChild(emptyOption);
+    }
+
+    allProfessionals.forEach(person => {
+      const option = document.createElement("option");
+      option.value = person.id;
+      option.textContent = person.full_name + " — " + person.position;
+      select.appendChild(option);
+    });
+
+    select.value = selectedId || "";
   }
 
   // ==================================
@@ -385,14 +606,11 @@
         const td = document.createElement("td");
         td.textContent = value || "";
 
-        if (index === 6) {
-          td.className = "details";
-        }
+        if (index === 6) td.className = "details";
 
         tr.appendChild(td);
       });
 
-      // Status selector
       const statusCell = document.createElement("td");
       const select = document.createElement("select");
 
@@ -427,7 +645,6 @@
 
         } catch (error) {
           alert("Unexpected error: " + error.message);
-
         } finally {
           select.disabled = false;
         }
@@ -436,20 +653,14 @@
       statusCell.appendChild(select);
       tr.appendChild(statusCell);
 
-      // Private notes
       const notesCell = document.createElement("td");
-
       const notesArea = document.createElement("textarea");
       notesArea.className = "notes-area";
       notesArea.placeholder = "Write private client notes...";
       notesArea.value = item.admin_notes || "";
 
-      const saveNoteButton = document.createElement("button");
-      saveNoteButton.className = "save-note-button";
-      saveNoteButton.textContent = "Save Note";
-
-      const noteMessage = document.createElement("span");
-      noteMessage.className = "note-message";
+      const saveNoteButton = createElement("button", "Save Note", "save-note-button");
+      const noteMessage = createElement("span", "", "note-message");
 
       saveNoteButton.addEventListener("click", async () => {
         saveNoteButton.disabled = true;
@@ -471,36 +682,26 @@
             item.admin_notes = newNote;
             noteMessage.textContent = "Note saved successfully.";
           }
-
         } catch (error) {
           noteMessage.textContent = "Save failed.";
           alert("Unexpected error: " + error.message);
-
         } finally {
           saveNoteButton.disabled = false;
           saveNoteButton.textContent = "Save Note";
         }
       });
 
-      notesCell.appendChild(notesArea);
-      notesCell.appendChild(saveNoteButton);
-      notesCell.appendChild(noteMessage);
+      notesCell.append(notesArea, saveNoteButton, noteMessage);
       tr.appendChild(notesCell);
 
-      // Follow-up date
       const dateCell = document.createElement("td");
-
       const dateInput = document.createElement("input");
       dateInput.type = "date";
       dateInput.className = "follow-up-input";
       dateInput.value = item.follow_up_date || "";
 
-      const saveDateButton = document.createElement("button");
-      saveDateButton.className = "save-date-button";
-      saveDateButton.textContent = "Save Date";
-
-      const dateMessage = document.createElement("span");
-      dateMessage.className = "date-message";
+      const saveDateButton = createElement("button", "Save Date", "save-date-button");
+      const dateMessage = createElement("span", "", "date-message");
 
       saveDateButton.addEventListener("click", async () => {
         saveDateButton.disabled = true;
@@ -524,28 +725,20 @@
               ? "Follow-up date saved."
               : "Follow-up date cleared.";
           }
-
         } catch (error) {
           dateMessage.textContent = "Save failed.";
           alert("Unexpected error: " + error.message);
-
         } finally {
           saveDateButton.disabled = false;
           saveDateButton.textContent = "Save Date";
         }
       });
 
-      dateCell.appendChild(dateInput);
-      dateCell.appendChild(saveDateButton);
-      dateCell.appendChild(dateMessage);
+      dateCell.append(dateInput, saveDateButton, dateMessage);
       tr.appendChild(dateCell);
 
-      // Delete button
       const actionCell = document.createElement("td");
-      const deleteButton = document.createElement("button");
-
-      deleteButton.textContent = "Delete";
-      deleteButton.className = "delete-button";
+      const deleteButton = createElement("button", "Delete", "delete-button");
 
       deleteButton.addEventListener("click", async () => {
         const confirmed = window.confirm(
@@ -591,7 +784,6 @@
 
       actionCell.appendChild(deleteButton);
       tr.appendChild(actionCell);
-
       enquiryRows.appendChild(tr);
     });
   }
@@ -638,9 +830,7 @@
     };
 
     allEnquiries.forEach(item => {
-      if (counts[item.status] !== undefined) {
-        counts[item.status]++;
-      }
+      if (counts[item.status] !== undefined) counts[item.status]++;
     });
 
     document.getElementById("totalCount").textContent = allEnquiries.length;
@@ -650,12 +840,342 @@
     document.getElementById("closedCount").textContent = counts.Closed;
 
     filterEnquiries();
-
-    dashboardMessage.textContent =
-      allEnquiries.length + " enquiries loaded.";
+    dashboardMessage.textContent = allEnquiries.length + " enquiries loaded.";
   }
 
   searchInput.addEventListener("input", filterEnquiries);
+
+  // ==================================
+  // PROFESSIONAL PROFILE MANAGEMENT
+  // ==================================
+
+  const professionalForm = document.getElementById("professionalForm");
+  const professionalList = document.getElementById("professionalList");
+  const professionalCount = document.getElementById("professionalCount");
+  const professionalFormMessage = document.getElementById("professionalFormMessage");
+
+  async function loadProfessionals() {
+    professionalList.textContent = "Loading professional profiles...";
+
+    const { data, error } = await client
+      .from("property_professionals")
+      .select("*")
+      .order("created_at", { ascending: true });
+
+    if (error) {
+      professionalList.textContent =
+        "Could not load professional profiles: " + error.message;
+      professionalCount.textContent = "Could not load profile count.";
+      return;
+    }
+
+    allProfessionals = data || [];
+
+    professionalCount.textContent =
+      allProfessionals.length + " of 3 professional profiles used.";
+
+    const newPropertySelect = document.getElementById("newPropertyProfessional");
+    populateProfessionalSelect(newPropertySelect, newPropertySelect.value);
+
+    const addButton = document.getElementById("professionalSaveButton");
+    addButton.disabled = allProfessionals.length >= 3;
+    addButton.textContent = allProfessionals.length >= 3
+      ? "Maximum of 3 Profiles Reached"
+      : "Add Professional";
+
+    professionalList.replaceChildren();
+
+    if (allProfessionals.length === 0) {
+      professionalList.textContent =
+        "No professional profiles yet. Add your first professional above.";
+      return;
+    }
+
+    allProfessionals.forEach(person => {
+      const card = createElement("div", undefined, "professional-card");
+
+      const heading = createElement("h3", person.full_name);
+      const photo = document.createElement("img");
+      photo.className = "professional-photo";
+      photo.alt = "Professional profile photo";
+      if (person.profile_photo_url) {
+        photo.src = person.profile_photo_url;
+      } else {
+        photo.alt = "No profile photo uploaded";
+      }
+
+      const nameLabel = createElement("label", "Full name");
+      const nameInput = document.createElement("input");
+      nameInput.type = "text";
+      nameInput.value = person.full_name || "";
+
+      const positionLabel = createElement("label", "Position");
+      const positionSelect = document.createElement("select");
+
+      ["Agent", "CEO", "Property Manager", "Sales Manager", "Other"].forEach(position => {
+        const option = document.createElement("option");
+        option.value = position;
+        option.textContent = position;
+        positionSelect.appendChild(option);
+      });
+      positionSelect.value = person.position || "Agent";
+
+      const reraLabel = createElement("label", "RERA card number");
+      const reraInput = document.createElement("input");
+      reraInput.type = "text";
+      reraInput.value = person.rera_card_number || "";
+
+      const phoneLabel = createElement("label", "Phone");
+      const phoneInput = document.createElement("input");
+      phoneInput.type = "tel";
+      phoneInput.value = person.phone || "";
+
+      const whatsappLabel = createElement("label", "WhatsApp");
+      const whatsappInput = document.createElement("input");
+      whatsappInput.type = "tel";
+      whatsappInput.value = person.whatsapp || "";
+
+      const emailLabel = createElement("label", "Email");
+      const emailInput = document.createElement("input");
+      emailInput.type = "email";
+      emailInput.value = person.email || "";
+
+      const photoLabel = createElement("label", "Replace profile photo");
+      const photoInput = document.createElement("input");
+      photoInput.type = "file";
+      photoInput.accept = "image/jpeg,image/png,image/webp";
+
+      const actions = createElement("div", undefined, "professional-actions");
+
+      const saveButton = createElement("button", "Save Changes");
+      const deleteButton = createElement("button", "Delete Profile", "danger");
+      const message = createElement("p", "", "professional-message");
+
+      saveButton.addEventListener("click", async () => {
+        const fullName = nameInput.value.trim();
+
+        if (!fullName) {
+          message.textContent = "Full name is required.";
+          return;
+        }
+
+        const photoFile = photoInput.files[0];
+
+        if (photoFile && !["image/jpeg", "image/png", "image/webp"].includes(photoFile.type)) {
+          message.textContent = "Please select a JPG, PNG or WebP photo.";
+          return;
+        }
+
+        if (photoFile && photoFile.size > 10 * 1024 * 1024) {
+          message.textContent = "Profile photo must be 10 MB or smaller.";
+          return;
+        }
+
+        saveButton.disabled = true;
+        message.textContent = "Saving profile...";
+
+        try {
+          let photoUrl = person.profile_photo_url || null;
+
+          if (photoFile) {
+            const safeName = photoFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+            const path = "professionals/" + person.id + "/" +
+              Date.now() + "-" + safeName;
+
+            const { error: uploadError } = await client.storage
+              .from("property-media")
+              .upload(path, photoFile);
+
+            if (uploadError) throw uploadError;
+
+            const { data: publicData } = client.storage
+              .from("property-media")
+              .getPublicUrl(path);
+
+            photoUrl = publicData.publicUrl;
+          }
+
+          const { error: updateError } = await client
+            .from("property_professionals")
+            .update({
+              full_name: fullName,
+              position: positionSelect.value,
+              rera_card_number: reraInput.value.trim() || null,
+              phone: phoneInput.value.trim() || null,
+              whatsapp: whatsappInput.value.trim() || null,
+              email: emailInput.value.trim() || null,
+              profile_photo_url: photoUrl,
+              updated_at: new Date().toISOString()
+            })
+            .eq("id", person.id);
+
+          if (updateError) throw updateError;
+
+          message.textContent = "Professional profile updated successfully.";
+          await loadProfessionals();
+          await loadProperties();
+
+        } catch (error) {
+          message.textContent = "Could not save profile: " + error.message;
+        } finally {
+          saveButton.disabled = false;
+        }
+      });
+
+      deleteButton.addEventListener("click", async () => {
+        const confirmed = confirm(
+          "Delete the professional profile for " + person.full_name +
+          "? This cannot be undone."
+        );
+
+        if (!confirmed) return;
+
+        deleteButton.disabled = true;
+        message.textContent = "Checking property assignments...";
+
+        try {
+          const { data: assignedProperties, error: assignmentError } = await client
+            .from("properties")
+            .select("id,title")
+            .eq("assigned_professional_id", person.id);
+
+          if (assignmentError) throw assignmentError;
+
+          if (assignedProperties && assignedProperties.length > 0) {
+            const names = assignedProperties.map(p => p.title || "Untitled property").join(", ");
+            message.textContent =
+              "Cannot delete. This professional is assigned to: " + names +
+              ". Reassign those properties first.";
+            deleteButton.disabled = false;
+            return;
+          }
+
+          const { error: deleteError } = await client
+            .from("property_professionals")
+            .delete()
+            .eq("id", person.id);
+
+          if (deleteError) throw deleteError;
+
+          message.textContent = "Profile deleted.";
+          await loadProfessionals();
+          await loadProperties();
+
+        } catch (error) {
+          message.textContent = "Could not delete profile: " + error.message;
+          deleteButton.disabled = false;
+        }
+      });
+
+      actions.append(saveButton, deleteButton);
+
+      card.append(
+        heading,
+        photo,
+        nameLabel, nameInput,
+        positionLabel, positionSelect,
+        reraLabel, reraInput,
+        phoneLabel, phoneInput,
+        whatsappLabel, whatsappInput,
+        emailLabel, emailInput,
+        photoLabel, photoInput,
+        actions,
+        message
+      );
+
+      professionalList.appendChild(card);
+    });
+  }
+
+  professionalForm.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    professionalFormMessage.textContent = "";
+
+    if (allProfessionals.length >= 3) {
+      professionalFormMessage.textContent =
+        "You have reached the maximum of three professional profiles.";
+      return;
+    }
+
+    const fullName = document.getElementById("professionalName").value.trim();
+    const position = document.getElementById("professionalPosition").value;
+    const photoFile = document.getElementById("professionalPhoto").files[0];
+
+    if (!fullName || !position) {
+      professionalFormMessage.textContent = "Full name and position are required.";
+      return;
+    }
+
+    if (photoFile && !["image/jpeg", "image/png", "image/webp"].includes(photoFile.type)) {
+      professionalFormMessage.textContent = "Please select a JPG, PNG or WebP photo.";
+      return;
+    }
+
+    if (photoFile && photoFile.size > 10 * 1024 * 1024) {
+      professionalFormMessage.textContent = "Profile photo must be 10 MB or smaller.";
+      return;
+    }
+
+    const button = document.getElementById("professionalSaveButton");
+    button.disabled = true;
+    professionalFormMessage.textContent = "Creating professional profile...";
+
+    try {
+      const { data: newPerson, error: insertError } = await client
+        .from("property_professionals")
+        .insert({
+          full_name: fullName,
+          position: position,
+          rera_card_number: document.getElementById("professionalRera").value.trim() || null,
+          phone: document.getElementById("professionalPhone").value.trim() || null,
+          whatsapp: document.getElementById("professionalWhatsapp").value.trim() || null,
+          email: document.getElementById("professionalEmail").value.trim() || null
+        })
+        .select()
+        .single();
+
+      if (insertError) throw insertError;
+
+      if (photoFile) {
+        const safeName = photoFile.name.replace(/[^a-zA-Z0-9._-]/g, "_");
+        const path = "professionals/" + newPerson.id + "/" +
+          Date.now() + "-" + safeName;
+
+        const { error: uploadError } = await client.storage
+          .from("property-media")
+          .upload(path, photoFile);
+
+        if (uploadError) {
+          throw new Error(
+            "Profile was created, but photo upload failed: " + uploadError.message
+          );
+        }
+
+        const { data: publicData } = client.storage
+          .from("property-media")
+          .getPublicUrl(path);
+
+        const { error: photoUpdateError } = await client
+          .from("property_professionals")
+          .update({ profile_photo_url: publicData.publicUrl })
+          .eq("id", newPerson.id);
+
+        if (photoUpdateError) throw photoUpdateError;
+      }
+
+      professionalForm.reset();
+      professionalFormMessage.textContent = "Professional profile created successfully.";
+      await loadProfessionals();
+      await loadProperties();
+
+    } catch (error) {
+      professionalFormMessage.textContent = "Error: " + error.message;
+      await loadProfessionals();
+    } finally {
+      button.disabled = allProfessionals.length >= 3;
+    }
+  });
 
   // ==================================
   // PROPERTY MANAGEMENT
@@ -685,133 +1205,260 @@
       return;
     }
 
-    propertyList.innerHTML = "";
+    propertyList.replaceChildren();
 
     for (const property of data) {
-      const item = document.createElement("div");
-      item.className = "property-card";
+      const item = createElement("div", undefined, "property-card");
 
-      const title = document.createElement("h3");
-      title.textContent = property.title || "Untitled property";
+      const title = createElement("h3", property.title || "Untitled property");
 
-      const details = document.createElement("p");
-      details.textContent =
-        (property.location || "Location not set") + " | AED " +
-        Number(property.price || 0).toLocaleString() + " | Status: " +
-        (property.status || "draft");
+      const details = createElement(
+        "p",
+        (property.location || "Location not set") +
+        " | AED " + Number(property.price || 0).toLocaleString() +
+        " | Status: " + (property.status || "draft")
+      );
 
-      const fileLabel = document.createElement("label");
-      fileLabel.textContent = "Select additional property photos or videos";
-      fileLabel.style.display = "block";
+      const assignedName = getProfessionalName(property.assigned_professional_id);
+      const assignedInfo = createElement(
+        "p",
+        "Currently assigned professional: " + assignedName
+      );
 
+      const assignmentRow = createElement("div", undefined, "assignment-row");
+      const assignmentLabel = createElement("label", "Assign responsible professional");
+
+      const assignmentSelect = document.createElement("select");
+      populateProfessionalSelect(assignmentSelect, property.assigned_professional_id);
+
+      const assignmentButton = createElement("button", "Save Assignment");
+      const assignmentMessage = createElement("p", "", "property-message");
+
+      assignmentButton.addEventListener("click", async () => {
+        const selectedId = assignmentSelect.value || null;
+
+        if (property.status === "published" && !selectedId) {
+          assignmentMessage.textContent =
+            "A published property must have an assigned professional. Hide it first if you want to remove the assignment.";
+          return;
+        }
+
+        assignmentButton.disabled = true;
+        assignmentMessage.textContent = "Saving assignment...";
+
+        try {
+          const { error: assignmentSaveError } = await client
+            .from("properties")
+            .update({ assigned_professional_id: selectedId })
+            .eq("id", property.id);
+
+          if (assignmentSaveError) throw assignmentSaveError;
+
+          assignmentMessage.textContent = "Professional assignment saved.";
+          await loadProperties();
+
+        } catch (error) {
+          assignmentMessage.textContent =
+            "Could not save assignment: " + error.message;
+          assignmentButton.disabled = false;
+        }
+      });
+
+      assignmentRow.append(
+        assignmentLabel,
+        assignmentSelect,
+        assignmentButton,
+        assignmentMessage
+      );
+
+      const fileLabel = createElement("label", "Select additional property photos or videos");
       const fileInput = document.createElement("input");
       fileInput.type = "file";
       fileInput.multiple = true;
       fileInput.accept = "image/jpeg,image/png,image/webp,video/mp4,video/quicktime";
 
-      const uploadButton = document.createElement("button");
+      const uploadButton = createElement("button", "Upload Photos / Videos");
       uploadButton.type = "button";
-      uploadButton.textContent = "Upload Photos / Videos";
 
-      const actions = document.createElement("div");
-      actions.className = "property-actions";
+      const actions = createElement("div", undefined, "property-actions");
 
-      const editButton = document.createElement("button");
+      const editButton = createElement("button", "Edit Details", "secondary");
       editButton.type = "button";
-      editButton.textContent = "Edit Details";
-      editButton.className = "secondary";
 
-      const visibilityButton = document.createElement("button");
+      const visibilityButton = createElement(
+        "button",
+        property.status === "published" ? "Hide from Website" : "Publish on Website",
+        "secondary"
+      );
       visibilityButton.type = "button";
-      visibilityButton.textContent = property.status === "published" ? "Hide from Website" : "Publish on Website";
-      visibilityButton.className = "secondary";
 
-      const soldButton = document.createElement("button");
+      const soldButton = createElement("button", "Mark Sold / Rented", "secondary");
       soldButton.type = "button";
-      soldButton.textContent = "Mark Sold / Rented";
-      soldButton.className = "secondary";
 
-      const deleteButton = document.createElement("button");
+      const deleteButton = createElement("button", "Delete Permanently", "danger");
       deleteButton.type = "button";
-      deleteButton.textContent = "Delete Permanently";
-      deleteButton.className = "danger";
 
-      const message = document.createElement("p");
-      message.className = "property-message";
+      const message = createElement("p", "", "property-message");
 
       editButton.addEventListener("click", async () => {
         const nextTitle = prompt("Property title:", property.title || "");
         if (nextTitle === null) return;
-        if (!nextTitle.trim()) { message.textContent = "Title cannot be empty."; return; }
+        if (!nextTitle.trim()) {
+          message.textContent = "Title cannot be empty.";
+          return;
+        }
+
         const nextLocation = prompt("Location:", property.location || "");
         if (nextLocation === null) return;
+
         const nextPrice = prompt("Price in AED:", String(property.price ?? ""));
         if (nextPrice === null) return;
+
         const parsedPrice = Number(nextPrice);
-        if (!Number.isFinite(parsedPrice) || parsedPrice < 0) { message.textContent = "Enter a valid price."; return; }
+        if (!Number.isFinite(parsedPrice) || parsedPrice < 0) {
+          message.textContent = "Enter a valid price.";
+          return;
+        }
+
         const nextDescription = prompt("Description:", property.description || "");
         if (nextDescription === null) return;
 
         editButton.disabled = true;
         message.textContent = "Saving changes...";
-        const { error: updateError } = await client.from("properties").update({
-          title: nextTitle.trim(),
-          location: nextLocation.trim(),
-          price: parsedPrice,
-          description: nextDescription
-        }).eq("id", property.id);
-        editButton.disabled = false;
-        if (updateError) { message.textContent = "Could not update property: " + updateError.message; return; }
-        await loadProperties();
+
+        try {
+          const { error: updateError } = await client
+            .from("properties")
+            .update({
+              title: nextTitle.trim(),
+              location: nextLocation.trim(),
+              price: parsedPrice,
+              description: nextDescription
+            })
+            .eq("id", property.id);
+
+          if (updateError) throw updateError;
+          await loadProperties();
+
+        } catch (error) {
+          message.textContent = "Could not update property: " + error.message;
+          editButton.disabled = false;
+        }
       });
 
       visibilityButton.addEventListener("click", async () => {
         const nextStatus = property.status === "published" ? "draft" : "published";
-        const actionText = nextStatus === "published" ? "publish this property on the public website" : "hide this property from the public website";
+
+        if (nextStatus === "published" && !property.assigned_professional_id) {
+          message.textContent =
+            "Assign a professional to this property before publishing it.";
+          return;
+        }
+
+        const actionText = nextStatus === "published"
+          ? "publish this property on the public website"
+          : "hide this property from the public website";
+
         if (!confirm("Are you sure you want to " + actionText + "?")) return;
+
         visibilityButton.disabled = true;
-        const { error: statusError } = await client.from("properties").update({ status: nextStatus }).eq("id", property.id);
-        if (statusError) { message.textContent = "Could not change status: " + statusError.message; visibilityButton.disabled = false; return; }
-        await loadProperties();
+
+        try {
+          const { error: statusError } = await client
+            .from("properties")
+            .update({ status: nextStatus })
+            .eq("id", property.id);
+
+          if (statusError) throw statusError;
+          await loadProperties();
+
+        } catch (error) {
+          message.textContent = "Could not change status: " + error.message;
+          visibilityButton.disabled = false;
+        }
       });
 
       soldButton.addEventListener("click", async () => {
-        if (!confirm("Mark this property as sold / no longer available? It will be hidden from the public website, but its record and media will be kept.")) return;
+        if (!confirm(
+          "Mark this property as sold / no longer available? It will be hidden from the public website, but its record and media will be kept."
+        )) return;
+
         soldButton.disabled = true;
-        const { error: soldError } = await client.from("properties").update({ status: "sold" }).eq("id", property.id);
-        if (soldError) { message.textContent = "Could not update status: " + soldError.message; soldButton.disabled = false; return; }
-        await loadProperties();
+
+        try {
+          const { error: soldError } = await client
+            .from("properties")
+            .update({ status: "sold" })
+            .eq("id", property.id);
+
+          if (soldError) throw soldError;
+          await loadProperties();
+
+        } catch (error) {
+          message.textContent = "Could not update status: " + error.message;
+          soldButton.disabled = false;
+        }
       });
 
       deleteButton.addEventListener("click", async () => {
-        const firstConfirm = confirm("PERMANENT DELETE: This will remove this property and all photos/videos uploaded for it. This cannot be undone. Continue?");
+        const firstConfirm = confirm(
+          "PERMANENT DELETE: This will remove this property and all photos/videos uploaded for it. This cannot be undone. Continue?"
+        );
         if (!firstConfirm) return;
-        const secondConfirm = confirm("Final confirmation: permanently delete ‘" + (property.title || "this property") + "’ and its uploaded media?");
+
+        const secondConfirm = confirm(
+          "Final confirmation: permanently delete '" +
+          (property.title || "this property") +
+          "' and its uploaded media?"
+        );
         if (!secondConfirm) return;
 
         deleteButton.disabled = true;
         message.textContent = "Checking uploaded media...";
+
         try {
           const { data: mediaRows, error: mediaQueryError } = await client
-            .from("property_media").select("file_path").eq("property_id", property.id);
-          if (mediaQueryError) throw new Error("Could not retrieve media records: " + mediaQueryError.message);
+            .from("property_media")
+            .select("file_path")
+            .eq("property_id", property.id);
+
+          if (mediaQueryError) {
+            throw new Error("Could not retrieve media records: " + mediaQueryError.message);
+          }
 
           const paths = (mediaRows || []).map(row => row.file_path).filter(Boolean);
+
           if (paths.length) {
             message.textContent = "Removing uploaded photos/videos...";
-            const { error: storageError } = await client.storage.from("property-media").remove(paths);
-            if (storageError) throw new Error("Could not remove uploaded files: " + storageError.message);
+            const { error: storageError } = await client.storage
+              .from("property-media")
+              .remove(paths);
+
+            if (storageError) {
+              throw new Error("Could not remove uploaded files: " + storageError.message);
+            }
           }
 
           const { error: mediaDeleteError } = await client
-            .from("property_media").delete().eq("property_id", property.id);
-          if (mediaDeleteError) throw new Error("Files were removed, but media records could not be deleted: " + mediaDeleteError.message);
+            .from("property_media")
+            .delete()
+            .eq("property_id", property.id);
+
+          if (mediaDeleteError) {
+            throw new Error("Files were removed, but media records could not be deleted: " + mediaDeleteError.message);
+          }
 
           const { error: propertyDeleteError } = await client
-            .from("properties").delete().eq("id", property.id);
-          if (propertyDeleteError) throw new Error("Media records were removed, but the property could not be deleted: " + propertyDeleteError.message);
+            .from("properties")
+            .delete()
+            .eq("id", property.id);
+
+          if (propertyDeleteError) {
+            throw new Error("Media records were removed, but the property could not be deleted: " + propertyDeleteError.message);
+          }
 
           await loadProperties();
+
         } catch (deleteError) {
           message.textContent = "Deletion stopped: " + deleteError.message;
           deleteButton.disabled = false;
@@ -820,30 +1467,50 @@
 
       uploadButton.addEventListener("click", async () => {
         const files = Array.from(fileInput.files);
-        if (!files.length) { message.textContent = "Please select files first."; return; }
-        if (files.some(file => file.size > 50 * 1024 * 1024)) { message.textContent = "Each file must be 50 MB or smaller."; return; }
+
+        if (!files.length) {
+          message.textContent = "Please select files first.";
+          return;
+        }
+
+        if (files.some(file => file.size > 50 * 1024 * 1024)) {
+          message.textContent = "Each file must be 50 MB or smaller.";
+          return;
+        }
 
         uploadButton.disabled = true;
         message.textContent = "Uploading files...";
+
         try {
           for (let i = 0; i < files.length; i++) {
             const file = files[i];
             const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
-            const path = "properties/" + property.id + "/" + Date.now() + "-" + i + "-" + safeName;
-            const { error: uploadError } = await client.storage.from("property-media").upload(path, file);
+            const path = "properties/" + property.id + "/" +
+              Date.now() + "-" + i + "-" + safeName;
+
+            const { error: uploadError } = await client.storage
+              .from("property-media")
+              .upload(path, file);
+
             if (uploadError) throw uploadError;
-            const { error: mediaError } = await client.from("property_media").insert({
-              property_id: property.id,
-              file_name: file.name,
-              file_path: path,
-              media_type: file.type.startsWith("image/") ? "image" : "video",
-              is_cover: i === 0,
-              display_order: i
-            });
+
+            const { error: mediaError } = await client
+              .from("property_media")
+              .insert({
+                property_id: property.id,
+                file_name: file.name,
+                file_path: path,
+                media_type: file.type.startsWith("image/") ? "image" : "video",
+                is_cover: i === 0,
+                display_order: i
+              });
+
             if (mediaError) throw mediaError;
           }
+
           message.textContent = "All files uploaded successfully!";
           fileInput.value = "";
+
         } catch (uploadError) {
           message.textContent = "Upload error: " + uploadError.message;
         } finally {
@@ -852,12 +1519,27 @@
       });
 
       actions.append(editButton, visibilityButton, soldButton, deleteButton);
-      item.append(title, details, actions, fileLabel, fileInput, uploadButton, message);
+
+      item.append(
+        title,
+        details,
+        assignedInfo,
+        assignmentRow,
+        actions,
+        fileLabel,
+        fileInput,
+        uploadButton,
+        message
+      );
+
       propertyList.appendChild(item);
     }
   }
 
-  // Create a new property
+  // ==================================
+  // CREATE A NEW PROPERTY
+  // ==================================
+
   if (propertyForm) {
     propertyForm.addEventListener("submit", async function(event) {
       event.preventDefault();
@@ -870,6 +1552,22 @@
 
       try {
         const title = document.getElementById("propertyTitle").value.trim();
+        const isPublished = document.getElementById("propertyPublish").checked;
+        const assignedProfessionalId =
+          document.getElementById("newPropertyProfessional").value || null;
+
+        if (isPublished && !assignedProfessionalId) {
+          throw new Error(
+            "Please assign a professional before publishing this property."
+          );
+        }
+
+        if (
+          assignedProfessionalId &&
+          !allProfessionals.some(person => person.id === assignedProfessionalId)
+        ) {
+          throw new Error("Please select a valid professional.");
+        }
 
         const files = Array.from(
           document.getElementById("propertyPhotos").files
@@ -895,8 +1593,8 @@
           area_sqft: document.getElementById("propertyArea").value
             ? Number(document.getElementById("propertyArea").value) : null,
           description: document.getElementById("propertyDescription").value.trim(),
-          status: document.getElementById("propertyPublish").checked
-            ? "published" : "draft"
+          status: isPublished ? "published" : "draft",
+          assigned_professional_id: assignedProfessionalId
         };
 
         const { data, error: saveError } = await client
@@ -911,13 +1609,9 @@
 
         for (let i = 0; i < files.length; i++) {
           const file = files[i];
+          const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "_");
 
-          const safeName = file.name.replace(
-            /[^a-zA-Z0-9._-]/g, "_"
-          );
-
-          const path =
-            "properties/" + savedProperty.id + "/" +
+          const path = "properties/" + savedProperty.id + "/" +
             Date.now() + "-" + i + "-" + safeName;
 
           const { error: uploadError } = await client.storage
@@ -932,8 +1626,7 @@
               property_id: savedProperty.id,
               file_name: file.name,
               file_path: path,
-              media_type: file.type.startsWith("image/")
-                ? "image" : "video",
+              media_type: file.type.startsWith("image/") ? "image" : "video",
               is_cover: i === 0,
               display_order: i
             });
@@ -990,12 +1683,13 @@
 
       loginMessage.textContent = "";
       showDashboard(true);
+
       await loadEnquiries();
+      await loadProfessionals();
       await loadProperties();
 
     } catch (error) {
       loginMessage.textContent = "Login failed: " + error.message;
-
     } finally {
       loginButton.disabled = false;
     }
@@ -1020,6 +1714,7 @@
     if (data.session) {
       showDashboard(true);
       await loadEnquiries();
+      await loadProfessionals();
       await loadProperties();
     } else {
       showDashboard(false);

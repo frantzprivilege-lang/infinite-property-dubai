@@ -54,8 +54,62 @@ footer{background:#091321;color:#bfc6d1;padding:25px;text-align:center;font-size
 .property-details{display:flex;flex-wrap:wrap;gap:12px;color:#596579;font-size:14px;margin-bottom:14px}
 .property-description{color:#687386;line-height:1.6;margin-bottom:18px}
 .property-contact{display:inline-block;background:#101d32;color:#fff;padding:12px 18px;text-decoration:none;border-radius:4px;font-weight:bold}
-.gallery-message{text-align:center;color:#687386;line-height:1.7;padding:20px;grid-column:1/-1}
 
+/* Assigned professional profile */
+.professional-card{
+  margin-top:20px;
+  padding:16px;
+  background:#f5f6f8;
+  border:1px solid #e5e7eb;
+  border-radius:7px;
+}
+.professional-heading{
+  font-size:16px;
+  font-weight:bold;
+  margin-bottom:12px;
+  color:#18263c;
+}
+.professional-content{
+  display:flex;
+  align-items:center;
+  gap:14px;
+  flex-wrap:wrap;
+}
+.professional-photo{
+  width:76px;
+  height:76px;
+  border-radius:50%;
+  object-fit:cover;
+  border:2px solid #d8b66b;
+}
+.professional-details{
+  flex:1;
+  min-width:150px;
+}
+.professional-details p{
+  padding:3px 0;
+  color:#596579;
+  font-size:14px;
+  overflow-wrap:anywhere;
+}
+.professional-details strong{
+  color:#18263c;
+}
+.professional-actions{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+.professional-actions a{
+  display:inline-block;
+  padding:9px 12px;
+  background:#101d32;
+  color:white;
+  text-decoration:none;
+  border-radius:4px;
+  font-size:13px;
+}
 @media(max-width:700px){
 header{justify-content:center;text-align:center}
 nav{line-height:2.5}
@@ -125,7 +179,6 @@ nav{line-height:2.5}
 </div>
 </section>
 
-<!-- LIVE PROPERTY LISTINGS FROM SUPABASE -->
 <section id="available-properties">
 <div class="heading">
 <h2>Available Properties</h2>
@@ -157,10 +210,7 @@ nav{line-height:2.5}
 <p>Tell us what you are looking for. Our team will be happy to assist.</p>
 </div>
 
-<form action="https://formsubmit.co/frantz.privilege@gmail.com" method="POST" style="max-width:600px;margin:auto;display:grid;gap:15px;">
-<input type="hidden" name="_subject" value="New Infinite Property Dubai Buyer Enquiry">
-<input type="hidden" name="_captcha" value="true">
-
+<form style="max-width:600px;margin:auto;display:grid;gap:15px;">
 <input required name="name" placeholder="Your full name" style="padding:14px;">
 <input required type="email" name="email" placeholder="Your email address" style="padding:14px;">
 <input name="country" placeholder="Your country" style="padding:14px;">
@@ -377,6 +427,18 @@ function changeLanguage(language) {
 
     const placeholder = card.querySelector(".property-gallery .gallery-message");
     if (placeholder) placeholder.textContent = t.gallery[4];
+
+    const professionalHeading = card.querySelector(".professional-heading");
+    if (professionalHeading) {
+      professionalHeading.textContent = ({
+        en:"Your Property Contact",
+        fr:"Votre interlocuteur immobilier",
+        es:"Su contacto inmobiliario",
+        de:"Ihr Immobilienkontakt",
+        ru:"Ваш контакт по недвижимости",
+        ar:"مسؤول التواصل العقاري"
+      })[language] || "Your Property Contact";
+    }
   });
 
   setText("#about h2", t.about[0]);
@@ -535,12 +597,112 @@ async function loadPublicProperties() {
     container.replaceChildren(paragraph);
   }
 
+  function makeContactLink(label, url) {
+    const link = document.createElement("a");
+    link.textContent = label;
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    return link;
+  }
+
+  function createProfessionalCard(person) {
+    if (!person) return null;
+
+    const card = document.createElement("div");
+    card.className = "professional-card";
+
+    const heading = document.createElement("h4");
+    heading.className = "professional-heading";
+    heading.textContent = ({
+      en: "Your Property Contact",
+      fr: "Votre interlocuteur immobilier",
+      es: "Su contacto inmobiliario",
+      de: "Ihr Immobilienkontakt",
+      ru: "Ваш контакт по недвижимости",
+      ar: "مسؤول التواصل العقاري"
+    })[document.getElementById("language-selector")?.value || "en"] || "Your Property Contact";
+
+    card.appendChild(heading);
+
+    const content = document.createElement("div");
+    content.className = "professional-content";
+
+    if (person.profile_photo_url) {
+      const photo = document.createElement("img");
+      photo.className = "professional-photo";
+      photo.src = person.profile_photo_url;
+      photo.alt = person.full_name || "Property professional";
+      photo.loading = "lazy";
+      photo.onerror = function() {
+        photo.style.display = "none";
+      };
+      content.appendChild(photo);
+    }
+
+    const details = document.createElement("div");
+    details.className = "professional-details";
+
+    const name = document.createElement("p");
+    const nameStrong = document.createElement("strong");
+    nameStrong.textContent = person.full_name || "";
+    name.appendChild(nameStrong);
+    details.appendChild(name);
+
+    if (person.position) {
+      const position = document.createElement("p");
+      position.textContent = person.position;
+      details.appendChild(position);
+    }
+
+    if (person.rera_card_number) {
+      const rera = document.createElement("p");
+      rera.textContent = "RERA: " + person.rera_card_number;
+      details.appendChild(rera);
+    }
+
+    content.appendChild(details);
+    card.appendChild(content);
+
+    const actions = document.createElement("div");
+    actions.className = "professional-actions";
+
+    if (person.phone) {
+      const phone = String(person.phone).trim();
+      actions.appendChild(
+        makeContactLink("Call", "tel:" + phone.replace(/[^\d+]/g, ""))
+      );
+    }
+
+    if (person.whatsapp) {
+      const whatsappNumber = String(person.whatsapp).replace(/\D/g, "");
+      if (whatsappNumber) {
+        actions.appendChild(
+          makeContactLink("WhatsApp", "https://wa.me/" + whatsappNumber)
+        );
+      }
+    }
+
+    if (person.email) {
+      actions.appendChild(
+        makeContactLink("Email", "mailto:" + person.email)
+      );
+    }
+
+    if (actions.children.length) {
+      card.appendChild(actions);
+    }
+
+    return card;
+  }
+
   showGalleryMessage("loading");
 
   try {
+    // Load published properties, including assigned professional IDs.
     const response = await fetch(
       SUPABASE_URL +
-      "/rest/v1/properties?select=id,title,description,location,property_type,price,currency,bedrooms,bathrooms,area_sqft,status&status=eq.published&order=created_at.desc",
+      "/rest/v1/properties?select=id,title,description,location,property_type,price,currency,bedrooms,bathrooms,area_sqft,status,assigned_professional_id&status=eq.published&order=created_at.desc",
       {
         headers: {
           "apikey": SUPABASE_KEY,
@@ -550,17 +712,59 @@ async function loadPublicProperties() {
     );
 
     if (!response.ok) {
-      throw new Error("Could not load published properties.");
+      throw new Error("Could not load published properties: " + await response.text());
     }
 
     const properties = await response.json();
-    container.replaceChildren();
 
     if (!properties.length) {
       showGalleryMessage("empty");
       return;
     }
 
+    // Find the IDs of professionals assigned to these properties.
+    const professionalIds = [
+      ...new Set(
+        properties
+          .map(property => property.assigned_professional_id)
+          .filter(Boolean)
+      )
+    ];
+
+    let professionals = [];
+
+    // Load only professionals assigned to published properties.
+    if (professionalIds.length > 0) {
+      const professionalUrl =
+        SUPABASE_URL +
+        "/rest/v1/property_professionals?select=id,full_name,position,profile_photo_url,rera_card_number,phone,whatsapp,email&id=in.(" +
+        professionalIds.map(id => encodeURIComponent(id)).join(",") +
+        ")";
+
+      const professionalResponse = await fetch(
+        professionalUrl,
+        {
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY
+          }
+        }
+      );
+
+      if (!professionalResponse.ok) {
+        throw new Error("Could not load assigned professionals: " + await professionalResponse.text());
+      }
+
+      professionals = await professionalResponse.json();
+    }
+
+    const professionalMap = new Map(
+      professionals.map(person => [person.id, person])
+    );
+
+    container.replaceChildren();
+
+    // Create one card for each published property.
     for (const property of properties) {
       const card = document.createElement("article");
       card.className = "property-card";
@@ -568,6 +772,7 @@ async function loadPublicProperties() {
       const gallery = document.createElement("div");
       gallery.className = "property-gallery";
 
+      // Load property photos and videos.
       const mediaResponse = await fetch(
         SUPABASE_URL +
         "/rest/v1/property_media?select=file_name,file_path,media_type,is_cover,display_order&property_id=eq." +
@@ -582,10 +787,11 @@ async function loadPublicProperties() {
       );
 
       if (!mediaResponse.ok) {
-        throw new Error("Could not load property photos.");
+        throw new Error("Could not load property photos: " + await mediaResponse.text());
       }
 
       const mediaItems = await mediaResponse.json();
+
       const displayItems = mediaItems.filter(item =>
         item.media_type === "image" || item.media_type === "video"
       );
@@ -646,6 +852,7 @@ async function loadPublicProperties() {
       if (property.price !== null && property.price !== undefined) {
         const price = document.createElement("p");
         price.className = "property-price";
+
         const currency = property.currency || "AED";
         const numericPrice = Number(property.price);
 
@@ -679,7 +886,8 @@ async function loadPublicProperties() {
 
       if (property.area_sqft !== null && property.area_sqft !== undefined) {
         const area = document.createElement("span");
-        area.dataset.originalValue = Number(property.area_sqft).toLocaleString("en-US") + " sq ft";
+        area.dataset.originalValue =
+          Number(property.area_sqft).toLocaleString("en-US") + " sq ft";
         details.appendChild(area);
       }
 
@@ -694,6 +902,18 @@ async function loadPublicProperties() {
         info.appendChild(description);
       }
 
+      // Display the one professional assigned to this property.
+      const assignedProfessional = property.assigned_professional_id
+        ? professionalMap.get(property.assigned_professional_id)
+        : null;
+
+      const professionalCard = createProfessionalCard(assignedProfessional);
+
+      if (professionalCard) {
+        info.appendChild(professionalCard);
+      }
+
+      // Property enquiry button.
       const contactLink = document.createElement("a");
       contactLink.className = "property-contact";
       contactLink.href = "#buyer-enquiry";
@@ -705,18 +925,22 @@ async function loadPublicProperties() {
         );
 
         if (requirements) {
-          requirements.value = "I am interested in: " + (property.title || "this property");
+          requirements.value =
+            "I am interested in: " + (property.title || "this property");
         }
       });
 
       info.appendChild(contactLink);
+
       card.appendChild(gallery);
       card.appendChild(info);
       container.appendChild(card);
     }
 
-    // Apply the currently selected language to the newly loaded listings.
-    changeLanguage(document.getElementById("language-selector")?.value || "en");
+    // Apply the currently selected language to the property listings.
+    changeLanguage(
+      document.getElementById("language-selector")?.value || "en"
+    );
 
   } catch (error) {
     console.error("Property gallery error:", error);
