@@ -398,6 +398,13 @@
       <form id="propertyForm">
 
         <input id="propertyTitle" type="text"
+        <label for="propertyAvailability">Property availability</label>
+
+<select id="propertyAvailability" required>
+  <option value="Available">Available</option>
+  <option value="Reserved">Reserved</option>
+  <option value="Sold">Sold</option>
+</select>
           placeholder="Property title" required>
 
         <input id="propertyLocation" type="text"
@@ -1594,6 +1601,7 @@
             ? Number(document.getElementById("propertyArea").value) : null,
           description: document.getElementById("propertyDescription").value.trim(),
           status: isPublished ? "published" : "draft",
+          availability_status: document.getElementById("propertyAvailability").value,
           assigned_professional_id: assignedProfessionalId
         };
 
