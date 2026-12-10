@@ -914,15 +914,17 @@ async function loadPublicProperties() {
       }
 
       // Property enquiry button.
-      const contactLink = document.createElement("a");
-      contactLink.className = "property-contact";
-      contactLink.href = "#buyer-enquiry";
-      contactLink.textContent = currentTranslations().gallery[5];
+      
+const contactLink = document.createElement("a");
+contactLink.className = "property-contact";
+contactLink.href = "#buyer-enquiry";
+contactLink.textContent = currentTranslations().gallery[5];
 
-      contactLink.addEventListener("click", function() {
-        const requirements = document.querySelector(
-          "#buyer-enquiry textarea[name='requirements']"
-        );
+contactLink.addEventListener("click", function() {
+  const requirements = document.querySelector(
+    "#buyer-enquiry textarea[name='requirements']"
+  );
+
 
         if (requirements) {
           requirements.value =
@@ -931,6 +933,25 @@ async function loadPublicProperties() {
       });
 
       info.appendChild(contactLink);
+
+      // WhatsApp contact button
+      const whatsappLink = document.createElement("a");
+      whatsappLink.className = "property-contact";
+      whatsappLink.target = "_blank";
+      whatsappLink.rel = "noopener noreferrer";
+
+      const whatsappMessage =
+        "Hello Real Dubai Direct,\n\n" +
+        "I'm interested in: " + (property.title || "this property") +
+        ". Please send me more information, including the price, availability, and viewing options.\n\nThank you.";
+
+      whatsappLink.href =
+        "https://wa.me/971523161980?text=" +
+        encodeURIComponent(whatsappMessage);
+
+      whatsappLink.textContent = "Contact us on WhatsApp";
+
+      info.appendChild(whatsappLink);
 
       card.appendChild(gallery);
       card.appendChild(info);
