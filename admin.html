@@ -398,14 +398,14 @@
       <form id="propertyForm">
 
         <input id="propertyTitle" type="text"
-        <label for="propertyAvailability">Property availability</label>
-
-<select id="propertyAvailability" required>
-  <option value="Available">Available</option>
-  <option value="Reserved">Reserved</option>
-  <option value="Sold">Sold</option>
-</select>
           placeholder="Property title" required>
+
+        <label for="propertyAvailability">Property availability</label>
+        <select id="propertyAvailability" required>
+          <option value="Available">Available</option>
+          <option value="Reserved">Reserved</option>
+          <option value="Sold">Sold</option>
+        </select>
 
         <input id="propertyLocation" type="text"
           placeholder="Location (e.g. Dubai Marina)" required>
@@ -1330,6 +1330,27 @@
         const nextDescription = prompt("Description:", property.description || "");
         if (nextDescription === null) return;
 
+        const currentAvailability = ["Available", "Reserved", "Sold"].includes(property.availability_status)
+          ? property.availability_status
+          : "Available";
+        const nextAvailability = prompt(
+          "Availability (Available, Reserved, or Sold):",
+          currentAvailability
+        );
+        if (nextAvailability === null) return;
+
+        const normalizedAvailability = nextAvailability.trim().toLowerCase();
+        const availabilityValues = {
+          available: "Available",
+          reserved: "Reserved",
+          sold: "Sold"
+        };
+        const availabilityStatus = availabilityValues[normalizedAvailability];
+        if (!availabilityStatus) {
+          message.textContent = "Availability must be Available, Reserved, or Sold.";
+          return;
+        }
+
         editButton.disabled = true;
         message.textContent = "Saving changes...";
 
@@ -1340,7 +1361,8 @@
               title: nextTitle.trim(),
               location: nextLocation.trim(),
               price: parsedPrice,
-              description: nextDescription
+              description: nextDescription,
+              availability_status: availabilityStatus
             })
             .eq("id", property.id);
 
