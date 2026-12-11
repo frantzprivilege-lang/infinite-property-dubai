@@ -5,11 +5,37 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Real Dubai Direct | Dubai Property Opportunities</title>
-<meta name="description" content="Explore Dubai residential, commercial and luxury property opportunities. Contact Infinite Property Dubai.">
+<meta name="description" content="Explore Dubai residential, commercial and luxury property opportunities. Contact Real Dubai Direct.">
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  max-width: 240px;
+}
 
+.brand-logo img {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: 65px;
+  object-fit: contain;
+  object-position: left center;
+}
+
+@media (max-width: 600px) {
+  .brand-logo {
+    max-width: 180px;
+  }
+
+  .brand-logo img {
+    max-width: 180px;
+    height: 52px;
+  }
+}
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 body{font-family:Arial,sans-serif;background:#fff;color:#18263c}
+body.lightbox-open{overflow:hidden}
 header{background:#101d32;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:15px}
 .logo{color:#d8b66b;font-size:23px;font-weight:bold;letter-spacing:1px}
 nav a{color:white;text-decoration:none;margin:0 10px;font-size:14px}
@@ -47,82 +73,165 @@ footer{background:#091321;color:#bfc6d1;padding:25px;text-align:center;font-size
 .property-gallery img,.property-gallery video{width:100%;height:180px;object-fit:cover;display:block}
 .property-gallery.single{grid-template-columns:1fr}
 .property-gallery.single img,.property-gallery.single video{height:240px}
+
+/* Clickable property photos */
+.property-gallery img.property-photo{
+  cursor:zoom-in;
+  transition:opacity .2s ease;
+}
+.property-gallery img.property-photo:hover{opacity:.88}
+
+/* Video watermark */
+.property-video-wrap{
+  position:relative;
+  width:100%;
+  height:180px;
+  overflow:hidden;
+  background:#000;
+}
+.property-gallery.single .property-video-wrap{height:240px}
+.property-video-wrap video{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.video-watermark{
+  position:absolute;
+  right:10px;
+  bottom:10px;
+  z-index:2;
+  color:rgba(255,255,255,.88);
+  background:rgba(10,22,39,.55);
+  border:1px solid rgba(216,182,107,.75);
+  padding:6px 9px;
+  border-radius:3px;
+  font-size:10px;
+  font-weight:bold;
+  letter-spacing:1px;
+  pointer-events:none;
+  text-shadow:0 1px 3px #000;
+  user-select:none;
+}
+
+/* Full-screen photo lightbox */
+#property-lightbox{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:99999;
+  background:rgba(0,0,0,.96);
+  align-items:center;
+  justify-content:center;
+  padding:65px 65px 75px;
+}
+#property-lightbox.open{display:flex}
+.lightbox-image{
+  display:block;
+  max-width:100%;
+  max-height:100%;
+  width:auto;
+  height:auto;
+  object-fit:contain;
+  user-select:none;
+  -webkit-user-drag:none;
+}
+.lightbox-close{
+  position:absolute;
+  top:15px;
+  right:22px;
+  width:46px;
+  height:46px;
+  border:0;
+  border-radius:50%;
+  color:#fff;
+  background:rgba(255,255,255,.14);
+  font-size:32px;
+  cursor:pointer;
+}
+.lightbox-nav{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:48px;
+  height:58px;
+  border:0;
+  border-radius:5px;
+  color:#fff;
+  background:rgba(255,255,255,.17);
+  font-size:34px;
+  cursor:pointer;
+}
+.lightbox-prev{left:15px}
+.lightbox-next{right:15px}
+.lightbox-counter{
+  position:absolute;
+  bottom:22px;
+  left:50%;
+  transform:translateX(-50%);
+  color:white;
+  font-size:15px;
+  background:rgba(0,0,0,.5);
+  padding:8px 15px;
+  border-radius:20px;
+}
+.lightbox-watermark{
+  position:absolute;
+  right:20px;
+  bottom:20px;
+  color:rgba(255,255,255,.75);
+  background:rgba(10,22,39,.6);
+  border:1px solid rgba(216,182,107,.7);
+  padding:7px 10px;
+  border-radius:3px;
+  font-size:11px;
+  font-weight:bold;
+  letter-spacing:1px;
+  pointer-events:none;
+}
+.lightbox-nav:hover,.lightbox-close:hover{background:rgba(216,182,107,.65)}
+.lightbox-nav:focus-visible,.lightbox-close:focus-visible{
+  outline:2px solid #d8b66b;
+  outline-offset:3px;
+}
+
 .property-info{padding:20px}
 .property-info h3{font-size:21px;margin-bottom:10px}
 .property-location{color:#687386;margin-bottom:12px}
 .property-price{font-size:20px;font-weight:bold;color:#a17a32;margin-bottom:14px}
 .property-details{display:flex;flex-wrap:wrap;gap:12px;color:#596579;font-size:14px;margin-bottom:14px}
 .property-description{color:#687386;line-height:1.6;margin-bottom:18px}
-.property-contact{display:inline-block;background:#101d32;color:#fff;padding:12px 18px;text-decoration:none;border-radius:4px;font-weight:bold}
+.property-contact{display:inline-block;background:#101d32;color:#fff;padding:12px 18px;text-decoration:none;border-radius:4px;font-weight:bold;margin:4px 5px 4px 0}
 
-/* Public property availability badge */
+/* Availability badge */
 .property-availability{display:inline-block;margin:0 0 14px;padding:7px 13px;border-radius:20px;font-size:12px;font-weight:bold;letter-spacing:.4px;text-transform:uppercase}
 .property-availability.available{background:#e7f6ec;color:#176b35}
 .property-availability.reserved{background:#fff3d6;color:#805b12}
 .property-availability.sold{background:#fde8e8;color:#a12626}
 .property-availability.unknown{background:#eef0f3;color:#4b5563}
 
-
 /* Assigned professional profile */
-.professional-card{
-  margin-top:20px;
-  padding:16px;
-  background:#f5f6f8;
-  border:1px solid #e5e7eb;
-  border-radius:7px;
-}
-.professional-heading{
-  font-size:16px;
-  font-weight:bold;
-  margin-bottom:12px;
-  color:#18263c;
-}
-.professional-content{
-  display:flex;
-  align-items:center;
-  gap:14px;
-  flex-wrap:wrap;
-}
-.professional-photo{
-  width:76px;
-  height:76px;
-  border-radius:50%;
-  object-fit:cover;
-  border:2px solid #d8b66b;
-}
-.professional-details{
-  flex:1;
-  min-width:150px;
-}
-.professional-details p{
-  padding:3px 0;
-  color:#596579;
-  font-size:14px;
-  overflow-wrap:anywhere;
-}
-.professional-details strong{
-  color:#18263c;
-}
-.professional-actions{
-  display:flex;
-  flex-wrap:wrap;
-  gap:8px;
-  margin-top:12px;
-}
-.professional-actions a{
-  display:inline-block;
-  padding:9px 12px;
-  background:#101d32;
-  color:white;
-  text-decoration:none;
-  border-radius:4px;
-  font-size:13px;
-}
+.professional-card{margin-top:20px;padding:16px;background:#f5f6f8;border:1px solid #e5e7eb;border-radius:7px}
+.professional-heading{font-size:16px;font-weight:bold;margin-bottom:12px;color:#18263c}
+.professional-content{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.professional-photo{width:76px;height:76px;border-radius:50%;object-fit:cover;border:2px solid #d8b66b}
+.professional-details{flex:1;min-width:150px}
+.professional-details p{padding:3px 0;color:#596579;font-size:14px;overflow-wrap:anywhere}
+.professional-details strong{color:#18263c}
+.professional-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.professional-actions a{display:inline-block;padding:9px 12px;background:#101d32;color:white;text-decoration:none;border-radius:4px;font-size:13px}
+
 @media(max-width:700px){
-header{justify-content:center;text-align:center}
-nav{line-height:2.5}
-.hero h1{font-size:37px}
-.hero{min-height:480px}
+  header{justify-content:center;text-align:center}
+  nav{line-height:2.5}
+  .hero h1{font-size:37px}
+  .hero{min-height:480px}
+  #property-lightbox{padding:65px 48px 75px}
+  .lightbox-prev{left:5px}
+  .lightbox-next{right:5px}
+  .lightbox-nav{width:38px;height:48px;font-size:27px}
+  .lightbox-close{top:10px;right:10px}
+  .lightbox-watermark{right:10px;bottom:65px;font-size:9px}
 }
 </style>
 </head>
@@ -130,8 +239,9 @@ nav{line-height:2.5}
 <body>
 
 <header>
-<div class="logo">REAL DUBAI DIRECT</div>
-<select id="language-selector" aria-label="Choose language" style="padding:10px;border-radius:4px;margin-right:15px;">
+<a class="brand-logo" href="#home">
+  <img src="real-dubai-direct-logo.png" alt="REAL DUBAI DIRECT">
+</a><select id="language-selector" aria-label="Choose language" style="padding:10px;border-radius:4px;margin-right:15px;">
 <option value="en">English</option>
 <option value="ar">العربية</option>
 <option value="fr">Français</option>
@@ -261,6 +371,114 @@ I agree to be contacted about my property enquiry.
 <p>© 2026 Infinite Property Dubai. All rights reserved.</p>
 <p>Proposed real estate brand. Brokerage licensing and authorization pending.</p>
 </footer>
+
+<!-- FULL-SCREEN PROPERTY PHOTO GALLERY -->
+<div id="property-lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Property photo gallery"
+     aria-hidden="true">
+
+  <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close gallery">×</button>
+  <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
+  <img class="lightbox-image" id="lightbox-image" src="" alt="Property photo">
+  <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">›</button>
+  <div class="lightbox-counter" id="lightbox-counter">1 / 1</div>
+  <div class="lightbox-watermark">REAL DUBAI DIRECT</div>
+</div>
+
+<script>
+/* PHOTO LIGHTBOX */
+let lightboxPhotos = [];
+let lightboxIndex = 0;
+let previousFocusedElement = null;
+
+function openPropertyLightbox(photos, index) {
+  if (!Array.isArray(photos) || photos.length === 0) return;
+
+  lightboxPhotos = photos;
+  lightboxIndex = Math.max(0, Math.min(index, photos.length - 1));
+  previousFocusedElement = document.activeElement;
+
+  const lightbox = document.getElementById("property-lightbox");
+  lightbox.classList.add("open");
+  lightbox.setAttribute("aria-hidden", "false");
+  document.body.classList.add("lightbox-open");
+
+  updateLightbox();
+  document.getElementById("lightbox-close").focus();
+}
+
+function updateLightbox() {
+  if (!lightboxPhotos.length) return;
+
+  const photo = lightboxPhotos[lightboxIndex];
+  const image = document.getElementById("lightbox-image");
+
+  image.src = photo.url;
+  image.alt = photo.alt || "Dubai property photo";
+
+  document.getElementById("lightbox-counter").textContent =
+    (lightboxIndex + 1) + " / " + lightboxPhotos.length;
+
+  const multiple = lightboxPhotos.length > 1;
+  document.getElementById("lightbox-prev").style.display = multiple ? "block" : "none";
+  document.getElementById("lightbox-next").style.display = multiple ? "block" : "none";
+}
+
+function closePropertyLightbox() {
+  const lightbox = document.getElementById("property-lightbox");
+  if (!lightbox) return;
+
+  lightbox.classList.remove("open");
+  lightbox.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("lightbox-open");
+
+  document.getElementById("lightbox-image").src = "";
+  lightboxPhotos = [];
+  lightboxIndex = 0;
+
+  if (previousFocusedElement && typeof previousFocusedElement.focus === "function") {
+    previousFocusedElement.focus();
+  }
+}
+
+function changeLightboxPhoto(direction) {
+  if (!lightboxPhotos.length) return;
+
+  lightboxIndex =
+    (lightboxIndex + direction + lightboxPhotos.length) % lightboxPhotos.length;
+
+  updateLightbox();
+}
+
+document.addEventListener("DOMContentLoaded", function() {
+  document.getElementById("lightbox-close").addEventListener("click", closePropertyLightbox);
+  document.getElementById("lightbox-prev").addEventListener("click", function() {
+    changeLightboxPhoto(-1);
+  });
+  document.getElementById("lightbox-next").addEventListener("click", function() {
+    changeLightboxPhoto(1);
+  });
+
+  document.getElementById("property-lightbox").addEventListener("click", function(event) {
+    if (event.target === this) closePropertyLightbox();
+  });
+
+  document.addEventListener("keydown", function(event) {
+    const lightbox = document.getElementById("property-lightbox");
+    if (!lightbox.classList.contains("open")) return;
+
+    if (event.key === "Escape") {
+      closePropertyLightbox();
+    } else if (event.key === "ArrowLeft") {
+      changeLightboxPhoto(-1);
+    } else if (event.key === "ArrowRight") {
+      changeLightboxPhoto(1);
+    }
+  });
+});
+</script>
 
 <script>
 const translations = {
@@ -707,7 +925,6 @@ async function loadPublicProperties() {
   showGalleryMessage("loading");
 
   try {
-    // Load published properties, including assigned professional IDs.
     const response = await fetch(
       SUPABASE_URL +
       "/rest/v1/properties?select=id,title,description,location,property_type,price,currency,bedrooms,bathrooms,area_sqft,status,availability_status,assigned_professional_id&status=eq.published&order=created_at.desc",
@@ -730,7 +947,6 @@ async function loadPublicProperties() {
       return;
     }
 
-    // Find the IDs of professionals assigned to these properties.
     const professionalIds = [
       ...new Set(
         properties
@@ -741,7 +957,6 @@ async function loadPublicProperties() {
 
     let professionals = [];
 
-    // Load only professionals assigned to published properties.
     if (professionalIds.length > 0) {
       const professionalUrl =
         SUPABASE_URL +
@@ -772,7 +987,6 @@ async function loadPublicProperties() {
 
     container.replaceChildren();
 
-    // Create one card for each published property.
     for (const property of properties) {
       const card = document.createElement("article");
       card.className = "property-card";
@@ -780,7 +994,6 @@ async function loadPublicProperties() {
       const gallery = document.createElement("div");
       gallery.className = "property-gallery";
 
-      // Load property photos and videos.
       const mediaResponse = await fetch(
         SUPABASE_URL +
         "/rest/v1/property_media?select=file_name,file_path,media_type,is_cover,display_order&property_id=eq." +
@@ -804,6 +1017,23 @@ async function loadPublicProperties() {
         item.media_type === "image" || item.media_type === "video"
       );
 
+      // Only photos belong in the photo lightbox.
+      const propertyPhotos = displayItems
+        .filter(item => item.media_type === "image")
+        .map(item => {
+          const safePath = String(item.file_path)
+            .split("/")
+            .map(part => encodeURIComponent(part))
+            .join("/");
+
+          return {
+            url: SUPABASE_URL +
+              "/storage/v1/object/public/property-media/" +
+              safePath,
+            alt: (property.title || "Dubai property") + " photo"
+          };
+        });
+
       if (displayItems.length === 1) {
         gallery.classList.add("single");
       }
@@ -814,6 +1044,8 @@ async function loadPublicProperties() {
         placeholder.textContent = currentTranslations().gallery[4];
         gallery.appendChild(placeholder);
       }
+
+      let photoIndex = 0;
 
       displayItems.forEach(item => {
         const safePath = String(item.file_path)
@@ -826,21 +1058,42 @@ async function loadPublicProperties() {
           "/storage/v1/object/public/property-media/" +
           safePath;
 
-        let mediaElement;
-
         if (item.media_type === "video") {
-          mediaElement = document.createElement("video");
-          mediaElement.controls = true;
-          mediaElement.preload = "metadata";
-          mediaElement.playsInline = true;
-        } else {
-          mediaElement = document.createElement("img");
-          mediaElement.alt = property.title || "Dubai property";
-          mediaElement.loading = "lazy";
-        }
+          // Video stays playable and gets an on-screen watermark.
+          const videoWrap = document.createElement("div");
+          videoWrap.className = "property-video-wrap";
 
-        mediaElement.src = mediaUrl;
-        gallery.appendChild(mediaElement);
+          const video = document.createElement("video");
+          video.controls = true;
+          video.preload = "metadata";
+          video.playsInline = true;
+          video.src = mediaUrl;
+
+          const watermark = document.createElement("span");
+          watermark.className = "video-watermark";
+          watermark.textContent = "REAL DUBAI DIRECT";
+          watermark.setAttribute("aria-hidden", "true");
+
+          videoWrap.appendChild(video);
+          videoWrap.appendChild(watermark);
+          gallery.appendChild(videoWrap);
+
+        } else {
+          const image = document.createElement("img");
+          image.className = "property-photo";
+          image.alt = property.title || "Dubai property";
+          image.loading = "lazy";
+          image.src = mediaUrl;
+
+          const thisPhotoIndex = photoIndex;
+          photoIndex++;
+
+          image.addEventListener("click", function() {
+            openPropertyLightbox(propertyPhotos, thisPhotoIndex);
+          });
+
+          gallery.appendChild(image);
+        }
       });
 
       const info = document.createElement("div");
@@ -850,7 +1103,6 @@ async function loadPublicProperties() {
       title.textContent = property.title || "Dubai Property";
       info.appendChild(title);
 
-      // Show the availability selected in the admin dashboard.
       const availability = String(property.availability_status || "available").toLowerCase();
       const availabilityBadge = document.createElement("span");
       availabilityBadge.className = "property-availability " +
@@ -892,12 +1144,14 @@ async function loadPublicProperties() {
       if (property.bedrooms !== null && property.bedrooms !== undefined) {
         const beds = document.createElement("span");
         beds.dataset.originalValue = property.bedrooms + " Bedrooms";
+        beds.textContent = beds.dataset.originalValue;
         details.appendChild(beds);
       }
 
       if (property.bathrooms !== null && property.bathrooms !== undefined) {
         const baths = document.createElement("span");
         baths.dataset.originalValue = property.bathrooms + " Bathrooms";
+        baths.textContent = baths.dataset.originalValue;
         details.appendChild(baths);
       }
 
@@ -905,6 +1159,7 @@ async function loadPublicProperties() {
         const area = document.createElement("span");
         area.dataset.originalValue =
           Number(property.area_sqft).toLocaleString("en-US") + " sq ft";
+        area.textContent = area.dataset.originalValue;
         details.appendChild(area);
       }
 
@@ -919,7 +1174,6 @@ async function loadPublicProperties() {
         info.appendChild(description);
       }
 
-      // Display the one professional assigned to this property.
       const assignedProfessional = property.assigned_professional_id
         ? professionalMap.get(property.assigned_professional_id)
         : null;
@@ -930,18 +1184,15 @@ async function loadPublicProperties() {
         info.appendChild(professionalCard);
       }
 
-      // Property enquiry button.
-      
-const contactLink = document.createElement("a");
-contactLink.className = "property-contact";
-contactLink.href = "#buyer-enquiry";
-contactLink.textContent = currentTranslations().gallery[5];
+      const contactLink = document.createElement("a");
+      contactLink.className = "property-contact";
+      contactLink.href = "#buyer-enquiry";
+      contactLink.textContent = currentTranslations().gallery[5];
 
-contactLink.addEventListener("click", function() {
-  const requirements = document.querySelector(
-    "#buyer-enquiry textarea[name='requirements']"
-  );
-
+      contactLink.addEventListener("click", function() {
+        const requirements = document.querySelector(
+          "#buyer-enquiry textarea[name='requirements']"
+        );
 
         if (requirements) {
           requirements.value =
@@ -951,7 +1202,6 @@ contactLink.addEventListener("click", function() {
 
       info.appendChild(contactLink);
 
-      // WhatsApp contact button
       const whatsappLink = document.createElement("a");
       whatsappLink.className = "property-contact";
       whatsappLink.target = "_blank";
@@ -975,7 +1225,6 @@ contactLink.addEventListener("click", function() {
       container.appendChild(card);
     }
 
-    // Apply the currently selected language to the property listings.
     changeLanguage(
       document.getElementById("language-selector")?.value || "en"
     );
