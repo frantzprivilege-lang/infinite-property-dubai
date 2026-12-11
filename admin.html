@@ -453,7 +453,23 @@ dashboardMessage.textContent="Could not load enquiries: "+error.message;
 return;
 }
 allEnquiries=data||[];
-const counts={New:0,Contacted:0,Qualified:0,Closed:0};
+
+const ratingOrder = {Hot: 1, Warm: 2, Cold: 3};
+
+allEnquiries.sort((a, b) => {
+  const ratingDifference =
+    (ratingOrder[a.lead_rating] || 4) -
+    (ratingOrder[b.lead_rating] || 4);
+
+  if (ratingDifference !== 0) return ratingDifference;
+
+  const scoreDifference =
+    Number(b.lead_score || 0) - Number(a.lead_score || 0);
+
+  if (scoreDifference !== 0) return scoreDifference;
+
+  return new Date(b.created_at) - new Date(a.created_at);
+});const counts={New:0,Contacted:0,Qualified:0,Closed:0};
 let hot=0;
 allEnquiries.forEach(item=>{
 if(counts[item.status]!==undefined)counts[item.status]++;
