@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,400 +7,668 @@
 <meta name="description" content="Explore Dubai residential, commercial and luxury property opportunities with REAL DUBAI DIRECT.">
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Arial,sans-serif;background:#fff;color:#18263c}
-body.lightbox-open{overflow:hidden}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
 
-/* HEADER AND BRAND NAME */
-header{
-  background:#101d32;
-  padding:15px 5%;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
-  gap:18px;
-  min-height:85px;
-  border-bottom:1px solid rgba(216,182,107,.35);
+body {
+  font-family: Arial, sans-serif;
+  background: #fff;
+  color: #18263c;
 }
-.brand-name{
-  color:#dfbd73;
-  font-size:clamp(20px,3vw,27px);
-  font-weight:800;
-  letter-spacing:2px;
-  text-decoration:none;
-  white-space:nowrap;
+
+body.lightbox-open {
+  overflow: hidden;
 }
-.header-controls{
-  display:flex;
-  align-items:center;
-  justify-content:flex-end;
-  gap:20px;
-  flex:1;
-  flex-wrap:wrap;
+
+/* HEADER - NO LOGO AT THE TOP */
+header {
+  background: #101d32;
+  padding: 15px 5%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  min-height: 75px;
 }
-#language-selector{
-  padding:10px 12px;
-  border-radius:4px;
-  border:1px solid #d8b66b;
-  background:#fff;
-  color:#18263c;
-  font-size:14px;
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex: 1;
+  flex-wrap: wrap;
 }
-nav{display:flex;align-items:center;flex-wrap:wrap;gap:18px}
-nav a{color:white;text-decoration:none;font-size:14px;transition:color .2s ease}
-nav a:hover{color:#dfbd73}
+
+#language-selector {
+  padding: 10px 12px;
+  border-radius: 4px;
+  border: 1px solid #d8b66b;
+  background: #fff;
+  color: #18263c;
+  font-size: 14px;
+}
+
+nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
+  transition: color .2s ease;
+}
+
+nav a:hover {
+  color: #dfbd73;
+}
 
 /* HERO */
-.hero{
-  min-height:540px;
+.hero {
+  min-height: 540px;
   background:
-    linear-gradient(90deg,rgba(9,22,40,.88),rgba(9,22,40,.3)),
+    linear-gradient(90deg, rgba(9,22,40,.88), rgba(9,22,40,.3)),
     url('https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1800&q=85')
     center/cover;
-  display:flex;
-  align-items:center;
-  padding:70px 9%;
-  color:white;
+  display: flex;
+  align-items: center;
+  padding: 70px 9%;
+  color: white;
 }
-.hero-content{max-width:650px}
-.hero h1{font-size:52px;line-height:1.15;margin-bottom:22px}
-.hero p{font-size:18px;line-height:1.7;margin-bottom:28px}
-.gold{color:#dfbd73}
-.btn{
-  display:inline-block;
-  background:#d8b66b;
-  color:#101d32;
-  padding:15px 27px;
-  text-decoration:none;
-  font-weight:bold;
-  border-radius:3px;
-  border:0;
-  cursor:pointer;
+
+.hero-content {
+  max-width: 650px;
+}
+
+.hero h1 {
+  font-size: 52px;
+  line-height: 1.15;
+  margin-bottom: 22px;
+}
+
+.hero p {
+  font-size: 18px;
+  line-height: 1.7;
+  margin-bottom: 28px;
+}
+
+.gold {
+  color: #dfbd73;
+}
+
+.btn {
+  display: inline-block;
+  background: #d8b66b;
+  color: #101d32;
+  padding: 15px 27px;
+  text-decoration: none;
+  font-weight: bold;
+  border-radius: 3px;
+  border: 0;
+  cursor: pointer;
 }
 
 /* GENERAL SECTIONS */
-section{padding:70px 8%}
-.heading{text-align:center;margin-bottom:40px}
-.heading h2{font-size:32px;margin-bottom:12px}
-.heading p{color:#687386;line-height:1.6}
-.cards{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:24px;
+section {
+  padding: 70px 8%;
 }
-.card{border:1px solid #e6e6e6;border-radius:6px;overflow:hidden;background:white}
-.card img{width:100%;height:190px;object-fit:cover}
-.card h3{padding:18px 18px 8px}
-.card p{padding:0 18px 20px;color:#687386;line-height:1.5}
-.about{background:#f5f6f8;text-align:center}
-.about p{max-width:760px;margin:auto;line-height:1.8;color:#596579}
-.contact{background:#101d32;color:white;text-align:center}
-.contact p{margin:15px auto 25px;line-height:1.7;color:#d7dce5}
-#buyer-enquiry{background:#f5f6f8}
+
+.heading {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.heading h2 {
+  font-size: 32px;
+  margin-bottom: 12px;
+}
+
+.heading p {
+  color: #687386;
+  line-height: 1.6;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  border: 1px solid #e6e6e6;
+  border-radius: 6px;
+  overflow: hidden;
+  background: white;
+}
+
+.card img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+}
+
+.card h3 {
+  padding: 18px 18px 8px;
+}
+
+.card p {
+  padding: 0 18px 20px;
+  color: #687386;
+  line-height: 1.5;
+}
+
+.about {
+  background: #f5f6f8;
+  text-align: center;
+}
+
+.about p {
+  max-width: 760px;
+  margin: auto;
+  line-height: 1.8;
+  color: #596579;
+}
+
+.contact {
+  background: #101d32;
+  color: white;
+  text-align: center;
+}
+
+.contact p {
+  margin: 15px auto 25px;
+  line-height: 1.7;
+  color: #d7dce5;
+}
+
+#buyer-enquiry {
+  background: #f5f6f8;
+}
+
 #buyer-enquiry form input,
 #buyer-enquiry form select,
-#buyer-enquiry form textarea{
-  width:100%;
-  border:1px solid #ddd;
-  border-radius:4px;
-  font-size:15px;
+#buyer-enquiry form textarea {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 15px;
 }
-#buyer-enquiry form label{color:#18263c}
-#buyer-enquiry form label input[type="checkbox"]{width:auto}
 
-/* FOOTER LOGO WATERMARK AND TEXT FALLBACK */
-footer{
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  background:#091321;
-  color:#bfc6d1;
-  padding:45px 25px;
-  text-align:center;
-  font-size:13px;
-  line-height:1.8;
-  min-height:150px;
+#buyer-enquiry form label {
+  color: #18263c;
 }
-footer::before{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:0;
-  background-image:url("real-dubai-direct-logo.png");
-  background-repeat:no-repeat;
-  background-position:center center;
-  background-size:auto 90%;
-  opacity:.20;
-  pointer-events:none;
+
+#buyer-enquiry form label input[type="checkbox"] {
+  width: auto;
 }
-footer::after{
-  content:"REAL DUBAI DIRECT";
-  position:absolute;
-  z-index:-1;
-  inset:0;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  color:rgba(216,182,107,.20);
-  font-size:clamp(24px,5vw,46px);
-  font-weight:800;
-  letter-spacing:5px;
-  pointer-events:none;
+
+/* FOOTER WITH LOGO BACKGROUND WATERMARK */
+footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #091321;
+  color: #bfc6d1;
+  padding: 38px 25px;
+  text-align: center;
+  font-size: 13px;
+  line-height: 1.8;
 }
-footer p{position:relative;z-index:1}
-footer p:nth-child(2){
-  display:inline-block;
-  margin-top:8px;
-  padding:7px 14px;
-  color:#f0d99f;
-  background:rgba(9,19,33,.88);
-  border:1px solid rgba(216,182,107,.5);
-  border-radius:4px;
+
+footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: url("real-dubai-direct-logo.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: auto 85%;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+footer p {
+  position: relative;
+  z-index: 1;
+}
+
+footer p:nth-child(2) {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 7px 14px;
+  color: #f0d99f;
+  background: rgba(9,19,33,.72);
+  border: 1px solid rgba(216,182,107,.35);
+  border-radius: 4px;
 }
 
 /* PUBLIC PROPERTY GALLERY */
-#available-properties{background:#fff}
-.property-grid{
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-  gap:25px;
+#available-properties {
+  background: #fff;
 }
-.property-card{
-  border:1px solid #e5e7eb;
-  border-radius:8px;
-  overflow:hidden;
-  background:#fff;
-  box-shadow:0 4px 15px rgba(0,0,0,.06);
+
+.property-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 25px;
 }
-.property-gallery{
-  display:grid;
-  grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:3px;
-  background:#eee;
+
+.property-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: 0 4px 15px rgba(0,0,0,.06);
 }
-.property-gallery img,.property-gallery video{
-  width:100%;
-  height:180px;
-  object-fit:cover;
-  display:block;
+
+.property-gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3px;
+  background: #eee;
 }
-.property-gallery.single{grid-template-columns:1fr}
-.property-gallery.single img,.property-gallery.single video{height:240px}
-.property-gallery img.property-photo{cursor:zoom-in;transition:opacity .2s ease}
-.property-gallery img.property-photo:hover{opacity:.88}
+
+.property-gallery img,
+.property-gallery video {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  display: block;
+}
+
+.property-gallery.single {
+  grid-template-columns: 1fr;
+}
+
+.property-gallery.single img,
+.property-gallery.single video {
+  height: 240px;
+}
+
+.property-gallery img.property-photo {
+  cursor: zoom-in;
+  transition: opacity .2s ease;
+}
+
+.property-gallery img.property-photo:hover {
+  opacity: .88;
+}
 
 /* VIDEO WATERMARK */
-.property-video-wrap{
-  position:relative;
-  width:100%;
-  height:180px;
-  overflow:hidden;
-  background:#000;
+.property-video-wrap {
+  position: relative;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  background: #000;
 }
-.property-gallery.single .property-video-wrap{height:240px}
-.property-video-wrap video{width:100%;height:100%;object-fit:cover;display:block}
-.video-watermark{
-  position:absolute;
-  right:10px;
-  bottom:10px;
-  z-index:2;
-  color:rgba(255,255,255,.88);
-  background:rgba(10,22,39,.55);
-  border:1px solid rgba(216,182,107,.75);
-  padding:6px 9px;
-  border-radius:3px;
-  font-size:10px;
-  font-weight:bold;
-  letter-spacing:1px;
-  pointer-events:none;
-  text-shadow:0 1px 3px #000;
-  user-select:none;
+
+.property-gallery.single .property-video-wrap {
+  height: 240px;
+}
+
+.property-video-wrap video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.video-watermark {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  z-index: 2;
+  color: rgba(255,255,255,.88);
+  background: rgba(10,22,39,.55);
+  border: 1px solid rgba(216,182,107,.75);
+  padding: 6px 9px;
+  border-radius: 3px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  pointer-events: none;
+  text-shadow: 0 1px 3px #000;
+  user-select: none;
 }
 
 /* FULL-SCREEN PHOTO LIGHTBOX */
-#property-lightbox{
-  display:none;
-  position:fixed;
-  inset:0;
-  z-index:99999;
-  background:rgba(0,0,0,.96);
-  align-items:center;
-  justify-content:center;
-  padding:65px 65px 75px;
+#property-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(0,0,0,.96);
+  align-items: center;
+  justify-content: center;
+  padding: 65px 65px 75px;
 }
-#property-lightbox.open{display:flex}
-.lightbox-image{
-  display:block;
-  max-width:100%;
-  max-height:100%;
-  width:auto;
-  height:auto;
-  object-fit:contain;
-  user-select:none;
-  -webkit-user-drag:none;
+
+#property-lightbox.open {
+  display: flex;
 }
-.lightbox-close{
-  position:absolute;
-  top:15px;
-  right:22px;
-  width:46px;
-  height:46px;
-  border:0;
-  border-radius:50%;
-  color:#fff;
-  background:rgba(255,255,255,.14);
-  font-size:32px;
-  cursor:pointer;
+
+.lightbox-image {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  user-select: none;
+  -webkit-user-drag: none;
 }
-.lightbox-nav{
-  position:absolute;
-  top:50%;
-  transform:translateY(-50%);
-  width:48px;
-  height:58px;
-  border:0;
-  border-radius:5px;
-  color:#fff;
-  background:rgba(255,255,255,.17);
-  font-size:34px;
-  cursor:pointer;
+
+.lightbox-close {
+  position: absolute;
+  top: 15px;
+  right: 22px;
+  width: 46px;
+  height: 46px;
+  border: 0;
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(255,255,255,.14);
+  font-size: 32px;
+  cursor: pointer;
 }
-.lightbox-prev{left:15px}
-.lightbox-next{right:15px}
-.lightbox-counter{
-  position:absolute;
-  bottom:22px;
-  left:50%;
-  transform:translateX(-50%);
-  color:white;
-  font-size:15px;
-  background:rgba(0,0,0,.5);
-  padding:8px 15px;
-  border-radius:20px;
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 58px;
+  border: 0;
+  border-radius: 5px;
+  color: #fff;
+  background: rgba(255,255,255,.17);
+  font-size: 34px;
+  cursor: pointer;
 }
-.lightbox-watermark{
-  position:absolute;
-  right:20px;
-  bottom:20px;
-  color:rgba(255,255,255,.75);
-  background:rgba(10,22,39,.6);
-  border:1px solid rgba(216,182,107,.7);
-  padding:7px 10px;
-  border-radius:3px;
-  font-size:11px;
-  font-weight:bold;
-  letter-spacing:1px;
-  pointer-events:none;
+
+.lightbox-prev {
+  left: 15px;
 }
-.lightbox-nav:hover,.lightbox-close:hover{background:rgba(216,182,107,.65)}
-.lightbox-nav:focus-visible,.lightbox-close:focus-visible{
-  outline:2px solid #d8b66b;
-  outline-offset:3px;
+
+.lightbox-next {
+  right: 15px;
+}
+
+.lightbox-counter {
+  position: absolute;
+  bottom: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: white;
+  font-size: 15px;
+  background: rgba(0,0,0,.5);
+  padding: 8px 15px;
+  border-radius: 20px;
+}
+
+.lightbox-watermark {
+  position: absolute;
+  right: 20px;
+  bottom: 20px;
+  color: rgba(255,255,255,.75);
+  background: rgba(10,22,39,.6);
+  border: 1px solid rgba(216,182,107,.7);
+  padding: 7px 10px;
+  border-radius: 3px;
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  pointer-events: none;
+}
+
+.lightbox-nav:hover,
+.lightbox-close:hover {
+  background: rgba(216,182,107,.65);
+}
+
+.lightbox-nav:focus-visible,
+.lightbox-close:focus-visible {
+  outline: 2px solid #d8b66b;
+  outline-offset: 3px;
 }
 
 /* PROPERTY INFORMATION */
-.property-info{padding:20px}
-.property-info h3{font-size:21px;margin-bottom:10px}
-.property-location{color:#687386;margin-bottom:12px}
-.property-price{font-size:20px;font-weight:bold;color:#a17a32;margin-bottom:14px}
-.property-details{
-  display:flex;
-  flex-wrap:wrap;
-  gap:12px;
-  color:#596579;
-  font-size:14px;
-  margin-bottom:14px;
+.property-info {
+  padding: 20px;
 }
-.property-description{color:#687386;line-height:1.6;margin-bottom:18px}
-.property-contact{
-  display:inline-block;
-  background:#101d32;
-  color:#fff;
-  padding:12px 18px;
-  text-decoration:none;
-  border-radius:4px;
-  font-weight:bold;
-  margin:4px 5px 4px 0;
+
+.property-info h3 {
+  font-size: 21px;
+  margin-bottom: 10px;
+}
+
+.property-location {
+  color: #687386;
+  margin-bottom: 12px;
+}
+
+.property-price {
+  font-size: 20px;
+  font-weight: bold;
+  color: #a17a32;
+  margin-bottom: 14px;
+}
+
+.property-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: #596579;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+
+.property-description {
+  color: #687386;
+  line-height: 1.6;
+  margin-bottom: 18px;
+}
+
+.property-contact {
+  display: inline-block;
+  background: #101d32;
+  color: #fff;
+  padding: 12px 18px;
+  text-decoration: none;
+  border-radius: 4px;
+  font-weight: bold;
+  margin: 4px 5px 4px 0;
 }
 
 /* AVAILABILITY BADGE */
-.property-availability{
-  display:inline-block;
-  margin:0 0 14px;
-  padding:7px 13px;
-  border-radius:20px;
-  font-size:12px;
-  font-weight:bold;
-  letter-spacing:.4px;
-  text-transform:uppercase;
+.property-availability {
+  display: inline-block;
+  margin: 0 0 14px;
+  padding: 7px 13px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: .4px;
+  text-transform: uppercase;
 }
-.property-availability.available{background:#e7f6ec;color:#176b35}
-.property-availability.reserved{background:#fff3d6;color:#805b12}
-.property-availability.sold{background:#fde8e8;color:#a12626}
-.property-availability.unknown{background:#eef0f3;color:#4b5563}
+
+.property-availability.available {
+  background: #e7f6ec;
+  color: #176b35;
+}
+
+.property-availability.reserved {
+  background: #fff3d6;
+  color: #805b12;
+}
+
+.property-availability.sold {
+  background: #fde8e8;
+  color: #a12626;
+}
+
+.property-availability.unknown {
+  background: #eef0f3;
+  color: #4b5563;
+}
 
 /* ASSIGNED PROFESSIONAL PROFILE */
-.professional-card{
-  margin-top:20px;
-  padding:16px;
-  background:#f5f6f8;
-  border:1px solid #e5e7eb;
-  border-radius:7px;
+.professional-card {
+  margin-top: 20px;
+  padding: 16px;
+  background: #f5f6f8;
+  border: 1px solid #e5e7eb;
+  border-radius: 7px;
 }
-.professional-heading{font-size:16px;font-weight:bold;margin-bottom:12px;color:#18263c}
-.professional-content{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.professional-photo{
-  width:76px;
-  height:76px;
-  border-radius:50%;
-  object-fit:cover;
-  border:2px solid #d8b66b;
+
+.professional-heading {
+  font-size: 16px;
+  font-weight: bold;
+  margin-bottom: 12px;
+  color: #18263c;
 }
-.professional-details{flex:1;min-width:150px}
-.professional-details p{padding:3px 0;color:#596579;font-size:14px;overflow-wrap:anywhere}
-.professional-details strong{color:#18263c}
-.professional-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.professional-actions a{
-  display:inline-block;
-  padding:9px 12px;
-  background:#101d32;
-  color:white;
-  text-decoration:none;
-  border-radius:4px;
-  font-size:13px;
+
+.professional-content {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.professional-photo {
+  width: 76px;
+  height: 76px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #d8b66b;
+}
+
+.professional-details {
+  flex: 1;
+  min-width: 150px;
+}
+
+.professional-details p {
+  padding: 3px 0;
+  color: #596579;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.professional-details strong {
+  color: #18263c;
+}
+
+.professional-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.professional-actions a {
+  display: inline-block;
+  padding: 9px 12px;
+  background: #101d32;
+  color: white;
+  text-decoration: none;
+  border-radius: 4px;
+  font-size: 13px;
 }
 
 /* MOBILE LAYOUT */
-@media(max-width:700px){
-  header{flex-direction:column;justify-content:center;text-align:center;padding:15px 5%;gap:12px}
-  .brand-name{font-size:22px}
-  .header-controls{flex-direction:column;justify-content:center;gap:12px}
-  nav{justify-content:center;line-height:2;gap:14px}
-  .hero h1{font-size:37px}
-  .hero{min-height:480px}
-  #property-lightbox{padding:65px 48px 75px}
-  .lightbox-prev{left:5px}
-  .lightbox-next{right:5px}
-  .lightbox-nav{width:38px;height:48px;font-size:27px}
-  .lightbox-close{top:10px;right:10px}
-  .lightbox-watermark{right:10px;bottom:65px;font-size:9px}
-  footer::before{background-size:85% auto;opacity:.15}
-  footer::after{font-size:25px;letter-spacing:3px}
+@media(max-width: 700px) {
+  header {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    padding: 15px 5%;
+    gap: 12px;
+  }
+
+  .header-controls {
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  nav {
+    justify-content: center;
+    line-height: 2;
+    gap: 14px;
+  }
+
+  .hero h1 {
+    font-size: 37px;
+  }
+
+  .hero {
+    min-height: 480px;
+  }
+
+  #property-lightbox {
+    padding: 65px 48px 75px;
+  }
+
+  .lightbox-prev {
+    left: 5px;
+  }
+
+  .lightbox-next {
+    right: 5px;
+  }
+
+  .lightbox-nav {
+    width: 38px;
+    height: 48px;
+    font-size: 27px;
+  }
+
+  .lightbox-close {
+    top: 10px;
+    right: 10px;
+  }
+
+  .lightbox-watermark {
+    right: 10px;
+    bottom: 65px;
+    font-size: 9px;
+  }
+
+  footer::before {
+    background-size: 85% auto;
+    opacity: 0.13;
+  }
 }
 
 /* ARABIC LAYOUT */
-html[dir="rtl"] header{direction:rtl}
-html[dir="rtl"] .hero{direction:rtl}
-html[dir="rtl"] .property-info{text-align:right}
+html[dir="rtl"] header {
+  direction: rtl;
+}
+
+html[dir="rtl"] .hero {
+  direction: rtl;
+}
+
+html[dir="rtl"] .property-info {
+  text-align: right;
+}
 </style>
 </head>
 
 <body>
 
 <header>
-  <a class="brand-name" href="#home">REAL DUBAI DIRECT</a>
-
   <div class="header-controls">
     <select id="language-selector" aria-label="Choose language">
       <option value="en">English</option>
@@ -422,6 +689,7 @@ html[dir="rtl"] .property-info{text-align:right}
 </header>
 
 <main>
+
 <div class="hero" id="home">
   <div class="hero-content">
     <h1>Discover Dubai Real Estate, <span class="gold">Direct to You</span></h1>
@@ -435,22 +703,26 @@ html[dir="rtl"] .property-info{text-align:right}
     <h2>Explore Property Categories</h2>
     <p>Discover the different property opportunities available in Dubai.</p>
   </div>
+
   <div class="cards">
     <div class="card">
       <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?w=700" alt="Luxury apartment">
       <h3>Luxury Apartments</h3>
       <p>Explore premium apartments in Dubai's most desirable communities.</p>
     </div>
+
     <div class="card">
       <img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=700" alt="Luxury villa">
       <h3>Luxury Villas</h3>
       <p>Discover elegant homes and exceptional residential spaces.</p>
     </div>
+
     <div class="card">
       <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=700" alt="Commercial building">
       <h3>Commercial Properties</h3>
       <p>Explore offices and commercial real estate opportunities.</p>
     </div>
+
     <div class="card">
       <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?w=700" alt="Modern development">
       <h3>Off-Plan Properties</h3>
@@ -464,6 +736,7 @@ html[dir="rtl"] .property-info{text-align:right}
     <h2>Available Properties</h2>
     <p>Explore our property opportunities in Dubai.</p>
   </div>
+
   <div id="property-listings" class="property-grid">
     <p class="gallery-message">Loading properties...</p>
   </div>
@@ -473,14 +746,18 @@ html[dir="rtl"] .property-info{text-align:right}
   <div class="heading">
     <h2>About REAL DUBAI DIRECT</h2>
   </div>
+
   <p>Our vision is to connect international property buyers with real estate opportunities in Dubai. We aim to provide clear information, professional guidance and a welcoming experience for clients around the world.</p>
 </section>
 
 <section class="contact" id="contact">
   <h2>Let's Explore Dubai Real Estate Together</h2>
   <p>Looking to buy an apartment, villa or commercial property in Dubai? Contact our team for information.</p>
+
   <a class="btn" href="https://wa.me/971523161980" target="_blank" rel="noopener">Contact Us on WhatsApp</a>
+
   <br><br>
+
   <a href="mailto:frantz.privilege@gmail.com" style="color:#dfbd73;text-decoration:none;">
     Email: frantz.privilege@gmail.com
   </a>
@@ -491,11 +768,13 @@ html[dir="rtl"] .property-info{text-align:right}
     <h2>Find Your Property in Dubai</h2>
     <p>Tell us what you are looking for. Our team will be happy to assist.</p>
   </div>
+
   <form style="max-width:600px;margin:auto;display:grid;gap:15px;">
     <input required name="name" placeholder="Your full name" style="padding:14px;">
     <input required type="email" name="email" placeholder="Your email address" style="padding:14px;">
     <input name="country" placeholder="Your country" style="padding:14px;">
     <input name="whatsapp" placeholder="Your WhatsApp number" style="padding:14px;">
+
     <select required name="property_type" style="padding:14px;">
       <option value="">Select property type</option>
       <option>Apartment</option>
@@ -505,6 +784,7 @@ html[dir="rtl"] .property-info{text-align:right}
       <option>Off-plan property</option>
       <option>Other</option>
     </select>
+
     <select required name="budget" style="padding:14px;">
       <option value="">Select your budget</option>
       <option>Under AED 500,000</option>
@@ -514,16 +794,20 @@ html[dir="rtl"] .property-info{text-align:right}
       <option>AED 5–10 million</option>
       <option>Above AED 10 million</option>
     </select>
+
     <textarea required name="requirements" placeholder="Tell us more about the property you want..." rows="5" style="padding:14px;"></textarea>
+
     <label style="font-size:14px;">
       <input required type="checkbox" name="consent" value="Yes">
       I agree to be contacted about my property enquiry.
     </label>
+
     <button type="submit" class="btn" style="border:0;cursor:pointer;">
       Submit Property Enquiry
     </button>
   </form>
 </section>
+
 </main>
 
 <footer>
@@ -532,7 +816,12 @@ html[dir="rtl"] .property-info{text-align:right}
 </footer>
 
 <!-- FULL-SCREEN PROPERTY PHOTO GALLERY -->
-<div id="property-lightbox" role="dialog" aria-modal="true" aria-label="Property photo gallery" aria-hidden="true">
+<div id="property-lightbox"
+     role="dialog"
+     aria-modal="true"
+     aria-label="Property photo gallery"
+     aria-hidden="true">
+
   <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close gallery">×</button>
   <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">‹</button>
   <img class="lightbox-image" id="lightbox-image" src="" alt="Property photo">
@@ -543,72 +832,103 @@ html[dir="rtl"] .property-info{text-align:right}
 
 <script>
 /* PHOTO LIGHTBOX */
-let lightboxPhotos=[];
-let lightboxIndex=0;
-let previousFocusedElement=null;
+let lightboxPhotos = [];
+let lightboxIndex = 0;
+let previousFocusedElement = null;
 
-function openPropertyLightbox(photos,index){
-  if(!Array.isArray(photos)||photos.length===0)return;
-  lightboxPhotos=photos;
-  lightboxIndex=Math.max(0,Math.min(index,photos.length-1));
-  previousFocusedElement=document.activeElement;
-  const lightbox=document.getElementById("property-lightbox");
+function openPropertyLightbox(photos, index) {
+  if (!Array.isArray(photos) || photos.length === 0) return;
+
+  lightboxPhotos = photos;
+  lightboxIndex = Math.max(0, Math.min(index, photos.length - 1));
+  previousFocusedElement = document.activeElement;
+
+  const lightbox = document.getElementById("property-lightbox");
   lightbox.classList.add("open");
-  lightbox.setAttribute("aria-hidden","false");
+  lightbox.setAttribute("aria-hidden", "false");
   document.body.classList.add("lightbox-open");
+
   updateLightbox();
   document.getElementById("lightbox-close").focus();
 }
-function updateLightbox(){
-  if(!lightboxPhotos.length)return;
-  const photo=lightboxPhotos[lightboxIndex];
-  const image=document.getElementById("lightbox-image");
-  image.src=photo.url;
-  image.alt=photo.alt||"Dubai property photo";
-  document.getElementById("lightbox-counter").textContent=(lightboxIndex+1)+" / "+lightboxPhotos.length;
-  const multiple=lightboxPhotos.length>1;
-  document.getElementById("lightbox-prev").style.display=multiple?"block":"none";
-  document.getElementById("lightbox-next").style.display=multiple?"block":"none";
+
+function updateLightbox() {
+  if (!lightboxPhotos.length) return;
+
+  const photo = lightboxPhotos[lightboxIndex];
+  const image = document.getElementById("lightbox-image");
+
+  image.src = photo.url;
+  image.alt = photo.alt || "Dubai property photo";
+
+  document.getElementById("lightbox-counter").textContent =
+    (lightboxIndex + 1) + " / " + lightboxPhotos.length;
+
+  const multiple = lightboxPhotos.length > 1;
+  document.getElementById("lightbox-prev").style.display = multiple ? "block" : "none";
+  document.getElementById("lightbox-next").style.display = multiple ? "block" : "none";
 }
-function closePropertyLightbox(){
-  const lightbox=document.getElementById("property-lightbox");
-  if(!lightbox)return;
+
+function closePropertyLightbox() {
+  const lightbox = document.getElementById("property-lightbox");
+  if (!lightbox) return;
+
   lightbox.classList.remove("open");
-  lightbox.setAttribute("aria-hidden","true");
+  lightbox.setAttribute("aria-hidden", "true");
   document.body.classList.remove("lightbox-open");
-  document.getElementById("lightbox-image").src="";
-  lightboxPhotos=[];
-  lightboxIndex=0;
-  if(previousFocusedElement&&typeof previousFocusedElement.focus==="function"){
+
+  document.getElementById("lightbox-image").src = "";
+  lightboxPhotos = [];
+  lightboxIndex = 0;
+
+  if (previousFocusedElement && typeof previousFocusedElement.focus === "function") {
     previousFocusedElement.focus();
   }
 }
-function changeLightboxPhoto(direction){
-  if(!lightboxPhotos.length)return;
-  lightboxIndex=(lightboxIndex+direction+lightboxPhotos.length)%lightboxPhotos.length;
+
+function changeLightboxPhoto(direction) {
+  if (!lightboxPhotos.length) return;
+
+  lightboxIndex =
+    (lightboxIndex + direction + lightboxPhotos.length) % lightboxPhotos.length;
+
   updateLightbox();
 }
-document.addEventListener("DOMContentLoaded",function(){
-  document.getElementById("lightbox-close").addEventListener("click",closePropertyLightbox);
-  document.getElementById("lightbox-prev").addEventListener("click",()=>changeLightboxPhoto(-1));
-  document.getElementById("lightbox-next").addEventListener("click",()=>changeLightboxPhoto(1));
-  document.getElementById("property-lightbox").addEventListener("click",function(event){
-    if(event.target===this)closePropertyLightbox();
+
+document.addEventListener("DOMContentLoaded", function() {
+  document.getElementById("lightbox-close").addEventListener("click", closePropertyLightbox);
+
+  document.getElementById("lightbox-prev").addEventListener("click", function() {
+    changeLightboxPhoto(-1);
   });
-  document.addEventListener("keydown",function(event){
-    const lightbox=document.getElementById("property-lightbox");
-    if(!lightbox.classList.contains("open"))return;
-    if(event.key==="Escape")closePropertyLightbox();
-    else if(event.key==="ArrowLeft")changeLightboxPhoto(-1);
-    else if(event.key==="ArrowRight")changeLightboxPhoto(1);
+
+  document.getElementById("lightbox-next").addEventListener("click", function() {
+    changeLightboxPhoto(1);
+  });
+
+  document.getElementById("property-lightbox").addEventListener("click", function(event) {
+    if (event.target === this) closePropertyLightbox();
+  });
+
+  document.addEventListener("keydown", function(event) {
+    const lightbox = document.getElementById("property-lightbox");
+    if (!lightbox.classList.contains("open")) return;
+
+    if (event.key === "Escape") {
+      closePropertyLightbox();
+    } else if (event.key === "ArrowLeft") {
+      changeLightboxPhoto(-1);
+    } else if (event.key === "ArrowRight") {
+      changeLightboxPhoto(1);
+    }
   });
 });
 </script>
 
 <script>
 /* WEBSITE TRANSLATIONS */
-const translations={
-en:{
+const translations = {
+en: {
 nav:["Home","Properties","About","Contact"],
 hero:["Discover Dubai Real Estate, <span class='gold'>Direct to You</span>","Explore residential, commercial and luxury real estate opportunities in one of the world's most exciting property markets.","Explore Opportunities"],
 properties:["Explore Property Categories","Discover the different property opportunities available in Dubai."],
@@ -625,7 +945,8 @@ consent:"I agree to be contacted about my property enquiry.",
 submit:"Submit Property Enquiry",
 disclaimer:"Proposed real estate brand. Brokerage licensing and authorization pending."
 },
-fr:{
+
+fr: {
 nav:["Accueil","Propriétés","À propos","Contact"],
 hero:["Découvrez l'immobilier à Dubaï, <span class='gold'>en toute simplicité</span>","Explorez les opportunités immobilières résidentielles, commerciales et de luxe à Dubaï.","Découvrir les opportunités"],
 properties:["Explorer les catégories de propriétés","Découvrez les différentes opportunités immobilières à Dubaï."],
@@ -642,7 +963,8 @@ consent:"J'accepte d'être contacté au sujet de ma demande immobilière.",
 submit:"Envoyer ma demande",
 disclaimer:"Marque immobilière proposée. Licence et autorisation de courtage en attente."
 },
-es:{
+
+es: {
 nav:["Inicio","Propiedades","Acerca de","Contacto"],
 hero:["Descubre el mercado inmobiliario de Dubái, <span class='gold'>directamente contigo</span>","Explora oportunidades inmobiliarias residenciales, comerciales y de lujo en Dubái.","Explorar oportunidades"],
 properties:["Explorar categorías de propiedades","Descubre las diferentes oportunidades inmobiliarias disponibles en Dubái."],
@@ -659,7 +981,8 @@ consent:"Acepto que me contacten sobre mi consulta inmobiliaria.",
 submit:"Enviar consulta",
 disclaimer:"Marca inmobiliaria propuesta. Licencia y autorización de corretaje pendientes."
 },
-de:{
+
+de: {
 nav:["Startseite","Immobilien","Über uns","Kontakt"],
 hero:["Entdecken Sie Immobilien in Dubai, <span class='gold'>direkt für Sie</span>","Entdecken Sie Wohn-, Gewerbe- und Luxusimmobilien in Dubai.","Möglichkeiten entdecken"],
 properties:["Immobilienkategorien entdecken","Entdecken Sie verschiedene Immobilienmöglichkeiten in Dubai."],
@@ -676,7 +999,8 @@ consent:"Ich bin damit einverstanden, zu meiner Immobilienanfrage kontaktiert zu
 submit:"Anfrage senden",
 disclaimer:"Vorgeschlagene Immobilienmarke. Maklerlizenz und Genehmigung stehen noch aus."
 },
-ru:{
+
+ru: {
 nav:["Главная","Недвижимость","О нас","Контакты"],
 hero:["Недвижимость Дубая, <span class='gold'>напрямую для вас</span>","Откройте для себя жилую, коммерческую недвижимость и элитные объекты в Дубае.","Посмотреть возможности"],
 properties:["Категории недвижимости","Откройте для себя различные возможности покупки недвижимости в Дубае."],
@@ -693,7 +1017,8 @@ consent:"Я согласен получать сообщения по повод
 submit:"Отправить запрос",
 disclaimer:"Предлагаемый бренд недвижимости. Лицензия и разрешение на брокерскую деятельность пока не получены."
 },
-ar:{
+
+ar: {
 nav:["الرئيسية","العقارات","من نحن","اتصل بنا"],
 hero:["عقارات دبي، <span class='gold'>مباشرة إليك</span>","اكتشف فرص العقارات السكنية والتجارية والفاخرة في دبي.","استكشف الفرص"],
 properties:["استكشف فئات العقارات","اكتشف فرص العقارات المختلفة المتاحة في دبي."],
@@ -712,485 +1037,671 @@ disclaimer:"علامة تجارية عقارية مقترحة. ترخيص وتص
 }
 };
 
-function currentTranslations(){
-  const language=document.getElementById("language-selector")?.value||"en";
-  return translations[language]||translations.en;
+function currentTranslations() {
+  const language = document.getElementById("language-selector")?.value || "en";
+  return translations[language] || translations.en;
 }
-function setText(selector,value){
-  const element=document.querySelector(selector);
-  if(element)element.textContent=value;
-}
-function setTextFromCard(card,values){
-  const heading=card.querySelector("h3");
-  const paragraph=card.querySelector("p");
-  if(heading)heading.textContent=values[0];
-  if(paragraph)paragraph.textContent=values[1];
-}
-function changeLanguage(language){
-  const t=translations[language]||translations.en;
-  document.documentElement.lang=language;
-  document.documentElement.dir=language==="ar"?"rtl":"ltr";
 
-  document.querySelectorAll("nav a").forEach((el,i)=>{
-    if(t.nav[i])el.textContent=t.nav[i];
+function setText(selector, value) {
+  const element = document.querySelector(selector);
+  if (element) element.textContent = value;
+}
+
+function setTextFromCard(card, values) {
+  const heading = card.querySelector("h3");
+  const paragraph = card.querySelector("p");
+
+  if (heading) heading.textContent = values[0];
+  if (paragraph) paragraph.textContent = values[1];
+}
+
+function changeLanguage(language) {
+  const t = translations[language] || translations.en;
+
+  document.documentElement.lang = language;
+  document.documentElement.dir = language === "ar" ? "rtl" : "ltr";
+
+  document.querySelectorAll("nav a").forEach((el, i) => {
+    if (t.nav[i]) el.textContent = t.nav[i];
   });
 
-  const heroTitle=document.querySelector(".hero h1");
-  if(heroTitle)heroTitle.innerHTML=t.hero[0];
-  setText(".hero p",t.hero[1]);
-  setText(".hero .btn",t.hero[2]);
-  setText("#properties .heading h2",t.properties[0]);
-  setText("#properties .heading p",t.properties[1]);
+  const heroTitle = document.querySelector(".hero h1");
+  if (heroTitle) heroTitle.innerHTML = t.hero[0];
 
-  document.querySelectorAll("#properties .card").forEach((card,i)=>{
-    if(t.cards[i])setTextFromCard(card,t.cards[i]);
+  setText(".hero p", t.hero[1]);
+  setText(".hero .btn", t.hero[2]);
+
+  setText("#properties .heading h2", t.properties[0]);
+  setText("#properties .heading p", t.properties[1]);
+
+  document.querySelectorAll("#properties .card").forEach((card, i) => {
+    if (t.cards[i]) setTextFromCard(card, t.cards[i]);
   });
 
-  setText("#available-properties .heading h2",t.gallery[0]);
-  setText("#available-properties .heading p",t.gallery[1]);
+  setText("#available-properties .heading h2", t.gallery[0]);
+  setText("#available-properties .heading p", t.gallery[1]);
 
-  const galleryMessage=document.querySelector("#property-listings .gallery-message");
-  if(galleryMessage){
-    if(galleryMessage.dataset.messageType==="empty")galleryMessage.textContent=t.gallery[3];
-    else if(galleryMessage.dataset.messageType==="loading")galleryMessage.textContent=t.gallery[2];
-    else if(galleryMessage.dataset.messageType==="error")galleryMessage.textContent=t.gallery[9];
+  const galleryMessage = document.querySelector("#property-listings .gallery-message");
+
+  if (galleryMessage) {
+    if (galleryMessage.dataset.messageType === "empty") {
+      galleryMessage.textContent = t.gallery[3];
+    } else if (galleryMessage.dataset.messageType === "loading") {
+      galleryMessage.textContent = t.gallery[2];
+    } else if (galleryMessage.dataset.messageType === "error") {
+      galleryMessage.textContent = t.gallery[9];
+    }
   }
 
-  document.querySelectorAll(".property-card").forEach(card=>{
-    const button=card.querySelector(".property-contact");
-    if(button)button.textContent=t.gallery[5];
+  document.querySelectorAll(".property-card").forEach(card => {
+    const button = card.querySelector(".property-contact");
+    if (button) button.textContent = t.gallery[5];
 
-    const details=card.querySelector(".property-details");
-    if(details){
-      details.querySelectorAll("span").forEach(span=>{
-        const value=span.dataset.originalValue||span.textContent;
-        span.dataset.originalValue=value;
-        if(/^\d+ Bedrooms$/.test(value))span.textContent=value.replace(" Bedrooms"," "+t.gallery[6]);
-        else if(/^\d+ Bathrooms$/.test(value))span.textContent=value.replace(" Bathrooms"," "+t.gallery[7]);
-        else if(value.endsWith(" sq ft"))span.textContent=value.replace(" sq ft"," "+t.gallery[8]);
+    const details = card.querySelector(".property-details");
+
+    if (details) {
+      const spans = details.querySelectorAll("span");
+
+      spans.forEach(span => {
+        const value = span.dataset.originalValue || span.textContent;
+        span.dataset.originalValue = value;
+
+        if (/^\d+ Bedrooms$/.test(value)) {
+          span.textContent = value.replace(" Bedrooms", " " + t.gallery[6]);
+        } else if (/^\d+ Bathrooms$/.test(value)) {
+          span.textContent = value.replace(" Bathrooms", " " + t.gallery[7]);
+        } else if (value.endsWith(" sq ft")) {
+          span.textContent = value.replace(" sq ft", " " + t.gallery[8]);
+        }
       });
     }
 
-    const placeholder=card.querySelector(".property-gallery .gallery-message");
-    if(placeholder)placeholder.textContent=t.gallery[4];
+    const placeholder = card.querySelector(".property-gallery .gallery-message");
+    if (placeholder) placeholder.textContent = t.gallery[4];
 
-    const professionalHeading=card.querySelector(".professional-heading");
-    if(professionalHeading){
-      professionalHeading.textContent=({
+    const professionalHeading = card.querySelector(".professional-heading");
+
+    if (professionalHeading) {
+      professionalHeading.textContent = ({
         en:"Your Property Contact",
         fr:"Votre interlocuteur immobilier",
         es:"Su contacto inmobiliario",
         de:"Ihr Immobilienkontakt",
         ru:"Ваш контакт по недвижимости",
         ar:"مسؤول التواصل العقاري"
-      })[language]||"Your Property Contact";
+      })[language] || "Your Property Contact";
     }
   });
 
-  setText("#about h2",t.about[0]);
-  setText("#about p",t.about[1]);
-  setText("#contact h2",t.contact[0]);
-  setText("#contact p",t.contact[1]);
-  setText("#contact .btn",t.contact[2]);
+  setText("#about h2", t.about[0]);
+  setText("#about p", t.about[1]);
+  setText("#contact h2", t.contact[0]);
+  setText("#contact p", t.contact[1]);
+  setText("#contact .btn", t.contact[2]);
 
-  const email=document.querySelector("#contact a[href^='mailto']");
-  if(email)email.textContent=t.email+" frantz.privilege@gmail.com";
+  const email = document.querySelector("#contact a[href^='mailto']");
+  if (email) email.textContent = t.email + " frantz.privilege@gmail.com";
 
-  setText("#buyer-enquiry h2",t.buyer[0]);
-  setText("#buyer-enquiry .heading p",t.buyer[1]);
+  setText("#buyer-enquiry h2", t.buyer[0]);
+  setText("#buyer-enquiry .heading p", t.buyer[1]);
 
-  const fields=document.querySelectorAll(
-    "#buyer-enquiry input[name='name'], "+
-    "#buyer-enquiry input[name='email'], "+
-    "#buyer-enquiry input[name='country'], "+
-    "#buyer-enquiry input[name='whatsapp'], "+
+  const fields = document.querySelectorAll(
+    "#buyer-enquiry input[name='name'], " +
+    "#buyer-enquiry input[name='email'], " +
+    "#buyer-enquiry input[name='country'], " +
+    "#buyer-enquiry input[name='whatsapp'], " +
     "#buyer-enquiry textarea"
   );
-  fields.forEach((field,i)=>{
-    if(t.placeholders[i])field.placeholder=t.placeholders[i];
+
+  fields.forEach((field, i) => {
+    if (t.placeholders[i]) field.placeholder = t.placeholders[i];
   });
 
-  const selects=document.querySelectorAll("#buyer-enquiry select");
-  [t.types,t.budgets].forEach((options,i)=>{
-    if(selects[i]){
-      selects[i].querySelectorAll("option").forEach((option,j)=>{
-        if(options[j])option.textContent=options[j];
+  const selects = document.querySelectorAll("#buyer-enquiry select");
+
+  [t.types, t.budgets].forEach((options, i) => {
+    if (selects[i]) {
+      selects[i].querySelectorAll("option").forEach((option, j) => {
+        if (options[j]) option.textContent = options[j];
       });
     }
   });
 
-  const consent=document.querySelector("#buyer-enquiry label");
-  if(consent){
-    const checkbox=consent.querySelector("input");
-    consent.textContent="";
-    if(checkbox)consent.appendChild(checkbox);
-    consent.append(" "+t.consent);
+  const consent = document.querySelector("#buyer-enquiry label");
+
+  if (consent) {
+    const checkbox = consent.querySelector("input");
+    consent.textContent = "";
+
+    if (checkbox) consent.appendChild(checkbox);
+    consent.append(" " + t.consent);
   }
 
-  setText("#buyer-enquiry button",t.submit);
-  const footerDisclaimer=document.querySelector("footer p:nth-child(2)");
-  if(footerDisclaimer)footerDisclaimer.textContent=t.disclaimer;
+  setText("#buyer-enquiry button", t.submit);
+
+  const footerDisclaimer = document.querySelector("footer p:nth-child(2)");
+  if (footerDisclaimer) footerDisclaimer.textContent = t.disclaimer;
 }
 
-document.addEventListener("DOMContentLoaded",function(){
-  const selector=document.getElementById("language-selector");
-  if(selector){
-    selector.addEventListener("change",function(){changeLanguage(this.value)});
-    changeLanguage(selector.value||"en");
+document.addEventListener("DOMContentLoaded", function() {
+  const selector = document.getElementById("language-selector");
+
+  if (selector) {
+    selector.addEventListener("change", function() {
+      changeLanguage(this.value);
+    });
+
+    changeLanguage(selector.value || "en");
   }
 });
 </script>
 
 <script>
 /* SUPABASE CONNECTION */
-const SUPABASE_URL="https://isjrxkhafxezohqmagds.supabase.co";
-const SUPABASE_KEY="sb_publishable_Cuv1K7k1hwgY2L2PtbqxLQ_fllHMZqv";
+const SUPABASE_URL = "https://isjrxkhafxezohqmagds.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Cuv1K7k1hwgY2L2PtbqxLQ_fllHMZqv";
 
-const enquiryForm=document.querySelector("#buyer-enquiry form");
-if(enquiryForm){
-  const message=document.createElement("p");
-  message.style.cssText="text-align:center;margin:20px auto;font-weight:bold;";
-  enquiryForm.insertAdjacentElement("afterend",message);
+const enquiryForm = document.querySelector("#buyer-enquiry form");
 
-  enquiryForm.addEventListener("submit",async function(event){
+if (enquiryForm) {
+  const message = document.createElement("p");
+  message.style.cssText = "text-align:center;margin:20px auto;font-weight:bold;";
+  enquiryForm.insertAdjacentElement("afterend", message);
+
+  enquiryForm.addEventListener("submit", async function(event) {
     event.preventDefault();
-    const button=enquiryForm.querySelector("button[type='submit']");
-    button.disabled=true;
-    message.style.color="#18263c";
-    message.textContent="Sending your enquiry...";
-    const data=new FormData(enquiryForm);
 
-    const enquiry={
-      name:data.get("name"),
-      email:data.get("email"),
-      country:data.get("country")||"",
-      whatsapp:data.get("whatsapp")||"",
-      property_type:data.get("property_type"),
-      budget:data.get("budget"),
-      requirements:data.get("requirements"),
-      consent:data.get("consent")==="Yes"
+    const button = enquiryForm.querySelector("button[type='submit']");
+    button.disabled = true;
+    message.style.color = "#18263c";
+    message.textContent = "Sending your enquiry...";
+
+    const data = new FormData(enquiryForm);
+
+    const enquiry = {
+      name: data.get("name"),
+      email: data.get("email"),
+      country: data.get("country") || "",
+      whatsapp: data.get("whatsapp") || "",
+      property_type: data.get("property_type"),
+      budget: data.get("budget"),
+      requirements: data.get("requirements"),
+      consent: data.get("consent") === "Yes"
     };
 
-    try{
-      const response=await fetch(SUPABASE_URL+"/rest/v1/buyer_enquiries",{
-        method:"POST",
-        headers:{
-          "apikey":SUPABASE_KEY,
-          "Authorization":"Bearer "+SUPABASE_KEY,
-          "Content-Type":"application/json",
-          "Prefer":"return=minimal"
-        },
-        body:JSON.stringify(enquiry)
-      });
-      if(!response.ok)throw new Error(await response.text());
-      message.style.color="green";
-      message.textContent="Thank you! Your property enquiry has been received.";
+    try {
+      const response = await fetch(
+        SUPABASE_URL + "/rest/v1/buyer_enquiries",
+        {
+          method: "POST",
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY,
+            "Content-Type": "application/json",
+            "Prefer": "return=minimal"
+          },
+          body: JSON.stringify(enquiry)
+        }
+      );
+
+      if (!response.ok) {
+        const error = await response.text();
+        throw new Error(error);
+      }
+
+      message.style.color = "green";
+      message.textContent = "Thank you! Your property enquiry has been received.";
       enquiryForm.reset();
-    }catch(error){
-      console.error("Enquiry submission error:",error);
-      message.style.color="red";
-      message.textContent="Sorry, your enquiry could not be sent. Please try again later.";
-    }finally{
-      button.disabled=false;
+
+    } catch (error) {
+      console.error("Enquiry submission error:", error);
+      message.style.color = "red";
+      message.textContent = "Sorry, your enquiry could not be sent. Please try again later.";
+
+    } finally {
+      button.disabled = false;
     }
   });
 }
 </script>
 
+<!-- PUBLIC PROPERTY GALLERY -->
 <script>
-/* PUBLIC PROPERTY GALLERY */
-async function loadPublicProperties(){
-  const container=document.getElementById("property-listings");
-  if(!container)return;
+async function loadPublicProperties() {
+  const container = document.getElementById("property-listings");
+  if (!container) return;
 
-  function showGalleryMessage(type){
-    const t=currentTranslations();
-    const messages={
-      loading:t.gallery[2],
-      empty:t.gallery[3],
-      error:t.gallery[9]
+  function showGalleryMessage(type) {
+    const t = currentTranslations();
+
+    const messages = {
+      loading: t.gallery[2],
+      empty: t.gallery[3],
+      error: t.gallery[9]
     };
-    const paragraph=document.createElement("p");
-    paragraph.className="gallery-message";
-    paragraph.dataset.messageType=type;
-    paragraph.textContent=messages[type];
+
+    const paragraph = document.createElement("p");
+    paragraph.className = "gallery-message";
+    paragraph.dataset.messageType = type;
+    paragraph.textContent = messages[type];
+
     container.replaceChildren(paragraph);
   }
 
-  function makeContactLink(label,url){
-    const link=document.createElement("a");
-    link.textContent=label;
-    link.href=url;
-    link.target="_blank";
-    link.rel="noopener noreferrer";
+  function makeContactLink(label, url) {
+    const link = document.createElement("a");
+    link.textContent = label;
+    link.href = url;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
     return link;
   }
 
-  function createProfessionalCard(person){
-    if(!person)return null;
-    const card=document.createElement("div");
-    card.className="professional-card";
-    const heading=document.createElement("h4");
-    heading.className="professional-heading";
-    heading.textContent=({
-      en:"Your Property Contact",
-      fr:"Votre interlocuteur immobilier",
-      es:"Su contacto inmobiliario",
-      de:"Ihr Immobilienkontakt",
-      ru:"Ваш контакт по недвижимости",
-      ar:"مسؤول التواصل العقاري"
-    })[document.getElementById("language-selector")?.value||"en"]||"Your Property Contact";
+  function createProfessionalCard(person) {
+    if (!person) return null;
+
+    const card = document.createElement("div");
+    card.className = "professional-card";
+
+    const heading = document.createElement("h4");
+    heading.className = "professional-heading";
+
+    heading.textContent = ({
+      en: "Your Property Contact",
+      fr: "Votre interlocuteur immobilier",
+      es: "Su contacto inmobiliario",
+      de: "Ihr Immobilienkontakt",
+      ru: "Ваш контакт по недвижимости",
+      ar: "مسؤول التواصل العقاري"
+    })[document.getElementById("language-selector")?.value || "en"] || "Your Property Contact";
+
     card.appendChild(heading);
 
-    const content=document.createElement("div");
-    content.className="professional-content";
+    const content = document.createElement("div");
+    content.className = "professional-content";
 
-    if(person.profile_photo_url){
-      const photo=document.createElement("img");
-      photo.className="professional-photo";
-      photo.src=person.profile_photo_url;
-      photo.alt=person.full_name||"Property professional";
-      photo.loading="lazy";
-      photo.onerror=function(){photo.style.display="none"};
+    if (person.profile_photo_url) {
+      const photo = document.createElement("img");
+      photo.className = "professional-photo";
+      photo.src = person.profile_photo_url;
+      photo.alt = person.full_name || "Property professional";
+      photo.loading = "lazy";
+
+      photo.onerror = function() {
+        photo.style.display = "none";
+      };
+
       content.appendChild(photo);
     }
 
-    const details=document.createElement("div");
-    details.className="professional-details";
-    const name=document.createElement("p");
-    const nameStrong=document.createElement("strong");
-    nameStrong.textContent=person.full_name||"";
+    const details = document.createElement("div");
+    details.className = "professional-details";
+
+    const name = document.createElement("p");
+    const nameStrong = document.createElement("strong");
+
+    nameStrong.textContent = person.full_name || "";
     name.appendChild(nameStrong);
     details.appendChild(name);
 
-    if(person.position){
-      const position=document.createElement("p");
-      position.textContent=person.position;
+    if (person.position) {
+      const position = document.createElement("p");
+      position.textContent = person.position;
       details.appendChild(position);
     }
-    if(person.rera_card_number){
-      const rera=document.createElement("p");
-      rera.textContent="RERA: "+person.rera_card_number;
+
+    if (person.rera_card_number) {
+      const rera = document.createElement("p");
+      rera.textContent = "RERA: " + person.rera_card_number;
       details.appendChild(rera);
     }
+
     content.appendChild(details);
     card.appendChild(content);
 
-    const actions=document.createElement("div");
-    actions.className="professional-actions";
-    if(person.phone){
-      const phone=String(person.phone).trim();
-      actions.appendChild(makeContactLink("Call","tel:"+phone.replace(/[^\d+]/g,"")));
+    const actions = document.createElement("div");
+    actions.className = "professional-actions";
+
+    if (person.phone) {
+      const phone = String(person.phone).trim();
+
+      actions.appendChild(
+        makeContactLink("Call", "tel:" + phone.replace(/[^\d+]/g, ""))
+      );
     }
-    if(person.whatsapp){
-      const whatsappNumber=String(person.whatsapp).replace(/\D/g,"");
-      if(whatsappNumber)actions.appendChild(makeContactLink("WhatsApp","https://wa.me/"+whatsappNumber));
+
+    if (person.whatsapp) {
+      const whatsappNumber = String(person.whatsapp).replace(/\D/g, "");
+
+      if (whatsappNumber) {
+        actions.appendChild(
+          makeContactLink("WhatsApp", "https://wa.me/" + whatsappNumber)
+        );
+      }
     }
-    if(person.email)actions.appendChild(makeContactLink("Email","mailto:"+person.email));
-    if(actions.children.length)card.appendChild(actions);
+
+    if (person.email) {
+      actions.appendChild(
+        makeContactLink("Email", "mailto:" + person.email)
+      );
+    }
+
+    if (actions.children.length) {
+      card.appendChild(actions);
+    }
+
     return card;
   }
 
   showGalleryMessage("loading");
 
-  try{
-    const response=await fetch(
-      SUPABASE_URL+
+  try {
+    const response = await fetch(
+      SUPABASE_URL +
       "/rest/v1/properties?select=id,title,description,location,property_type,price,currency,bedrooms,bathrooms,area_sqft,status,availability_status,assigned_professional_id&status=eq.published&order=created_at.desc",
-      {headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}}
+      {
+        headers: {
+          "apikey": SUPABASE_KEY,
+          "Authorization": "Bearer " + SUPABASE_KEY
+        }
+      }
     );
-    if(!response.ok)throw new Error("Could not load published properties: "+await response.text());
 
-    const properties=await response.json();
-    if(!properties.length){showGalleryMessage("empty");return}
-
-    const professionalIds=[
-      ...new Set(properties.map(property=>property.assigned_professional_id).filter(Boolean))
-    ];
-    let professionals=[];
-
-    if(professionalIds.length>0){
-      const professionalUrl=
-        SUPABASE_URL+
-        "/rest/v1/property_professionals?select=id,full_name,position,profile_photo_url,rera_card_number,phone,whatsapp,email&id=in.("+
-        professionalIds.map(id=>encodeURIComponent(id)).join(",")+")";
-
-      const professionalResponse=await fetch(professionalUrl,{
-        headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}
-      });
-      if(!professionalResponse.ok)throw new Error("Could not load assigned professionals: "+await professionalResponse.text());
-      professionals=await professionalResponse.json();
+    if (!response.ok) {
+      throw new Error("Could not load published properties: " + await response.text());
     }
 
-    const professionalMap=new Map(professionals.map(person=>[person.id,person]));
+    const properties = await response.json();
+
+    if (!properties.length) {
+      showGalleryMessage("empty");
+      return;
+    }
+
+    const professionalIds = [
+      ...new Set(
+        properties
+          .map(property => property.assigned_professional_id)
+          .filter(Boolean)
+      )
+    ];
+
+    let professionals = [];
+
+    if (professionalIds.length > 0) {
+      const professionalUrl =
+        SUPABASE_URL +
+        "/rest/v1/property_professionals?select=id,full_name,position,profile_photo_url,rera_card_number,phone,whatsapp,email&id=in.(" +
+        professionalIds.map(id => encodeURIComponent(id)).join(",") +
+        ")";
+
+      const professionalResponse = await fetch(
+        professionalUrl,
+        {
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY
+          }
+        }
+      );
+
+      if (!professionalResponse.ok) {
+        throw new Error("Could not load assigned professionals: " + await professionalResponse.text());
+      }
+
+      professionals = await professionalResponse.json();
+    }
+
+    const professionalMap = new Map(
+      professionals.map(person => [person.id, person])
+    );
+
     container.replaceChildren();
 
-    for(const property of properties){
-      const card=document.createElement("article");
-      card.className="property-card";
-      const gallery=document.createElement("div");
-      gallery.className="property-gallery";
+    for (const property of properties) {
+      const card = document.createElement("article");
+      card.className = "property-card";
 
-      const mediaResponse=await fetch(
-        SUPABASE_URL+
-        "/rest/v1/property_media?select=file_name,file_path,media_type,is_cover,display_order&property_id=eq."+
-        encodeURIComponent(property.id)+
+      const gallery = document.createElement("div");
+      gallery.className = "property-gallery";
+
+      const mediaResponse = await fetch(
+        SUPABASE_URL +
+        "/rest/v1/property_media?select=file_name,file_path,media_type,is_cover,display_order&property_id=eq." +
+        encodeURIComponent(property.id) +
         "&order=display_order.asc",
-        {headers:{"apikey":SUPABASE_KEY,"Authorization":"Bearer "+SUPABASE_KEY}}
+        {
+          headers: {
+            "apikey": SUPABASE_KEY,
+            "Authorization": "Bearer " + SUPABASE_KEY
+          }
+        }
       );
-      if(!mediaResponse.ok)throw new Error("Could not load property photos: "+await mediaResponse.text());
 
-      const mediaItems=await mediaResponse.json();
-      const displayItems=mediaItems.filter(item=>item.media_type==="image"||item.media_type==="video");
+      if (!mediaResponse.ok) {
+        throw new Error("Could not load property photos: " + await mediaResponse.text());
+      }
 
-      const propertyPhotos=displayItems
-        .filter(item=>item.media_type==="image")
-        .map(item=>{
-          const safePath=String(item.file_path).split("/").map(part=>encodeURIComponent(part)).join("/");
-          return{
-            url:SUPABASE_URL+"/storage/v1/object/public/property-media/"+safePath,
-            alt:(property.title||"Dubai property")+" photo"
+      const mediaItems = await mediaResponse.json();
+
+      const displayItems = mediaItems.filter(item =>
+        item.media_type === "image" || item.media_type === "video"
+      );
+
+      const propertyPhotos = displayItems
+        .filter(item => item.media_type === "image")
+        .map(item => {
+          const safePath = String(item.file_path)
+            .split("/")
+            .map(part => encodeURIComponent(part))
+            .join("/");
+
+          return {
+            url: SUPABASE_URL +
+              "/storage/v1/object/public/property-media/" +
+              safePath,
+            alt: (property.title || "Dubai property") + " photo"
           };
         });
 
-      if(displayItems.length===1)gallery.classList.add("single");
+      if (displayItems.length === 1) {
+        gallery.classList.add("single");
+      }
 
-      if(displayItems.length===0){
-        const placeholder=document.createElement("p");
-        placeholder.className="gallery-message";
-        placeholder.textContent=currentTranslations().gallery[4];
+      if (displayItems.length === 0) {
+        const placeholder = document.createElement("p");
+        placeholder.className = "gallery-message";
+        placeholder.textContent = currentTranslations().gallery[4];
         gallery.appendChild(placeholder);
       }
 
-      let photoIndex=0;
-      displayItems.forEach(item=>{
-        const safePath=String(item.file_path).split("/").map(part=>encodeURIComponent(part)).join("/");
-        const mediaUrl=SUPABASE_URL+"/storage/v1/object/public/property-media/"+safePath;
+      let photoIndex = 0;
 
-        if(item.media_type==="video"){
-          const videoWrap=document.createElement("div");
-          videoWrap.className="property-video-wrap";
-          const video=document.createElement("video");
-          video.controls=true;
-          video.preload="metadata";
-          video.playsInline=true;
-          video.src=mediaUrl;
-          const watermark=document.createElement("span");
-          watermark.className="video-watermark";
-          watermark.textContent="REAL DUBAI DIRECT";
-          watermark.setAttribute("aria-hidden","true");
+      displayItems.forEach(item => {
+        const safePath = String(item.file_path)
+          .split("/")
+          .map(part => encodeURIComponent(part))
+          .join("/");
+
+        const mediaUrl =
+          SUPABASE_URL +
+          "/storage/v1/object/public/property-media/" +
+          safePath;
+
+        if (item.media_type === "video") {
+          const videoWrap = document.createElement("div");
+          videoWrap.className = "property-video-wrap";
+
+          const video = document.createElement("video");
+          video.controls = true;
+          video.preload = "metadata";
+          video.playsInline = true;
+          video.src = mediaUrl;
+
+          const watermark = document.createElement("span");
+          watermark.className = "video-watermark";
+          watermark.textContent = "REAL DUBAI DIRECT";
+          watermark.setAttribute("aria-hidden", "true");
+
           videoWrap.appendChild(video);
           videoWrap.appendChild(watermark);
           gallery.appendChild(videoWrap);
-        }else{
-          const image=document.createElement("img");
-          image.className="property-photo";
-          image.alt=property.title||"Dubai property";
-          image.loading="lazy";
-          image.src=mediaUrl;
-          const thisPhotoIndex=photoIndex++;
-          image.addEventListener("click",function(){
-            openPropertyLightbox(propertyPhotos,thisPhotoIndex);
+
+        } else {
+          const image = document.createElement("img");
+          image.className = "property-photo";
+          image.alt = property.title || "Dubai property";
+          image.loading = "lazy";
+          image.src = mediaUrl;
+
+          const thisPhotoIndex = photoIndex;
+          photoIndex++;
+
+          image.addEventListener("click", function() {
+            openPropertyLightbox(propertyPhotos, thisPhotoIndex);
           });
+
           gallery.appendChild(image);
         }
       });
 
-      const info=document.createElement("div");
-      info.className="property-info";
-      const title=document.createElement("h3");
-      title.textContent=property.title||"Dubai Property";
+      const info = document.createElement("div");
+      info.className = "property-info";
+
+      const title = document.createElement("h3");
+      title.textContent = property.title || "Dubai Property";
       info.appendChild(title);
 
-      const availability=String(property.availability_status||"available").toLowerCase();
-      const availabilityBadge=document.createElement("span");
-      availabilityBadge.className="property-availability "+
-        (["available","reserved","sold"].includes(availability)?availability:"unknown");
-      availabilityBadge.textContent=({
-        available:"Available",
-        reserved:"Reserved",
-        sold:"Sold"
-      })[availability]||"Status not set";
+      const availability = String(
+        property.availability_status || "available"
+      ).toLowerCase();
+
+      const availabilityBadge = document.createElement("span");
+
+      availabilityBadge.className =
+        "property-availability " +
+        (["available", "reserved", "sold"].includes(availability)
+          ? availability
+          : "unknown");
+
+      availabilityBadge.textContent =
+        ({
+          available: "Available",
+          reserved: "Reserved",
+          sold: "Sold"
+        })[availability] || "Status not set";
+
       info.appendChild(availabilityBadge);
 
-      if(property.location){
-        const location=document.createElement("p");
-        location.className="property-location";
-        location.textContent=property.location;
+      if (property.location) {
+        const location = document.createElement("p");
+        location.className = "property-location";
+        location.textContent = property.location;
         info.appendChild(location);
       }
 
-      if(property.price!==null&&property.price!==undefined){
-        const price=document.createElement("p");
-        price.className="property-price";
-        const currency=property.currency||"AED";
-        const numericPrice=Number(property.price);
-        price.textContent=Number.isFinite(numericPrice)
-          ?currency+" "+numericPrice.toLocaleString("en-US")
-          :currency+" "+property.price;
+      if (property.price !== null && property.price !== undefined) {
+        const price = document.createElement("p");
+        price.className = "property-price";
+
+        const currency = property.currency || "AED";
+        const numericPrice = Number(property.price);
+
+        price.textContent = Number.isFinite(numericPrice)
+          ? currency + " " + numericPrice.toLocaleString("en-US")
+          : currency + " " + property.price;
+
         info.appendChild(price);
       }
 
-      const details=document.createElement("div");
-      details.className="property-details";
+      const details = document.createElement("div");
+      details.className = "property-details";
 
-      if(property.property_type){
-        const type=document.createElement("span");
-        type.textContent=property.property_type;
+      if (property.property_type) {
+        const type = document.createElement("span");
+        type.textContent = property.property_type;
         details.appendChild(type);
       }
-      if(property.bedrooms!==null&&property.bedrooms!==undefined){
-        const beds=document.createElement("span");
-        beds.dataset.originalValue=property.bedrooms+" Bedrooms";
-        beds.textContent=beds.dataset.originalValue;
+
+      if (property.bedrooms !== null && property.bedrooms !== undefined) {
+        const beds = document.createElement("span");
+        beds.dataset.originalValue = property.bedrooms + " Bedrooms";
+        beds.textContent = beds.dataset.originalValue;
         details.appendChild(beds);
       }
-      if(property.bathrooms!==null&&property.bathrooms!==undefined){
-        const baths=document.createElement("span");
-        baths.dataset.originalValue=property.bathrooms+" Bathrooms";
-        baths.textContent=baths.dataset.originalValue;
+
+      if (property.bathrooms !== null && property.bathrooms !== undefined) {
+        const baths = document.createElement("span");
+        baths.dataset.originalValue = property.bathrooms + " Bathrooms";
+        baths.textContent = baths.dataset.originalValue;
         details.appendChild(baths);
       }
-      if(property.area_sqft!==null&&property.area_sqft!==undefined){
-        const area=document.createElement("span");
-        area.dataset.originalValue=Number(property.area_sqft).toLocaleString("en-US")+" sq ft";
-        area.textContent=area.dataset.originalValue;
+
+      if (property.area_sqft !== null && property.area_sqft !== undefined) {
+        const area = document.createElement("span");
+
+        area.dataset.originalValue =
+          Number(property.area_sqft).toLocaleString("en-US") + " sq ft";
+
+        area.textContent = area.dataset.originalValue;
         details.appendChild(area);
       }
-      if(details.children.length)info.appendChild(details);
 
-      if(property.description){
-        const description=document.createElement("p");
-        description.className="property-description";
-        description.textContent=property.description;
+      if (details.children.length) {
+        info.appendChild(details);
+      }
+
+      if (property.description) {
+        const description = document.createElement("p");
+        description.className = "property-description";
+        description.textContent = property.description;
         info.appendChild(description);
       }
 
-      const assignedProfessional=property.assigned_professional_id
-        ?professionalMap.get(property.assigned_professional_id):null;
-      const professionalCard=createProfessionalCard(assignedProfessional);
-      if(professionalCard)info.appendChild(professionalCard);
+      const assignedProfessional = property.assigned_professional_id
+        ? professionalMap.get(property.assigned_professional_id)
+        : null;
 
-      const contactLink=document.createElement("a");
-      contactLink.className="property-contact";
-      contactLink.href="#buyer-enquiry";
-      contactLink.textContent=currentTranslations().gallery[5];
-      contactLink.addEventListener("click",function(){
-        const requirements=document.querySelector("#buyer-enquiry textarea[name='requirements']");
-        if(requirements)requirements.value="I am interested in: "+(property.title||"this property");
+      const professionalCard = createProfessionalCard(assignedProfessional);
+
+      if (professionalCard) {
+        info.appendChild(professionalCard);
+      }
+
+      const contactLink = document.createElement("a");
+      contactLink.className = "property-contact";
+      contactLink.href = "#buyer-enquiry";
+      contactLink.textContent = currentTranslations().gallery[5];
+
+      contactLink.addEventListener("click", function() {
+        const requirements = document.querySelector(
+          "#buyer-enquiry textarea[name='requirements']"
+        );
+
+        if (requirements) {
+          requirements.value =
+            "I am interested in: " + (property.title || "this property");
+        }
       });
+
       info.appendChild(contactLink);
 
-      const whatsappLink=document.createElement("a");
-      whatsappLink.className="property-contact";
-      whatsappLink.target="_blank";
-      whatsappLink.rel="noopener noreferrer";
-      const whatsappMessage=
-        "Hello REAL DUBAI DIRECT,\n\n"+
-        "I'm interested in: "+(property.title||"this property")+
+      const whatsappLink = document.createElement("a");
+      whatsappLink.className = "property-contact";
+      whatsappLink.target = "_blank";
+      whatsappLink.rel = "noopener noreferrer";
+
+      const whatsappMessage =
+        "Hello REAL DUBAI DIRECT,\n\n" +
+        "I'm interested in: " + (property.title || "this property") +
         ". Please send me more information, including the price, availability, and viewing options.\n\nThank you.";
-      whatsappLink.href="https://wa.me/971523161980?text="+encodeURIComponent(whatsappMessage);
-      whatsappLink.textContent="Contact us on WhatsApp";
+
+      whatsappLink.href =
+        "https://wa.me/971523161980?text=" +
+        encodeURIComponent(whatsappMessage);
+
+      whatsappLink.textContent = "Contact us on WhatsApp";
+
       info.appendChild(whatsappLink);
 
       card.appendChild(gallery);
@@ -1198,13 +1709,17 @@ async function loadPublicProperties(){
       container.appendChild(card);
     }
 
-    changeLanguage(document.getElementById("language-selector")?.value||"en");
-  }catch(error){
-    console.error("Property gallery error:",error);
+    changeLanguage(
+      document.getElementById("language-selector")?.value || "en"
+    );
+
+  } catch (error) {
+    console.error("Property gallery error:", error);
     showGalleryMessage("error");
   }
 }
-document.addEventListener("DOMContentLoaded",loadPublicProperties);
+
+document.addEventListener("DOMContentLoaded", loadPublicProperties);
 </script>
 
 </body>
