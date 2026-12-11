@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -23,16 +24,29 @@ body.lightbox-open {
   overflow: hidden;
 }
 
-/* HEADER - NO LOGO AT THE TOP */
+/* HEADER WITH BRAND NAME */
 header {
   background: #101d32;
   padding: 15px 5%;
   display: flex;
-  justify-content: center;
+  justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
   gap: 18px;
   min-height: 75px;
+}
+
+.brand-name {
+  color: #dfbd73;
+  text-decoration: none;
+  font-size: 21px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  white-space: nowrap;
+}
+
+.brand-name:hover {
+  color: #f0d99f;
 }
 
 .header-controls {
@@ -40,7 +54,7 @@ header {
   align-items: center;
   justify-content: center;
   gap: 20px;
-  flex: 1;
+  flex: 0 1 auto;
   flex-wrap: wrap;
 }
 
@@ -210,7 +224,7 @@ section {
   width: auto;
 }
 
-/* FOOTER WITH LOGO BACKGROUND WATERMARK */
+/* FOOTER WITH LOGO AND TEXT WATERMARK */
 footer {
   position: relative;
   isolation: isolate;
@@ -233,6 +247,23 @@ footer::before {
   background-position: center center;
   background-size: auto 85%;
   opacity: 0.16;
+  pointer-events: none;
+}
+
+/* Text watermark fallback */
+footer::after {
+  content: "REAL DUBAI DIRECT";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(216, 182, 107, 0.13);
+  font-size: clamp(24px, 5vw, 58px);
+  font-weight: bold;
+  letter-spacing: 5px;
+  white-space: nowrap;
   pointer-events: none;
 }
 
@@ -596,6 +627,11 @@ footer p:nth-child(2) {
     gap: 12px;
   }
 
+  .brand-name {
+    font-size: 19px;
+    letter-spacing: 1.5px;
+  }
+
   .header-controls {
     flex-direction: column;
     justify-content: center;
@@ -649,6 +685,11 @@ footer p:nth-child(2) {
     background-size: 85% auto;
     opacity: 0.13;
   }
+
+  footer::after {
+    font-size: 25px;
+    letter-spacing: 2px;
+  }
 }
 
 /* ARABIC LAYOUT */
@@ -669,6 +710,10 @@ html[dir="rtl"] .property-info {
 <body>
 
 <header>
+  <a class="brand-name" href="#home" aria-label="REAL DUBAI DIRECT home">
+    REAL DUBAI DIRECT
+  </a>
+
   <div class="header-controls">
     <select id="language-selector" aria-label="Choose language">
       <option value="en">English</option>
