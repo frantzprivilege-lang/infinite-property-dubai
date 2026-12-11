@@ -240,26 +240,26 @@ footer {
 footer::before {
   content: "";
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
-  background-image: url("real-dubai-direct-logo.png");
+  background-image: url("./real-dubai-direct-logo.png");
   background-repeat: no-repeat;
   background-position: center center;
   background-size: auto 85%;
-  opacity: 0.16;
+  opacity: 0.22;
   pointer-events: none;
 }
 
-/* Text watermark fallback */
+/* Text watermark */
 footer::after {
   content: "REAL DUBAI DIRECT";
   position: absolute;
-  z-index: -1;
+  z-index: 0;
   inset: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  color: rgba(216, 182, 107, 0.13);
+  color: rgba(216, 182, 107, 0.20);
   font-size: clamp(24px, 5vw, 58px);
   font-weight: bold;
   letter-spacing: 5px;
