@@ -951,24 +951,6 @@ function findPropertyMatches(buyer) {
       String(property.currency || "AED").toUpperCase() === "AED"
     );
   });
-} {
-  const buyerType = normalizeMatchType(buyer.property_type);
-  const budget = parseBuyerBudget(buyer.budget);
-
-  if (!buyerType || !budget) return [];
-
-  return matchingProperties.filter(property => {
-    const propertyType = normalizeMatchType(property.property_type);
-    const price = Number(property.price);
-
-    return (
-      propertyType === buyerType &&
-      Number.isFinite(price) &&
-      price >= budget.minimum &&
-      price <= budget.maximum &&
-      String(property.currency || "AED").toUpperCase() === "AED"
-    );
-  });
 }
 
 function createPropertyMatchCell(buyer) {
