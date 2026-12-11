@@ -912,6 +912,46 @@ function parseBuyerBudget(value) {
 }
 
 function findPropertyMatches(buyer) {
+  const selectedType = normalizeMatchType(buyer.property_type);
+
+  const requirements = String(buyer.requirements || "").toLowerCase();
+
+  const typeAliases = {
+    apartment: ["apartment", "apartments", "flat", "flats"],
+    villa: ["villa", "villas"],
+    penthouse: ["penthouse", "penthouses"],
+    townhouse: ["townhouse", "townhouses"],
+    commercial: ["commercial", "office", "offices", "retail"],
+    offplan: ["offplan", "off-plan"]
+  };
+
+  const mentionedTypes = [];
+
+  for (const [type, aliases] of Object.entries(typeAliases)) {
+    if (aliases.some(alias => requirements.includes(alias))) {
+      mentionedTypes.push(type);
+    }
+  }
+
+  const acceptedTypes = new Set([selectedType, ...mentionedTypes]);
+
+  const budget = parseBuyerBudget(buyer.budget);
+
+  if (!budget) return [];
+
+  return matchingProperties.filter(property => {
+    const propertyType = normalizeMatchType(property.property_type);
+    const price = Number(property.price);
+
+    return (
+      acceptedTypes.has(propertyType) &&
+      Number.isFinite(price) &&
+      price >= budget.minimum &&
+      price <= budget.maximum &&
+      String(property.currency || "AED").toUpperCase() === "AED"
+    );
+  });
+} {
   const buyerType = normalizeMatchType(buyer.property_type);
   const budget = parseBuyerBudget(buyer.budget);
 
