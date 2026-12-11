@@ -23,39 +23,22 @@ body.lightbox-open {
   overflow: hidden;
 }
 
-/* HEADER AND BRAND LOGO */
+/* HEADER - NO LOGO AT THE TOP */
 header {
   background: #101d32;
   padding: 15px 5%;
   display: flex;
-  justify-content: space-between;
+  justify-content: center;
   align-items: center;
   flex-wrap: wrap;
   gap: 18px;
-  min-height: 100px;
-}
-
-.brand-logo {
-  display: flex;
-  align-items: center;
-  text-decoration: none;
-  flex: 0 1 300px;
-  min-width: 180px;
-}
-
-.brand-logo img {
-  display: block;
-  width: 100%;
-  max-width: 300px;
-  height: 76px;
-  object-fit: contain;
-  object-position: left center;
+  min-height: 75px;
 }
 
 .header-controls {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   gap: 20px;
   flex: 1;
   flex-wrap: wrap;
@@ -227,13 +210,45 @@ section {
   width: auto;
 }
 
+/* FOOTER WITH LOGO BACKGROUND WATERMARK */
 footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: #091321;
   color: #bfc6d1;
-  padding: 25px;
+  padding: 38px 25px;
   text-align: center;
   font-size: 13px;
   line-height: 1.8;
+}
+
+footer::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background-image: url("real-dubai-direct-logo.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: auto 85%;
+  opacity: 0.16;
+  pointer-events: none;
+}
+
+footer p {
+  position: relative;
+  z-index: 1;
+}
+
+footer p:nth-child(2) {
+  display: inline-block;
+  margin-top: 8px;
+  padding: 7px 14px;
+  color: #f0d99f;
+  background: rgba(9,19,33,.72);
+  border: 1px solid rgba(216,182,107,.35);
+  border-radius: 4px;
 }
 
 /* PUBLIC PROPERTY GALLERY */
@@ -279,7 +294,6 @@ footer {
   height: 240px;
 }
 
-/* CLICKABLE PROPERTY PHOTOS */
 .property-gallery img.property-photo {
   cursor: zoom-in;
   transition: opacity .2s ease;
@@ -582,17 +596,6 @@ footer {
     gap: 12px;
   }
 
-  .brand-logo {
-    justify-content: center;
-    max-width: 260px;
-    min-width: 0;
-  }
-
-  .brand-logo img {
-    height: 65px;
-    object-position: center;
-  }
-
   .header-controls {
     flex-direction: column;
     justify-content: center;
@@ -641,15 +644,16 @@ footer {
     bottom: 65px;
     font-size: 9px;
   }
+
+  footer::before {
+    background-size: 85% auto;
+    opacity: 0.13;
+  }
 }
 
 /* ARABIC LAYOUT */
 html[dir="rtl"] header {
   direction: rtl;
-}
-
-html[dir="rtl"] .brand-logo img {
-  object-position: right center;
 }
 
 html[dir="rtl"] .hero {
@@ -665,10 +669,6 @@ html[dir="rtl"] .property-info {
 <body>
 
 <header>
-  <a class="brand-logo" href="#home">
-    <img src="real-dubai-direct-logo.png" alt="REAL DUBAI DIRECT">
-  </a>
-
   <div class="header-controls">
     <select id="language-selector" aria-label="Choose language">
       <option value="en">English</option>
@@ -1181,20 +1181,6 @@ function changeLanguage(language) {
 
   const footerDisclaimer = document.querySelector("footer p:nth-child(2)");
   if (footerDisclaimer) footerDisclaimer.textContent = t.disclaimer;
-
-  let notice = document.getElementById("licensing-notice");
-
-  if (!notice) {
-    notice = document.createElement("div");
-    notice.id = "licensing-notice";
-    notice.style.cssText =
-      "background:#fff3d6;color:#604a20;text-align:center;padding:12px 18px;font-size:14px;font-weight:bold;";
-
-    const header = document.querySelector("header");
-    if (header) header.insertAdjacentElement("afterend", notice);
-  }
-
-  notice.textContent = t.disclaimer;
 }
 
 document.addEventListener("DOMContentLoaded", function() {
