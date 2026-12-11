@@ -24,8 +24,11 @@ body.lightbox-open {
   overflow: hidden;
 }
 
-/* HEADER WITH BRAND NAME */
+/* HEADER WITH BRAND NAME AND LOGO WATERMARK */
 header {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
   background: #101d32;
   padding: 15px 5%;
   display: flex;
@@ -34,6 +37,40 @@ header {
   flex-wrap: wrap;
   gap: 18px;
   min-height: 75px;
+}
+
+header::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  background-image: url("./real-dubai-direct-logo.png");
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: auto 85%;
+  opacity: 0.22;
+  pointer-events: none;
+}
+
+header::after {
+  content: "REAL DUBAI DIRECT";
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: rgba(216, 182, 107, 0.20);
+  font-size: clamp(20px, 4vw, 42px);
+  font-weight: bold;
+  letter-spacing: 5px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+header > * {
+  position: relative;
+  z-index: 1;
 }
 
 .brand-name {
