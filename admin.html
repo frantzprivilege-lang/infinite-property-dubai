@@ -6,7 +6,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Admin Dashboard | Infinite Property Dubai</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <style>
 *{box-sizing:border-box}
 body{margin:0;font-family:Arial,sans-serif;background:#f4f5f7;color:#222}
@@ -26,7 +25,7 @@ button:disabled,select:disabled{opacity:.6;cursor:wait}
 .stat{background:#101c32;color:white;padding:20px;border-radius:8px}
 .stat strong{display:block;font-size:28px;color:#d5b46a;margin-top:8px}
 .table-wrap{overflow-x:auto}
-table{width:100%;border-collapse:collapse;min-width:1750px}
+table{width:100%;border-collapse:collapse;min-width:1950px}
 th,td{text-align:left;padding:12px;border-bottom:1px solid #eee;vertical-align:top}
 th{background:#101c32;color:white}
 .message{margin-top:12px;color:#9b2828}
@@ -37,7 +36,6 @@ th{background:#101c32;color:white}
 .follow-up-input{width:155px;display:block;margin:0}
 .property-card,.professional-card{padding:18px;margin:15px 0;border:1px solid #ccc;border-radius:8px;background:#fff}
 .property-card input[type="file"],.professional-card input[type="file"]{margin:12px 0}
-.property-message,.professional-message{margin-top:10px;font-size:14px}
 .property-actions,.professional-actions{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
 .property-actions button,.professional-actions button{margin:0}
 .property-actions .danger,.professional-actions .danger{background:#a52a2a;color:white}
@@ -53,10 +51,14 @@ th{background:#101c32;color:white}
 .success-text{color:#267342}
 .lead-select{width:145px;min-width:125px;margin:0}
 .lead-message{display:block;font-size:12px;margin-top:5px;color:#267342}
+.lead-score{font-size:17px;font-weight:bold;color:#101c32}
+.lead-rating{display:inline-block;padding:6px 10px;border-radius:5px;font-weight:bold;font-size:12px}
+.rating-hot{background:#fce3e3;color:#a52a2a}
+.rating-warm{background:#fff1cc;color:#805600}
+.rating-cold{background:#e7e9ed;color:#4c5563}
 @media(max-width:600px){main{padding:12px}.panel{padding:16px}header{padding:16px}}
 </style>
 </head>
-
 <body>
 <header>
 <h2>INFINITE PROPERTY DUBAI</h2>
@@ -76,7 +78,6 @@ th{background:#101c32;color:white}
 </section>
 
 <section id="dashboard" class="hidden">
-
 <div class="panel">
 <h2>Buyer Enquiries Dashboard</h2>
 <p>Manage and follow up with your property leads.</p>
@@ -88,7 +89,6 @@ th{background:#101c32;color:white}
 <h2>Professional Profile Management</h2>
 <p>Create and manage up to three professional profiles. You control these profiles and decide which professional is responsible for each property.</p>
 <p id="professionalCount">Loading professional profiles...</p>
-
 <h3>Add New Professional</h3>
 <form id="professionalForm">
 <div class="professional-form-grid">
@@ -111,7 +111,6 @@ th{background:#101c32;color:white}
 <button id="professionalSaveButton" type="submit">Add Professional</button>
 <p id="professionalFormMessage"></p>
 </form>
-
 <hr style="margin:25px 0">
 <h3>Existing Professional Profiles</h3>
 <p class="small-help">You can edit a profile at any time. A professional who is assigned to a property must first be reassigned before that profile can be deleted.</p>
@@ -121,7 +120,6 @@ th{background:#101c32;color:white}
 <div class="panel" id="property-management">
 <h2>Property Management</h2>
 <p>Add, edit, publish, hide, mark unavailable, or permanently delete properties displayed on your client website. Permanent deletion also removes that property's uploaded photos and videos.</p>
-
 <h3>Add New Property</h3>
 <form id="propertyForm">
 <input id="propertyTitle" type="text" placeholder="Property title" required>
@@ -150,7 +148,6 @@ th{background:#101c32;color:white}
 <button id="propertySaveButton" type="submit">Save Property</button>
 <p id="propertyMessage"></p>
 </form>
-
 <hr style="margin:25px 0">
 <h3>Existing Properties</h3>
 <div id="propertyList">Properties will load after administrator login.</div>
@@ -162,11 +159,12 @@ th{background:#101c32;color:white}
 <div class="stat">Contacted<strong id="contactedCount">0</strong></div>
 <div class="stat">Qualified<strong id="qualifiedCount">0</strong></div>
 <div class="stat">Closed<strong id="closedCount">0</strong></div>
+<div class="stat">Hot Leads<strong id="hotCount">0</strong></div>
 </div>
 
 <div class="panel" style="margin-top:22px">
 <h2>All Buyer Enquiries</h2>
-<p class="small-help">Choose the source, client category and priority for each enquiry. Changes are saved automatically.</p>
+<p class="small-help">Lead scores are calculated automatically by Supabase. Hot: 75–100, Warm: 40–74, Cold: 0–39.</p>
 <input id="searchInput" type="search" placeholder="Search by name, email, country, WhatsApp, property type or lead source...">
 <div class="table-wrap">
 <table>
@@ -174,6 +172,7 @@ th{background:#101c32;color:white}
 <tr>
 <th>Date</th><th>Buyer</th><th>Contact</th><th>Country</th>
 <th>Property</th><th>Budget</th><th>Requirements</th>
+<th>Lead Score</th><th>Lead Rating</th>
 <th>Lead Source</th><th>Client Category</th><th>Lead Priority</th>
 <th>Status</th><th>Private Notes</th><th>Follow-up Date</th><th>Action</th>
 </tr>
@@ -236,9 +235,7 @@ select.appendChild(option);
 select.value=selectedId||"";
 }
 
-// ==================================
-// BUYER ENQUIRIES AND LEAD MANAGEMENT
-// ==================================
+// LEAD MANAGEMENT
 
 function makeLeadSelect(currentValue,options,field,item,message){
 const select=document.createElement("select");
@@ -250,36 +247,31 @@ option.textContent=value;
 select.appendChild(option);
 });
 select.value=currentValue||options[0];
-
 select.addEventListener("change",async()=>{
 const previous=item[field];
 const newValue=select.value;
 select.disabled=true;
-message.textContent="Saving...";
 try{
-const {error}=await client.from("buyer_enquiries")
-.update({[field]:newValue}).eq("id",item.id);
+const {error}=await client.from("buyer_enquiries").update({[field]:newValue}).eq("id",item.id);
 if(error)throw error;
 item[field]=newValue;
 message.textContent="Saved";
+await loadEnquiries();
 }catch(error){
 select.value=previous||options[0];
 message.textContent="Save failed";
 alert("Could not save "+field+": "+error.message);
-}finally{
-select.disabled=false;
-}
+}finally{select.disabled=false;}
 });
 return select;
 }
 
 function displayEnquiries(data){
 enquiryRows.replaceChildren();
-
 if(data.length===0){
 const tr=document.createElement("tr");
 const td=document.createElement("td");
-td.colSpan=14;
+td.colSpan=16;
 td.textContent="No matching enquiries found.";
 tr.appendChild(td);
 enquiryRows.appendChild(tr);
@@ -288,7 +280,6 @@ return;
 
 data.forEach(item=>{
 const tr=document.createElement("tr");
-
 const values=[
 new Date(item.created_at).toLocaleString(),
 item.name,
@@ -298,7 +289,6 @@ item.property_type,
 item.budget,
 item.requirements||""
 ];
-
 values.forEach((value,index)=>{
 const td=document.createElement("td");
 td.textContent=value||"";
@@ -306,36 +296,38 @@ if(index===6)td.className="details";
 tr.appendChild(td);
 });
 
+// Lead score
+const scoreCell=document.createElement("td");
+const score=createElement("span",String(item.lead_score??0),"lead-score");
+scoreCell.appendChild(score);
+tr.appendChild(scoreCell);
+
+// Lead rating
+const ratingCell=document.createElement("td");
+const ratingValue=(item.lead_rating||"Cold").toLowerCase();
+const ratingClass=ratingValue==="hot"?"rating-hot":ratingValue==="warm"?"rating-warm":"rating-cold";
+const rating=createElement("span",(item.lead_rating||"Cold"),"lead-rating "+ratingClass);
+ratingCell.appendChild(rating);
+tr.appendChild(ratingCell);
+
 // Lead source
 const sourceCell=document.createElement("td");
 const sourceMessage=createElement("span","","lead-message");
-sourceCell.appendChild(makeLeadSelect(
-item.lead_source,
-["Website","Google","Facebook","Instagram","Referral","WhatsApp","Property Portal","Other"],
-"lead_source",item,sourceMessage
-));
+sourceCell.appendChild(makeLeadSelect(item.lead_source,["Website","Google","Facebook","Instagram","Referral","WhatsApp","Property Portal","Other"],"lead_source",item,sourceMessage));
 sourceCell.appendChild(sourceMessage);
 tr.appendChild(sourceCell);
 
 // Client category
 const categoryCell=document.createElement("td");
 const categoryMessage=createElement("span","","lead-message");
-categoryCell.appendChild(makeLeadSelect(
-item.client_category,
-["Buyer","Investor","Tenant","Landlord","Seller","Other"],
-"client_category",item,categoryMessage
-));
+categoryCell.appendChild(makeLeadSelect(item.client_category,["Buyer","Investor","Tenant","Landlord","Seller","Other"],"client_category",item,categoryMessage));
 categoryCell.appendChild(categoryMessage);
 tr.appendChild(categoryCell);
 
 // Lead priority
 const priorityCell=document.createElement("td");
 const priorityMessage=createElement("span","","lead-message");
-priorityCell.appendChild(makeLeadSelect(
-item.lead_priority,
-["High","Medium","Low"],
-"lead_priority",item,priorityMessage
-));
+priorityCell.appendChild(makeLeadSelect(item.lead_priority,["High","Medium","Low"],"lead_priority",item,priorityMessage));
 priorityCell.appendChild(priorityMessage);
 tr.appendChild(priorityCell);
 
@@ -344,19 +336,15 @@ const statusCell=document.createElement("td");
 const statusSelect=document.createElement("select");
 ["New","Contacted","Qualified","Closed"].forEach(status=>{
 const option=document.createElement("option");
-option.value=status;
-option.textContent=status;
-statusSelect.appendChild(option);
+option.value=status;option.textContent=status;statusSelect.appendChild(option);
 });
 statusSelect.value=item.status||"New";
 statusSelect.addEventListener("change",async()=>{
 const previous=item.status||"New";
 statusSelect.disabled=true;
 try{
-const {error}=await client.from("buyer_enquiries")
-.update({status:statusSelect.value}).eq("id",item.id);
+const {error}=await client.from("buyer_enquiries").update({status:statusSelect.value}).eq("id",item.id);
 if(error)throw error;
-item.status=statusSelect.value;
 await loadEnquiries();
 }catch(error){
 alert("Could not update status: "+error.message);
@@ -379,11 +367,10 @@ saveNoteButton.disabled=true;
 saveNoteButton.textContent="Saving...";
 try{
 const newNote=notesArea.value;
-const {error}=await client.from("buyer_enquiries")
-.update({admin_notes:newNote}).eq("id",item.id);
+const {error}=await client.from("buyer_enquiries").update({admin_notes:newNote}).eq("id",item.id);
 if(error)throw error;
-item.admin_notes=newNote;
 noteMessage.textContent="Note saved successfully.";
+await loadEnquiries();
 }catch(error){
 noteMessage.textContent="Could not save note.";
 alert("Could not save note: "+error.message);
@@ -407,11 +394,10 @@ saveDateButton.addEventListener("click",async()=>{
 saveDateButton.disabled=true;
 try{
 const newDate=dateInput.value||null;
-const {error}=await client.from("buyer_enquiries")
-.update({follow_up_date:newDate}).eq("id",item.id);
+const {error}=await client.from("buyer_enquiries").update({follow_up_date:newDate}).eq("id",item.id);
 if(error)throw error;
-item.follow_up_date=newDate;
 dateMessage.textContent=newDate?"Follow-up date saved.":"Follow-up date cleared.";
+await loadEnquiries();
 }catch(error){
 dateMessage.textContent="Could not save date.";
 alert("Could not save follow-up date: "+error.message);
@@ -428,8 +414,7 @@ if(!confirm("Are you sure you want to permanently delete the enquiry from "+item
 deleteButton.disabled=true;
 deleteButton.textContent="Deleting...";
 try{
-const {data:deletedRows,error}=await client.from("buyer_enquiries")
-.delete().eq("id",item.id).select("id");
+const {data:deletedRows,error}=await client.from("buyer_enquiries").delete().eq("id",item.id).select("id");
 if(error)throw error;
 if(!deletedRows||deletedRows.length===0)throw new Error("The enquiry was not deleted. Check administrator permissions.");
 alert("Buyer enquiry successfully deleted.");
@@ -452,8 +437,8 @@ const filtered=allEnquiries.filter(item=>
 [
 item.name,item.email,item.country,item.whatsapp,item.property_type,
 item.budget,item.requirements,item.lead_source,item.client_category,
-item.lead_priority,item.status
-].some(value=>String(value||"").toLowerCase().includes(term))
+item.lead_priority,item.status,item.lead_rating,item.lead_score
+].some(value=>String(value??"").toLowerCase().includes(term))
 );
 displayEnquiries(filtered);
 }
@@ -461,29 +446,31 @@ displayEnquiries(filtered);
 async function loadEnquiries(){
 dashboardMessage.textContent="Loading enquiries...";
 const {data,error}=await client.from("buyer_enquiries")
-.select("id,name,email,country,whatsapp,property_type,budget,requirements,status,admin_notes,follow_up_date,created_at,lead_source,client_category,lead_priority")
+.select("id,name,email,country,whatsapp,property_type,budget,requirements,status,admin_notes,follow_up_date,created_at,lead_source,client_category,lead_priority,lead_score,lead_rating")
 .order("created_at",{ascending:false});
-
 if(error){
 dashboardMessage.textContent="Could not load enquiries: "+error.message;
 return;
 }
 allEnquiries=data||[];
 const counts={New:0,Contacted:0,Qualified:0,Closed:0};
-allEnquiries.forEach(item=>{if(counts[item.status]!==undefined)counts[item.status]++;});
+let hot=0;
+allEnquiries.forEach(item=>{
+if(counts[item.status]!==undefined)counts[item.status]++;
+if(item.lead_rating==="Hot")hot++;
+});
 document.getElementById("totalCount").textContent=allEnquiries.length;
 document.getElementById("newCount").textContent=counts.New;
 document.getElementById("contactedCount").textContent=counts.Contacted;
 document.getElementById("qualifiedCount").textContent=counts.Qualified;
 document.getElementById("closedCount").textContent=counts.Closed;
+document.getElementById("hotCount").textContent=hot;
 filterEnquiries();
 dashboardMessage.textContent=allEnquiries.length+" enquiries loaded.";
 }
 searchInput.addEventListener("input",filterEnquiries);
 
-// ==================================
 // PROFESSIONAL PROFILE MANAGEMENT
-// ==================================
 
 const professionalForm=document.getElementById("professionalForm");
 const professionalList=document.getElementById("professionalList");
@@ -492,8 +479,7 @@ const professionalFormMessage=document.getElementById("professionalFormMessage")
 
 async function loadProfessionals(){
 professionalList.textContent="Loading professional profiles...";
-const {data,error}=await client.from("property_professionals")
-.select("*").order("created_at",{ascending:true});
+const {data,error}=await client.from("property_professionals").select("*").order("created_at",{ascending:true});
 if(error){
 professionalList.textContent="Could not load professional profiles: "+error.message;
 professionalCount.textContent="Could not load profile count.";
@@ -507,12 +493,10 @@ const addButton=document.getElementById("professionalSaveButton");
 addButton.disabled=allProfessionals.length>=3;
 addButton.textContent=allProfessionals.length>=3?"Maximum of 3 Profiles Reached":"Add Professional";
 professionalList.replaceChildren();
-
 if(allProfessionals.length===0){
 professionalList.textContent="No professional profiles yet. Add your first professional above.";
 return;
 }
-
 allProfessionals.forEach(person=>{
 const card=createElement("div",undefined,"professional-card");
 const heading=createElement("h3",person.full_name);
@@ -521,10 +505,8 @@ photo.className="professional-photo";
 photo.alt="Professional profile photo";
 if(person.profile_photo_url)photo.src=person.profile_photo_url;
 else photo.alt="No profile photo uploaded";
-
 const nameLabel=createElement("label","Full name");
-const nameInput=document.createElement("input");
-nameInput.type="text";nameInput.value=person.full_name||"";
+const nameInput=document.createElement("input");nameInput.type="text";nameInput.value=person.full_name||"";
 const positionLabel=createElement("label","Position");
 const positionSelect=document.createElement("select");
 ["Agent","CEO","Property Manager","Sales Manager","Other"].forEach(position=>{
@@ -563,8 +545,7 @@ if(uploadError)throw uploadError;
 const {data:publicData}=client.storage.from("property-media").getPublicUrl(path);
 photoUrl=publicData.publicUrl;
 }
-const {error:updateError}=await client.from("property_professionals")
-.update({
+const {error:updateError}=await client.from("property_professionals").update({
 full_name:fullName,position:positionSelect.value,
 rera_card_number:reraInput.value.trim()||null,
 phone:phoneInput.value.trim()||null,
@@ -583,8 +564,7 @@ deleteButton.addEventListener("click",async()=>{
 if(!confirm("Delete the professional profile for "+person.full_name+"? This cannot be undone."))return;
 deleteButton.disabled=true;message.textContent="Checking property assignments...";
 try{
-const {data:assignedProperties,error:assignmentError}=await client.from("properties")
-.select("id,title").eq("assigned_professional_id",person.id);
+const {data:assignedProperties,error:assignmentError}=await client.from("properties").select("id,title").eq("assigned_professional_id",person.id);
 if(assignmentError)throw assignmentError;
 if(assignedProperties&&assignedProperties.length>0){
 const names=assignedProperties.map(p=>p.title||"Untitled property").join(", ");
@@ -631,8 +611,7 @@ const path="professionals/"+newPerson.id+"/"+Date.now()+"-"+safeName;
 const {error:uploadError}=await client.storage.from("property-media").upload(path,photoFile);
 if(uploadError)throw new Error("Profile was created, but photo upload failed: "+uploadError.message);
 const {data:publicData}=client.storage.from("property-media").getPublicUrl(path);
-const {error:photoUpdateError}=await client.from("property_professionals")
-.update({profile_photo_url:publicData.publicUrl}).eq("id",newPerson.id);
+const {error:photoUpdateError}=await client.from("property_professionals").update({profile_photo_url:publicData.publicUrl}).eq("id",newPerson.id);
 if(photoUpdateError)throw photoUpdateError;
 }
 professionalForm.reset();
@@ -642,9 +621,7 @@ await loadProfessionals();await loadProperties();
 finally{button.disabled=allProfessionals.length>=3;}
 });
 
-// ==================================
 // PROPERTY MANAGEMENT
-// ==================================
 
 const propertyForm=document.getElementById("propertyForm");
 const propertyMessage=document.getElementById("propertyMessage");
@@ -669,7 +646,6 @@ const assignmentSelect=document.createElement("select");
 populateProfessionalSelect(assignmentSelect,property.assigned_professional_id);
 const assignmentButton=createElement("button","Save Assignment");
 const assignmentMessage=createElement("p","","property-message");
-
 assignmentButton.addEventListener("click",async()=>{
 const selectedId=assignmentSelect.value||null;
 if(property.status==="published"&&!selectedId){
@@ -698,8 +674,7 @@ const deleteButton=createElement("button","Delete Permanently","danger");deleteB
 const message=createElement("p","","property-message");
 
 editButton.addEventListener("click",async()=>{
-const nextTitle=prompt("Property title:",property.title||"");
-if(nextTitle===null)return;
+const nextTitle=prompt("Property title:",property.title||"");if(nextTitle===null)return;
 if(!nextTitle.trim()){message.textContent="Title cannot be empty.";return;}
 const nextLocation=prompt("Location:",property.location||"");if(nextLocation===null)return;
 const nextPrice=prompt("Price in AED:",String(property.price??""));if(nextPrice===null)return;
@@ -707,8 +682,7 @@ const parsedPrice=Number(nextPrice);
 if(!Number.isFinite(parsedPrice)||parsedPrice<0){message.textContent="Enter a valid price.";return;}
 const nextDescription=prompt("Description:",property.description||"");if(nextDescription===null)return;
 const currentAvailability=["Available","Reserved","Sold"].includes(property.availability_status)?property.availability_status:"Available";
-const nextAvailability=prompt("Availability (Available, Reserved, or Sold):",currentAvailability);
-if(nextAvailability===null)return;
+const nextAvailability=prompt("Availability (Available, Reserved, or Sold):",currentAvailability);if(nextAvailability===null)return;
 const availabilityValues={available:"Available",reserved:"Reserved",sold:"Sold"};
 const availabilityStatus=availabilityValues[nextAvailability.trim().toLowerCase()];
 if(!availabilityStatus){message.textContent="Availability must be Available, Reserved, or Sold.";return;}
@@ -753,8 +727,7 @@ if(!confirm("PERMANENT DELETE: This will remove this property and all photos/vid
 if(!confirm("Final confirmation: permanently delete '"+(property.title||"this property")+"' and its uploaded media?"))return;
 deleteButton.disabled=true;message.textContent="Checking uploaded media...";
 try{
-const {data:mediaRows,error:mediaQueryError}=await client.from("property_media")
-.select("file_path").eq("property_id",property.id);
+const {data:mediaRows,error:mediaQueryError}=await client.from("property_media").select("file_path").eq("property_id",property.id);
 if(mediaQueryError)throw new Error("Could not retrieve media records: "+mediaQueryError.message);
 const paths=(mediaRows||[]).map(row=>row.file_path).filter(Boolean);
 if(paths.length){
@@ -801,9 +774,7 @@ propertyList.appendChild(item);
 }
 }
 
-// ==================================
-// CREATE A NEW PROPERTY
-// ==================================
+// CREATE PROPERTY
 
 propertyForm.addEventListener("submit",async event=>{
 event.preventDefault();
@@ -858,9 +829,7 @@ if(savedProperty)propertyMessage.textContent+=" The property record was saved, b
 }finally{button.disabled=false;}
 });
 
-// ==================================
 // LOGIN AND SESSION
-// ==================================
 
 document.getElementById("loginForm").addEventListener("submit",async event=>{
 event.preventDefault();
